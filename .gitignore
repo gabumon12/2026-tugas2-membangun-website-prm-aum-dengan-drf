@@ -3,3 +3,7 @@
 
 # Berkas kunci sementara Microsoft Word
 ~$*
+
+# Konfigurasi lokal Antislop di root repo
+/.agents/
+/AGENTS.md
