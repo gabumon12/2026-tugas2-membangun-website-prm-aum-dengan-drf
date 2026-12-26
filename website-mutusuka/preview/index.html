@@ -1,0 +1,2382 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMK Muhammadiyah 1 Surakarta (SMK Mutusuka) | Preview Desain UI v2</title>
+  <meta name="description" content="Preview interaktif v2 website SMK Muhammadiyah 1 Surakarta (SMK Mutusuka), AUM Pendidikan, NPSN 20328105, Akreditasi A, SMK Program Keunggulan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --surface-canvas: #FAF9F6;
+      --surface-paper: #FFFFFF;
+      --surface-subtle: #F3F4F1;
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --border-hairline: #E5E7EB;
+      --border-control: #64748B;
+      --accent-emerald-800: #065F46;
+      --accent-emerald-700: #047857;
+      --accent-emerald-900: #064E3B;
+      --accent-emerald-50: #ECFDF5;
+      --accent-emerald-100: #D1FAE5;
+      --accent-gold-800: #92400E;
+      --accent-gold-700: #B45309;
+      --accent-gold-200: #FDE68A;
+      --accent-gold-100: #FEF3C7;
+      --error-700: #B91C1C;
+      --error-50: #FEF2F2;
+      --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-strip: 0 14px 36px -8px rgba(17, 24, 39, 0.16);
+      --shadow-drawer: 16px 0 44px rgba(17, 24, 39, 0.28);
+      --shadow-slideover: -16px 0 44px rgba(17, 24, 39, 0.28);
+      --shadow-modal: 0 24px 52px -12px rgba(17, 24, 39, 0.30);
+      --container-max: 1280px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--surface-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0; }
+    img, iframe { display: block; max-width: 100%; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* Base interactive affordances (R-39 & R-32) */
+    a[href], button, summary, select, label[for], [role="button"], [role="tab"], input[type="file"] {
+      cursor: pointer;
+    }
+    button:disabled, input:disabled, select:disabled, textarea:disabled {
+      cursor: not-allowed; opacity: 0.6;
+    }
+    :focus-visible { outline: 2px solid var(--accent-emerald-800); outline-offset: 2px; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .skip-link {
+      position: absolute; top: -60px; left: 16px; z-index: 100;
+      background: var(--accent-emerald-900); color: #FFFFFF;
+      padding: 10px 16px; border-radius: var(--radius-md);
+      font-weight: 600; font-size: 14px; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .container {
+      width: 100%; max-width: var(--container-max);
+      margin: 0 auto; padding-inline: 20px;
+    }
+    @media (min-width: 640px) { .container { padding-inline: 32px; } }
+    @media (min-width: 1024px) { .container { padding-inline: 48px; } }
+
+    /* ================= TopBar Hybrid (z-30) ================= */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--surface-paper);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 60px;
+    }
+    @media (min-width: 1024px) { .topbar-inner { min-height: 72px; } }
+
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; border: 0; padding: 4px 0; text-align: left;
+      text-decoration: none; color: inherit; min-width: 0;
+    }
+    .brand-logo { width: 32px; height: 32px; flex-shrink: 0; }
+    @media (min-width: 1024px) { .brand-logo { width: 36px; height: 36px; } }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-name {
+      font-family: var(--font-heading); font-weight: 700; font-size: 16px;
+      line-height: 1.2; color: var(--text-primary); white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 11px; color: var(--text-muted); line-height: 1.3;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .desktop-nav { display: none; align-items: center; gap: 24px; }
+    @media (min-width: 1024px) { .desktop-nav { display: flex; } }
+    .nav-link {
+      background: transparent; border: 0; padding: 8px 2px; min-height: 44px;
+      font-size: 14px; font-weight: 500; color: var(--text-secondary);
+      text-decoration: none; display: inline-flex; align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-link:hover { color: var(--accent-emerald-800); }
+    .nav-link[aria-current="page"] {
+      color: var(--accent-emerald-800); font-weight: 700;
+      border-bottom-color: var(--accent-emerald-800);
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .topbar-status-link {
+      display: none; font-size: 12px; font-weight: 600;
+      color: var(--accent-gold-800); background: var(--accent-gold-100);
+      padding: 6px 10px; border-radius: var(--radius-sm);
+    }
+    @media (min-width: 1200px) { .topbar-status-link { display: inline-block; } }
+
+    .menu-trigger {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-width: 44px; min-height: 44px; padding: 0 14px;
+      background: var(--surface-paper); color: var(--accent-emerald-800);
+      border: 1px solid var(--accent-emerald-800); border-radius: var(--radius-md);
+      font-size: 13px; font-weight: 600; flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .menu-trigger:hover { background: var(--accent-emerald-50); }
+    .menu-trigger:active { transform: scale(0.98); }
+
+    /* ================= Scrim Overlay (z-40) ================= */
+    .scrim {
+      position: fixed; inset: 0; z-index: 40;
+      background: rgba(15, 23, 42, 0.54);
+      backdrop-filter: blur(2px);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .scrim.open { opacity: 1; pointer-events: auto; }
+
+    /* ================= Left Overlay Drawer (z-50) ================= */
+    .drawer {
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 50;
+      width: min(352px, 90vw);
+      background: var(--surface-paper);
+      box-shadow: var(--shadow-drawer);
+      display: flex; flex-direction: column;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+    }
+    .drawer.open { transform: translateX(0); visibility: visible; }
+    .drawer-header {
+      background: var(--accent-emerald-900); color: #FFFFFF;
+      padding: 20px; display: flex; flex-direction: column; gap: 10px;
+      border-bottom: 3px solid var(--accent-gold-200);
+    }
+    .drawer-header-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .drawer-title { font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: #FFFFFF; }
+    .drawer-sub { font-size: 11px; color: var(--accent-emerald-100); }
+    .drawer-meta { font-size: 11px; font-weight: 600; color: var(--accent-gold-200); }
+    .overlay-close {
+      min-width: 44px; min-height: 44px; border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.14); color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .overlay-close:hover { background: rgba(255, 255, 255, 0.24); }
+    .overlay-close:focus-visible { outline-color: #FFFFFF; }
+    .overlay-close-dark {
+      background: var(--surface-subtle); color: var(--text-primary);
+      border-color: var(--border-control);
+    }
+    .overlay-close-dark:hover { background: var(--border-hairline); }
+    .overlay-close-dark:focus-visible { outline-color: var(--accent-emerald-800); }
+
+    .drawer-section { padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); }
+    .drawer-section:last-child { border-bottom: 0; }
+    .drawer-label { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; padding-inline: 8px; display: block; }
+    .drawer-nav { display: flex; flex-direction: column; gap: 2px; }
+    .drawer-nav-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; min-height: 44px; padding: 10px 12px;
+      border: 0; border-left: 3px solid transparent;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: transparent; color: var(--text-primary);
+      font-size: 14px; font-weight: 500; text-align: left;
+      transition: background-color 0.12s ease;
+    }
+    .drawer-nav-btn:hover { background: var(--surface-subtle); }
+    .drawer-nav-btn[aria-current="page"] {
+      background: var(--accent-emerald-50); border-left-color: var(--accent-emerald-800);
+      color: var(--accent-emerald-800); font-weight: 700;
+    }
+    .drawer-shortcut-btn {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      min-height: 40px; padding: 6px 8px; border: 0; background: transparent;
+      color: var(--text-secondary); font-size: 13px; font-weight: 500; text-align: left;
+      border-radius: var(--radius-sm);
+    }
+    .drawer-shortcut-btn:hover { color: var(--accent-emerald-800); background: var(--surface-subtle); }
+    .drawer-shortcut-num { color: var(--accent-emerald-800); font-weight: 700; font-size: 12px; }
+    .drawer-socials { padding-inline: 8px; font-size: 12px; color: var(--text-secondary); line-height: 1.75; }
+    .drawer-socials a { color: var(--accent-emerald-800); text-decoration: none; font-weight: 600; }
+    .drawer-socials a:hover { text-decoration: underline; }
+
+    /* ================= Right Slide-Over Panel (Jurusan Detail, z-50) ================= */
+    .slideover {
+      position: fixed; top: 0; bottom: 0; right: 0; z-index: 50;
+      width: min(480px, 94vw);
+      background: var(--surface-paper);
+      box-shadow: var(--shadow-slideover);
+      display: flex; flex-direction: column;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+    }
+    .slideover.open { transform: translateX(0); visibility: visible; }
+    .slideover-header {
+      background: var(--accent-emerald-900); color: #FFFFFF;
+      padding: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    }
+    .slideover-body { padding: 24px; display: flex; flex-direction: column; gap: 20px; flex: 1; }
+    .slideover-footer {
+      padding: 18px 24px; border-top: 1px solid var(--border-hairline);
+      background: var(--surface-canvas); display: flex; flex-wrap: wrap; gap: 10px;
+    }
+
+    /* ================= Buttons ================= */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 10px 20px; border-radius: var(--radius-md);
+      font-family: var(--font-heading); font-size: 14px; font-weight: 700;
+      text-decoration: none; border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent-emerald-800); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-emerald-700); }
+    .btn-light { background: #FFFFFF; color: var(--accent-emerald-900); }
+    .btn-light:hover { background: var(--accent-emerald-50); }
+    .btn-outline-light { background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.65); }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.12); }
+    .btn-secondary { background: var(--surface-paper); color: var(--text-primary); border-color: var(--border-control); }
+    .btn-secondary:hover { background: var(--surface-subtle); }
+    .btn-danger { background: var(--surface-paper); color: var(--error-700); border-color: var(--error-700); }
+    .btn-danger:hover { background: var(--error-50); }
+    .btn-full { width: 100%; }
+    .btn-sm { min-height: 40px; padding: 7px 13px; font-size: 13px; }
+    .text-link {
+      background: transparent; border: 0; padding: 4px 0;
+      color: var(--accent-emerald-800); font-size: 14px; font-weight: 600;
+      text-decoration: none; border-bottom: 1px solid transparent;
+    }
+    .text-link:hover { border-bottom-color: var(--accent-emerald-800); }
+
+    /* ================= Page Views & Reveal Motion ================= */
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease; }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= FULL-BLEED LAYERED PHOTO HERO ================= */
+    .hero-fullbleed {
+      position: relative;
+      background: var(--accent-emerald-900);
+      color: #FFFFFF;
+      overflow: hidden;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      padding-block: 56px 96px;
+    }
+    @media (min-width: 1024px) {
+      .hero-fullbleed { min-height: 600px; padding-block: 72px 112px; }
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      z-index: 0;
+    }
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        98deg,
+        rgba(6, 78, 59, 0.94) 0%,
+        rgba(15, 23, 42, 0.84) 56%,
+        rgba(15, 23, 42, 0.62) 100%
+      );
+    }
+    .hero-fallback-note {
+      display: none; position: relative; z-index: 2;
+      font-size: 12px; color: var(--accent-gold-200);
+      margin-top: 8px;
+    }
+    .hero-fallback-note.visible { display: block; }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: grid; gap: 36px; align-items: center;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 1024px) {
+      .hero-inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; }
+    }
+    .hero-copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .hero-meta {
+      font-size: 13px; font-weight: 600; color: var(--accent-gold-200);
+      border-left: 3px solid var(--accent-gold-200); padding-left: 12px;
+    }
+    .hero-title {
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+      font-weight: 800; line-height: 1.08; color: #FFFFFF;
+    }
+    .hero-desc {
+      font-size: clamp(1rem, 1.3vw, 1.08rem);
+      line-height: 1.62; color: var(--accent-emerald-100); max-width: 56ch;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px; }
+
+    /* Interactive Hero Highlight Switcher */
+    .hero-switcher {
+      background: rgba(6, 78, 59, 0.92);
+      border: 1px solid rgba(209, 250, 229, 0.30);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .switcher-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid rgba(209, 250, 229, 0.22);
+    }
+    .switcher-tab {
+      background: transparent; border: 0; border-bottom: 2px solid transparent;
+      padding: 13px 6px; min-height: 44px;
+      font-family: var(--font-heading); font-size: 12px; font-weight: 600;
+      color: var(--accent-emerald-100);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    @media (min-width: 640px) { .switcher-tab { font-size: 13px; } }
+    .switcher-tab:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+    .switcher-tab[aria-selected="true"] {
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--accent-gold-200);
+      font-weight: 700;
+      border-bottom-color: var(--accent-gold-200);
+    }
+    .switcher-tab:focus-visible { outline-color: #FFFFFF; outline-offset: -2px; }
+    .switcher-panel { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .switcher-panel-label { font-size: 11px; font-weight: 600; color: var(--accent-gold-200); }
+    .switcher-panel-title { font-family: var(--font-heading); font-size: 21px; font-weight: 800; color: #FFFFFF; line-height: 1.28; }
+    .switcher-panel-text { font-size: 14px; color: var(--accent-emerald-100); line-height: 1.6; }
+
+    /* ================= Unified Stats Strip (z-20 nimpa) ================= */
+    .stats-overlap-wrap { position: relative; z-index: 20; margin-top: -44px; }
+    @media (min-width: 1024px) { .stats-overlap-wrap { margin-top: -54px; } }
+    .stats-strip {
+      display: grid; grid-template-columns: 1fr;
+      background: var(--surface-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-strip);
+      overflow: hidden;
+    }
+    @media (min-width: 768px) { .stats-strip { grid-template-columns: repeat(3, 1fr); } }
+    .stat-cell {
+      display: flex; align-items: center; gap: 18px;
+      padding: 20px 24px; width: 100%; text-align: left;
+      background: transparent; border: 0;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.15s ease;
+    }
+    .stat-cell:last-child { border-bottom: 0; }
+    .stat-cell-gold { border-top: 3px solid var(--accent-gold-800); }
+    @media (min-width: 768px) {
+      .stat-cell { border-bottom: 0; border-right: 1px solid var(--border-hairline); padding: 24px 28px; }
+      .stat-cell:last-child { border-right: 0; }
+    }
+    button.stat-cell:hover { background: var(--surface-subtle); }
+    .stat-value {
+      font-family: var(--font-heading); font-size: clamp(1.85rem, 2.8vw, 2.35rem);
+      font-weight: 800; line-height: 1; color: var(--accent-emerald-800); min-width: 34px;
+    }
+    .stat-cell-gold .stat-value { color: var(--accent-gold-800); }
+    .stat-label { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--text-primary); }
+    .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* ================= Page Header ================= */
+    .page-header {
+      background: var(--surface-canvas);
+      border-bottom: 1px solid var(--border-hairline);
+      padding-block: 36px 28px;
+    }
+    @media (min-width: 1024px) { .page-header { padding-block: 48px 36px; } }
+    .breadcrumb { font-size: 12px; font-weight: 600; color: var(--accent-emerald-800); margin-bottom: 8px; }
+    .page-title { font-size: clamp(1.75rem, 3.2vw, 2.375rem); font-weight: 800; line-height: 1.18; }
+    .page-subtitle { font-size: 15px; color: var(--text-secondary); margin-top: 10px; max-width: 68ch; }
+
+    .section { padding-block: 48px; }
+    @media (min-width: 1024px) { .section { padding-block: 72px; } }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 12px 24px; margin-bottom: 28px;
+    }
+    .section-title { font-size: clamp(1.45rem, 2.4vw, 1.9rem); font-weight: 800; line-height: 1.22; }
+    .section-sub { font-size: 15px; color: var(--text-secondary); margin-top: 4px; }
+
+    /* ================= Interactive Master-Detail Jurusan Showcase ================= */
+    .master-detail {
+      display: grid; gap: 28px; grid-template-columns: 1fr;
+    }
+    @media (min-width: 1024px) {
+      .master-detail { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: stretch; }
+    }
+    .jurusan-picker { border-top: 1px solid var(--border-hairline); display: flex; flex-direction: column; }
+    .jurusan-pick-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      width: 100%; padding: 20px 16px; text-align: left;
+      background: transparent; border: 0; border-bottom: 1px solid var(--border-hairline);
+      border-left: 3px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .jurusan-pick-btn:hover { background: var(--surface-subtle); }
+    .jurusan-pick-btn[aria-selected="true"] {
+      background: var(--surface-paper); border-left-color: var(--accent-emerald-800);
+    }
+    .pick-left { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+    .pick-num { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--accent-emerald-800); flex-shrink: 0; }
+    .pick-name { font-family: var(--font-heading); font-size: 19px; font-weight: 700; color: var(--text-primary); }
+    .pick-meta { font-size: 12px; font-weight: 600; color: var(--text-muted); flex-shrink: 0; }
+
+    .jurusan-spotlight {
+      background: var(--surface-paper);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--accent-emerald-800);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    @media (min-width: 640px) { .jurusan-spotlight { padding: 36px; } }
+    .spot-kicker { font-size: 12px; font-weight: 700; color: var(--accent-gold-800); }
+    .spot-title { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; margin-top: 6px; }
+    .spot-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.65; margin-top: 10px; }
+    .spot-workshop {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-hairline);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .spot-workshop-label { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+    .spot-workshop-val { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--accent-emerald-800); }
+    .spot-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ================= Emerald Contrast Band: TeFa & 7 Ekskul (RHYTHM 3) ================= */
+    .contrast-band {
+      background: var(--accent-emerald-900);
+      color: #FFFFFF;
+      padding-block: 56px;
+    }
+    @media (min-width: 1024px) { .contrast-band { padding-block: 72px; } }
+    .contrast-band h2, .contrast-band h3 { color: #FFFFFF; }
+    .tefa-grid {
+      display: grid; gap: 20px; grid-template-columns: 1fr; margin-bottom: 40px;
+    }
+    @media (min-width: 768px) { .tefa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .tefa-block {
+      border: 1px solid rgba(209, 250, 229, 0.28);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      background: rgba(255, 255, 255, 0.04);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .tefa-tag { font-size: 11px; font-weight: 700; color: var(--accent-gold-200); }
+    .tefa-name { font-family: var(--font-heading); font-size: 21px; font-weight: 700; color: #FFFFFF; }
+    .tefa-desc { font-size: 14px; color: var(--accent-emerald-100); }
+
+    .ekskul-interactive {
+      display: grid; gap: 24px; grid-template-columns: 1fr;
+      padding-top: 32px; border-top: 1px solid rgba(209, 250, 229, 0.22);
+    }
+    @media (min-width: 1024px) {
+      .ekskul-interactive { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); align-items: start; }
+    }
+    .ekskul-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ekskul-btn {
+      min-height: 44px; padding: 10px 18px;
+      background: transparent; color: var(--accent-emerald-100);
+      border: 1px solid rgba(209, 250, 229, 0.38);
+      border-radius: var(--radius-md);
+      font-family: var(--font-heading); font-size: 14px; font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .ekskul-btn:hover { background: rgba(255, 255, 255, 0.10); color: #FFFFFF; }
+    .ekskul-btn[aria-pressed="true"] {
+      background: #FFFFFF; color: var(--accent-emerald-900);
+      border-color: #FFFFFF; font-weight: 700;
+    }
+    .ekskul-btn:focus-visible { outline-color: var(--accent-gold-200); }
+    .ekskul-detail {
+      border-left: 3px solid var(--accent-gold-200);
+      padding-left: 20px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .ekskul-detail-label { font-size: 11px; font-weight: 600; color: var(--accent-gold-200); }
+    .ekskul-detail-name { font-family: var(--font-heading); font-size: 20px; font-weight: 700; color: #FFFFFF; }
+    .ekskul-detail-desc { font-size: 14px; color: var(--accent-emerald-100); line-height: 1.6; }
+
+    /* ================= Berita & Agenda Split ================= */
+    .split-grid { display: grid; gap: 40px; grid-template-columns: 1fr; }
+    @media (min-width: 1024px) {
+      .split-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+    }
+    .hairline-list { border-top: 1px solid var(--border-hairline); }
+    .berita-row {
+      padding-block: 18px; border-bottom: 1px solid var(--border-hairline);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .berita-meta { font-size: 12px; font-weight: 600; color: var(--accent-emerald-800); }
+    .berita-title { font-family: var(--font-heading); font-size: 18px; font-weight: 700; line-height: 1.35; }
+    .berita-summary { font-size: 14px; color: var(--text-secondary); }
+    .berita-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 2px; }
+
+    .agenda-panel {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg); padding: 24px;
+    }
+    .agenda-item {
+      padding-block: 14px; border-bottom: 1px solid var(--border-hairline);
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .agenda-item:last-of-type { margin-bottom: 14px; }
+    .agenda-tag { font-size: 11px; font-weight: 600; color: var(--accent-emerald-800); }
+    .agenda-name { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--text-primary); }
+    .agenda-loc { font-size: 13px; color: var(--text-muted); }
+
+    /* ================= Profil & Sarpras Interactive ================= */
+    .visi-quote { border-left: 4px solid var(--accent-emerald-800); padding: 4px 0 4px 20px; margin-bottom: 40px; }
+    .visi-label { font-size: 12px; font-weight: 600; color: var(--accent-gold-800); margin-bottom: 6px; }
+    .visi-text { font-family: var(--font-heading); font-size: clamp(1.375rem, 2.5vw, 1.75rem); font-weight: 800; line-height: 1.28; }
+    .visi-addr { font-size: 14px; color: var(--text-muted); margin-top: 8px; }
+
+    .notice-grid { display: grid; gap: 16px; grid-template-columns: 1fr; margin-bottom: 44px; }
+    @media (min-width: 768px) { .notice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .empty-notice {
+      background: var(--surface-subtle); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md); padding: 20px 22px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .empty-notice-title { font-family: var(--font-heading); font-size: 16px; font-weight: 700; }
+    .empty-notice-status { font-size: 12px; font-weight: 600; color: var(--accent-gold-800); }
+    .empty-notice-msg { font-size: 13px; color: var(--text-secondary); }
+
+    .tablist {
+      display: flex; flex-wrap: wrap; gap: 4px 24px;
+      border-bottom: 1px solid var(--border-hairline); margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: transparent; border: 0; border-bottom: 2px solid transparent;
+      padding: 12px 2px; min-height: 44px;
+      font-family: var(--font-heading); font-size: 14px; font-weight: 600;
+      color: var(--text-muted); margin-bottom: -1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent-emerald-800); font-weight: 700;
+      border-bottom-color: var(--accent-emerald-800);
+    }
+
+    .facility-detail-bar {
+      background: var(--surface-paper); border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-emerald-800);
+      border-radius: var(--radius-md); padding: 16px 20px;
+      margin-bottom: 18px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .index-grid-4 { display: grid; gap: 0 24px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .index-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .index-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .facility-btn {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      min-height: 48px; padding: 12px 8px; background: transparent; border: 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 14px; font-weight: 500; color: var(--text-primary);
+      transition: background-color 0.12s ease;
+    }
+    .facility-btn:hover { background: var(--surface-subtle); }
+    .facility-btn[aria-pressed="true"] { background: var(--accent-emerald-50); color: var(--accent-emerald-800); font-weight: 700; }
+    .index-num { font-size: 12px; font-weight: 700; color: var(--accent-emerald-800); flex-shrink: 0; }
+
+    .index-grid-2 { display: grid; gap: 0 32px; grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .index-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .bengkel-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      width: 100%; text-align: left; min-height: 52px; padding: 14px 10px;
+      background: transparent; border: 0; border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.12s ease;
+    }
+    .bengkel-btn:hover { background: var(--surface-subtle); }
+    .bengkel-btn[aria-pressed="true"] { background: var(--accent-emerald-50); }
+    .bengkel-name { font-family: var(--font-heading); font-size: 15px; font-weight: 600; color: var(--text-primary); }
+    .bengkel-cat { font-size: 12px; font-weight: 600; color: var(--accent-emerald-800); flex-shrink: 0; }
+
+    /* ================= Layanan & Pagination ================= */
+    .layanan-grid-2 { display: grid; gap: 16px; grid-template-columns: 1fr; margin-bottom: 36px; }
+    @media (min-width: 768px) { .layanan-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+    .layanan-flat {
+      background: var(--surface-paper); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md); padding: 22px 24px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .layanan-flat-kicker { font-size: 12px; font-weight: 600; color: var(--accent-gold-800); }
+    .layanan-flat-title { font-family: var(--font-heading); font-size: 19px; font-weight: 700; }
+    .layanan-flat-desc { font-size: 14px; color: var(--text-secondary); }
+    .unit-panel {
+      background: var(--accent-emerald-900); color: #FFFFFF;
+      border-radius: var(--radius-md); padding: 22px 24px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .unit-panel-tag { font-size: 12px; font-weight: 600; color: var(--accent-gold-200); }
+    .unit-panel-name { font-family: var(--font-heading); font-size: 20px; font-weight: 700; color: #FFFFFF; }
+
+    .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; }
+    .page-btn {
+      min-width: 44px; min-height: 44px; padding: 0 14px;
+      background: var(--surface-paper); color: var(--text-primary);
+      border: 1px solid var(--border-control); border-radius: var(--radius-md);
+      font-family: var(--font-heading); font-size: 14px; font-weight: 600;
+    }
+    .page-btn[aria-current="page"] {
+      background: var(--accent-emerald-800); color: #FFFFFF; border-color: var(--accent-emerald-800);
+    }
+    .page-btn:hover:not(:disabled):not([aria-current="page"]) { background: var(--surface-subtle); }
+
+    /* ================= Forms & Auth ================= */
+    .search-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 18px; }
+    .search-group { flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .input, .textarea, .select {
+      width: 100%; min-height: 46px; padding: 10px 14px;
+      font-size: 16px; color: var(--text-primary);
+      background: var(--surface-subtle); border: 1px solid var(--border-control);
+      border-radius: var(--radius-md);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .textarea { min-height: 112px; resize: vertical; }
+    .input:focus, .textarea:focus, .select:focus {
+      background: var(--surface-paper); border-color: var(--accent-emerald-800);
+    }
+    .input.invalid, .textarea.invalid {
+      background: var(--error-50); border-color: var(--error-700); border-width: 1.5px;
+    }
+    .field-error { font-size: 13px; font-weight: 600; color: var(--error-700); }
+    .form-panel {
+      background: var(--surface-paper); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg); padding: 24px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    @media (min-width: 640px) { .form-panel { padding: 32px; } }
+    .alert-success {
+      background: var(--accent-emerald-50); color: var(--accent-emerald-900);
+      border: 1px solid var(--accent-emerald-800);
+      border-radius: var(--radius-md); padding: 14px 16px;
+      font-size: 14px; font-weight: 600;
+    }
+    .alert-info {
+      background: var(--accent-gold-100); color: var(--accent-gold-800);
+      border: 1px solid var(--accent-gold-800);
+      border-radius: var(--radius-md); padding: 12px 16px;
+      font-size: 13px; font-weight: 600;
+    }
+    .alert-error {
+      background: var(--error-50); color: var(--error-700);
+      border: 1px solid var(--error-700);
+      border-radius: var(--radius-md); padding: 12px 16px;
+      font-size: 13px; font-weight: 600;
+    }
+
+    .kontak-grid { display: grid; gap: 36px; grid-template-columns: 1fr; }
+    @media (min-width: 1024px) {
+      .kontak-grid { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 48px; align-items: start; }
+    }
+    .map-frame {
+      width: 100%; aspect-ratio: 5 / 2; border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md); background: var(--surface-subtle);
+    }
+
+    .login-shell {
+      max-width: 460px; margin: 0 auto;
+    }
+
+    /* ================= Kelola Table ================= */
+    .table-wrap {
+      width: 100%; overflow-x: auto;
+      background: var(--surface-paper); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+    .data-table { width: 100%; min-width: 680px; border-collapse: collapse; text-align: left; }
+    .data-table th {
+      background: var(--surface-subtle); font-size: 12px; font-weight: 600;
+      color: var(--text-muted); padding: 12px 16px; border-bottom: 1px solid var(--border-hairline);
+    }
+    .data-table td {
+      padding: 14px 16px; border-bottom: 1px solid var(--border-hairline);
+      font-size: 14px; vertical-align: middle;
+    }
+    .data-table tr:last-child td { border-bottom: 0; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .status-text-pub { color: var(--accent-emerald-800); font-weight: 700; font-size: 13px; }
+    .status-text-draft { color: var(--accent-gold-800); font-weight: 700; font-size: 13px; }
+    .table-scroll-hint { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+    @media (min-width: 768px) { .table-scroll-hint { display: none; } }
+
+    .inbox-item {
+      background: var(--surface-paper); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md); padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .inbox-item.unread { border-left: 3px solid var(--accent-emerald-800); }
+    .inbox-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+
+    /* ================= Modal Overlay (z-50) ================= */
+    .modal-wrap {
+      position: fixed; inset: 0; z-index: 50;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-wrap.open { display: flex; }
+    .modal-dialog {
+      width: 100%; max-width: 640px; max-height: calc(100dvh - 32px);
+      overflow-y: auto; background: var(--surface-paper);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-modal);
+      padding: 24px; display: flex; flex-direction: column; gap: 16px;
+    }
+    @media (min-width: 640px) { .modal-dialog { padding: 28px 32px; } }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);
+    }
+    .upload-zone {
+      border: 1px dashed var(--accent-emerald-800); background: var(--accent-emerald-50);
+      border-radius: var(--radius-md); padding: 18px; text-align: center;
+      display: flex; flex-direction: column; gap: 6px; align-items: center;
+    }
+    .upload-preview { max-height: 160px; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline); }
+
+    /* Toast feedback */
+    .live-toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 60; background: var(--text-primary); color: #FFFFFF;
+      padding: 12px 20px; border-radius: var(--radius-md);
+      font-size: 13px; font-weight: 600;
+      box-shadow: var(--shadow-modal);
+    }
+
+    /* ================= Footer ================= */
+    .site-footer { background: var(--accent-emerald-900); color: #FFFFFF; padding-block: 48px 32px; }
+    .footer-grid {
+      display: grid; gap: 32px; grid-template-columns: 1fr;
+      padding-bottom: 28px; border-bottom: 1px solid rgba(209, 250, 229, 0.25);
+    }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; } }
+    .footer-heading { font-family: var(--font-heading); font-size: 14px; font-weight: 700; color: #FFFFFF; margin-bottom: 12px; }
+    .footer-text { font-size: 13px; color: var(--accent-emerald-100); line-height: 1.65; }
+    .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { font-size: 13px; color: var(--accent-emerald-100); text-decoration: none; display: inline-block; padding-block: 2px; }
+    .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
+    .footer-legal { padding-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .footer-legal p { font-size: 12px; color: #FFFFFF; }
+    .footer-legal .attr { font-size: 11px; color: var(--accent-emerald-100); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- TopBar Hybrid -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#beranda" class="brand" data-route="beranda">
+        <svg class="brand-logo" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" fill="#065F46"/>
+          <path d="M18 5.5L20 12.2L26.8 9.2L22.9 15.2L29.5 18L22.9 20.8L26.8 26.8L20 23.8L18 30.5L16 23.8L9.2 26.8L13.1 20.8L6.5 18L13.1 15.2L9.2 9.2L16 12.2L18 5.5Z" fill="#D1FAE5"/>
+          <circle cx="18" cy="18" r="5" fill="#064E3B"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">SMK Mutusuka</span>
+          <span class="brand-sub">SMK Muhammadiyah 1 Surakarta</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="#beranda" class="nav-link" data-route="beranda" aria-current="page">Beranda</a>
+        <a href="#profil" class="nav-link" data-route="profil">Profil</a>
+        <a href="#layanan" class="nav-link" data-route="layanan">Layanan</a>
+        <a href="#berita" class="nav-link" data-route="berita">Berita</a>
+        <a href="#agenda" class="nav-link" data-route="agenda">Agenda</a>
+        <a href="#kontak" class="nav-link" data-route="kontak">Kontak</a>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="topbar-status-link tabular">Akreditasi A</span>
+        <button type="button" id="open-drawer-btn" class="menu-trigger" aria-label="Buka Dashboard Navigasi" aria-expanded="false" aria-controls="left-drawer">
+          <span>Menu</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6.5H20M4 12H20M4 17.5H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Scrim Overlay (z-40) -->
+  <div id="scrim" class="scrim" aria-hidden="true"></div>
+
+  <!-- Left Overlay Drawer (z-50) -->
+  <aside id="left-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" hidden>
+    <div class="drawer-header">
+      <div class="drawer-header-top">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="17" fill="#065F46"/>
+            <path d="M18 5.5L20 12.2L26.8 9.2L22.9 15.2L29.5 18L22.9 20.8L26.8 26.8L20 23.8L18 30.5L16 23.8L9.2 26.8L13.1 20.8L6.5 18L13.1 15.2L9.2 9.2L16 12.2L18 5.5Z" fill="#D1FAE5"/>
+            <circle cx="18" cy="18" r="5" fill="#064E3B"/>
+          </svg>
+          <div>
+            <div id="drawer-heading" class="drawer-title">SMK Mutusuka</div>
+            <div class="drawer-sub">Dashboard Navigasi</div>
+          </div>
+        </div>
+        <button type="button" id="close-drawer-btn" class="overlay-close" aria-label="Tutup Dashboard Navigasi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-meta tabular">NPSN 20328105 | Akreditasi A | Program Keunggulan</div>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label">Navigasi Utama</span>
+      <nav class="drawer-nav" aria-label="Menu dalam drawer">
+        <button type="button" class="drawer-nav-btn" data-route="beranda" aria-current="page">Beranda</button>
+        <button type="button" class="drawer-nav-btn" data-route="profil">Profil dan Sarpras</button>
+        <button type="button" class="drawer-nav-btn" data-route="layanan">Jurusan dan Ekstrakurikuler</button>
+        <button type="button" class="drawer-nav-btn" data-route="berita">Berita Sekolah</button>
+        <button type="button" class="drawer-nav-btn" data-route="agenda">Agenda dan Kalender</button>
+        <button type="button" class="drawer-nav-btn" data-route="kontak">Kontak dan Lokasi</button>
+      </nav>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label">Pintasan 4 Jurusan (Buka Detail)</span>
+      <div id="drawer-jurusan-shortcuts"></div>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label">Dashboard Pengurus</span>
+      <div id="drawer-auth-panel" style="padding-inline:8px;display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label">Media Sosial Resmi</span>
+      <div class="drawer-socials">
+        TikTok: <a href="https://www.tiktok.com/@smk_mutusuka" target="_blank" rel="noopener noreferrer">@smk_mutusuka</a><br>
+        Instagram: <a href="https://www.instagram.com/smk_mutusuka" target="_blank" rel="noopener noreferrer">@smk_mutusuka</a><br>
+        Threads: <a href="https://www.threads.net/@smk_mutusuka" target="_blank" rel="noopener noreferrer">@smk_mutusuka</a><br>
+        Facebook: Smk Mutusuka<br>
+        X: <a href="https://x.com/SMKMUTUSUKa" target="_blank" rel="noopener noreferrer">@SMKMUTUSUKa</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Slide-Over Jurusan Detail (z-50) -->
+  <aside id="jurusan-slideover" class="slideover" role="dialog" aria-modal="true" aria-labelledby="so-title" hidden>
+    <div class="slideover-header">
+      <div>
+        <div id="so-kicker" style="font-size:12px;font-weight:700;color:var(--accent-gold-200);"></div>
+        <h2 id="so-title" style="color:#FFFFFF;font-size:24px;font-weight:800;margin-top:4px;"></h2>
+      </div>
+      <button type="button" id="close-so-btn" class="overlay-close" aria-label="Tutup panel detail jurusan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="slideover-body">
+      <p id="so-desc" style="font-size:15px;color:var(--text-secondary);line-height:1.68;"></p>
+      <div style="border-top:1px solid var(--border-hairline);padding-top:16px;">
+        <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:4px;">Fasilitas Bengkel Terkait</div>
+        <div id="so-workshop" style="font-family:var(--font-heading);font-size:16px;font-weight:700;color:var(--accent-emerald-800);"></div>
+      </div>
+      <div style="border-top:1px solid var(--border-hairline);padding-top:16px;">
+        <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:8px;">Fokus Pembelajaran</div>
+        <ul id="so-focus" style="margin:0;padding-left:18px;font-size:14px;color:var(--text-secondary);line-height:1.75;"></ul>
+      </div>
+      <div class="empty-notice" style="margin-top:auto;">
+        <div class="empty-notice-status">Catatan data</div>
+        <p class="empty-notice-msg">Rincian kurikulum dan prospek kerja resmi menunggu dokumen tambahan dari kaprodi masing-masing jurusan.</p>
+      </div>
+    </div>
+    <div class="slideover-footer">
+      <button type="button" id="so-ask-btn" class="btn btn-primary" style="flex:1;">Tanya Jurusan Ini</button>
+      <button type="button" id="so-close-footer" class="btn btn-secondary">Tutup</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main-content">
+
+    <!-- ================= VIEW 1: BERANDA ================= -->
+    <section id="view-beranda" class="page-view active" aria-labelledby="hero-h1">
+      <!-- Full-Bleed Layered Photo Hero -->
+      <div class="hero-fullbleed">
+        <img
+          id="hero-img"
+          class="hero-bg-img"
+          src="https://mutusuka.sch.id/wp-content/uploads/2026/07/cropped-1.png"
+          alt="Lingkungan dan kegiatan SMK Muhammadiyah 1 Surakarta"
+          width="1440"
+          height="680"
+          fetchpriority="high"
+          decoding="async"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="hero-meta tabular">SMK Program Keunggulan | NPSN 20328105 | Akreditasi A</p>
+            <h1 id="hero-h1" class="hero-title">SMK Muhammadiyah 1 Surakarta</h1>
+            <p class="hero-desc">Pendidikan kejuruan teknik berlandaskan nilai keislaman dan Kemuhammadiyahan di Joyotakan, Surakarta, di bawah naungan PDM Kota Surakarta.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-light" data-route="kontak" data-prefill="Informasi Pendaftaran SPMB">Informasi SPMB</button>
+              <button type="button" class="btn btn-outline-light" data-route="profil">Profil Sekolah</button>
+            </div>
+            <p id="hero-fallback-note" class="hero-fallback-note">Catatan: Foto resmi mutusuka.sch.id tidak dapat dimuat pada koneksi saat ini; latar hijau tua sekolah ditampilkan sebagai pengganti.</p>
+          </div>
+
+          <!-- Interactive Highlight Switcher -->
+          <div class="hero-switcher" role="region" aria-label="Sorotan informasi sekolah">
+            <div class="switcher-tabs" role="tablist" aria-label="Pilih sorotan hero">
+              <button type="button" role="tab" class="switcher-tab" data-sw="visi" aria-selected="true">Visi</button>
+              <button type="button" role="tab" class="switcher-tab" data-sw="jurusan" aria-selected="false">4 Jurusan</button>
+              <button type="button" role="tab" class="switcher-tab" data-sw="tefa" aria-selected="false">TeFa</button>
+              <button type="button" role="tab" class="switcher-tab" data-sw="spmb" aria-selected="false">SPMB</button>
+            </div>
+            <div id="switcher-panel" class="switcher-panel" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified Overlapping Stats Strip (z-20 nimpa) -->
+      <div class="container stats-overlap-wrap">
+        <div class="stats-strip" role="region" aria-label="Ringkasan angka sekolah">
+          <button type="button" class="stat-cell stat-cell-gold" data-route="profil">
+            <span class="stat-value tabular">A</span>
+            <span>
+              <span class="stat-label" style="display:block;">Akreditasi Resmi</span>
+              <span class="stat-sub" style="display:block;">SMK Program Keunggulan</span>
+            </span>
+          </button>
+          <button type="button" class="stat-cell" data-route="layanan" data-filter="jurusan">
+            <span class="stat-value tabular">4</span>
+            <span>
+              <span class="stat-label" style="display:block;">Program Keahlian</span>
+              <span class="stat-sub" style="display:block;">Mesin, Las, TSM, TKR</span>
+            </span>
+          </button>
+          <button type="button" class="stat-cell" data-route="layanan" data-filter="ekstrakurikuler">
+            <span class="stat-value tabular">7</span>
+            <span>
+              <span class="stat-label" style="display:block;">Ekstrakurikuler</span>
+              <span class="stat-sub" style="display:block;">Klik untuk melihat daftar</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Master-Detail Showcase: 4 Jurusan -->
+      <div class="container section reveal">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Jelajahi 4 Program Keahlian</h2>
+            <p class="section-sub">Pilih jurusan di sisi kiri untuk melihat ringkasan bengkel praktik, lalu buka detail lengkap atau tanyakan langsung.</p>
+          </div>
+          <button type="button" class="text-link" data-route="layanan" data-filter="semua">Semua jurusan dan ekstrakurikuler</button>
+        </div>
+
+        <div class="master-detail">
+          <div id="jurusan-picker" class="jurusan-picker" role="tablist" aria-label="Pilih program keahlian"></div>
+          <div id="jurusan-spotlight" class="jurusan-spotlight" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Emerald Contrast Band: Teaching Factory & 7 Ekstrakurikuler (RHYTHM 3) -->
+      <section class="contrast-band reveal" aria-labelledby="band-tefa-title">
+        <div class="container">
+          <div class="section-head" style="margin-bottom:24px;">
+            <div>
+              <h2 id="band-tefa-title" class="section-title">Unit Produksi, TeFa, dan Ekstrakurikuler</h2>
+              <p style="font-size:15px;color:var(--accent-emerald-100);margin-top:4px;">Penguatan praktik kerja nyata bersama 7 kegiatan pembentuk karakter siswa.</p>
+            </div>
+            <button type="button" class="btn btn-outline-light btn-sm" data-route="profil" data-sarpras-tab="bengkel">Lihat 6 Bengkel</button>
+          </div>
+
+          <div class="tefa-grid">
+            <article class="tefa-block">
+              <span class="tefa-tag">Teaching Factory</span>
+              <h3 class="tefa-name">Bengkel Enduro (TeFa)</h3>
+              <p class="tefa-desc">Unit Teaching Factory pendukung pembelajaran praktik langsung berstandar bengkel bagi siswa jurusan otomotif.</p>
+            </article>
+            <article class="tefa-block">
+              <span class="tefa-tag">Unit Produksi</span>
+              <h3 class="tefa-name">Bengkel M-Top (UP)</h3>
+              <p class="tefa-desc">Unit Produksi sekolah yang menghadirkan pengalaman layanan teknis dan manajemen kerja bagi siswa.</p>
+            </article>
+          </div>
+
+          <div class="ekskul-interactive">
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--accent-gold-200);margin-bottom:12px;">Pilih ekstrakurikuler (7 kegiatan aktif):</div>
+              <div id="ekskul-chips" class="ekskul-chips"></div>
+            </div>
+            <div id="ekskul-detail" class="ekskul-detail" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Asymmetric Berita (62%) + Agenda (38%) -->
+      <div class="container section reveal">
+        <div class="split-grid">
+          <div>
+            <div class="section-head" style="margin-bottom: 12px;">
+              <h2 class="section-title">Berita Terbaru</h2>
+              <button type="button" class="text-link" data-route="berita">Semua berita</button>
+            </div>
+            <div id="home-berita-list" class="hairline-list"></div>
+          </div>
+
+          <aside class="agenda-panel" aria-labelledby="home-agenda-title">
+            <h2 id="home-agenda-title" style="font-size:20px;font-weight:800;margin-bottom:12px;">Agenda dan Kalender Akademik</h2>
+            <div style="border-top:1px solid var(--border-hairline);">
+              <div class="agenda-item">
+                <span class="agenda-tag">SPMB / PPDB</span>
+                <div class="agenda-name">Informasi Pendaftaran Peserta Didik Baru</div>
+                <div class="agenda-loc">Ruang SPMB, SMK Muhammadiyah 1 Surakarta</div>
+              </div>
+              <div class="agenda-item">
+                <span class="agenda-tag">Layanan</span>
+                <div class="agenda-name">Kunjungan dan Konsultasi Wali Murid</div>
+                <div class="agenda-loc">Jl. Kahayan 1 No.1, Joyotakan, Surakarta</div>
+              </div>
+              <div class="agenda-item">
+                <span class="agenda-tag">Kurikulum</span>
+                <div class="agenda-name">Pembaruan Kalender Akademik</div>
+                <div class="agenda-loc">Menunggu konfirmasi resmi pengurus sekolah</div>
+              </div>
+            </div>
+            <button type="button" class="text-link" data-route="agenda">Lihat seluruh agenda</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: PROFIL DAN SARPRAS INTERAKTIF ================= -->
+    <section id="view-profil" class="page-view" aria-labelledby="profil-h1">
+      <div class="page-header">
+        <div class="container">
+          <div class="breadcrumb">Beranda / Profil Sekolah</div>
+          <h1 id="profil-h1" class="page-title">SMK Muhammadiyah 1 Surakarta</h1>
+          <p class="page-subtitle tabular">NPSN 20328105 | Status: SMK Program Keunggulan | Akreditasi A | PDM Kota Surakarta</p>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="visi-quote">
+          <div class="visi-label">Visi Sekolah</div>
+          <p class="visi-text">Berakhlak mulia, Profesional, dan berwawasan global</p>
+          <p class="visi-addr tabular">Jl. Kahayan 1 No.1, Joyotakan, Kec. Serengan, Kota Surakarta, Jawa Tengah 57157</p>
+        </div>
+
+        <h2 class="section-title" style="margin-bottom: 16px;">Status Verifikasi Informasi Sekolah</h2>
+        <div class="notice-grid">
+          <article class="empty-notice">
+            <h3 class="empty-notice-title">Sejarah Sekolah</h3>
+            <div class="empty-notice-status">Menunggu konfirmasi resmi</div>
+            <p class="empty-notice-msg">Sedang menunggu konfirmasi resmi pihak sekolah. Bagian ini tidak dikarang agar tetap akurat.</p>
+          </article>
+          <article class="empty-notice">
+            <h3 class="empty-notice-title">Misi Sekolah</h3>
+            <div class="empty-notice-status">Menunggu konfirmasi resmi</div>
+            <p class="empty-notice-msg">Dokumen misi terbaru akan ditampilkan setelah mendapat verifikasi dari manajemen sekolah.</p>
+          </article>
+          <article class="empty-notice">
+            <h3 class="empty-notice-title">Kepala Sekolah dan Pengurus</h3>
+            <div class="empty-notice-status">Menunggu izin tertulis</div>
+            <p class="empty-notice-msg">Foto dan profil pimpinan hanya ditampilkan setelah izin tertulis dari pihak AUM diterima.</p>
+          </article>
+          <article class="empty-notice">
+            <h3 class="empty-notice-title">Prestasi 3 Tahun Terakhir</h3>
+            <div class="empty-notice-status">Belum tersedia</div>
+            <p class="empty-notice-msg">Data prestasi 3 tahun terakhir belum tersedia dari pihak sekolah dan siap diperbarui lewat Admin.</p>
+          </article>
+        </div>
+
+        <h2 class="section-title" style="margin-bottom: 12px;">Sarana dan Prasarana</h2>
+        <div class="search-bar">
+          <div class="search-group">
+            <label for="sarpras-search">Cari ruang atau bengkel</label>
+            <input type="search" id="sarpras-search" class="input" placeholder="Misal: Masjid, Komputer, Enduro, Pengelasan">
+          </div>
+          <button type="button" id="sarpras-reset-btn" class="btn btn-secondary">Reset</button>
+        </div>
+
+        <div class="tablist" role="tablist" aria-label="Kategori sarana dan prasarana">
+          <button type="button" role="tab" id="tab-gedung" class="tab-btn tabular" aria-selected="true" aria-controls="panel-gedung">Gedung dan Ruang (16)</button>
+          <button type="button" role="tab" id="tab-bengkel" class="tab-btn tabular" aria-selected="false" aria-controls="panel-bengkel">Bengkel Praktik dan TeFa (6)</button>
+        </div>
+
+        <div id="facility-detail-bar" class="facility-detail-bar" aria-live="polite">
+          <span style="font-size:11px;font-weight:700;color:var(--accent-gold-800);">Detail Fasilitas</span>
+          <strong id="fd-name" style="font-family:var(--font-heading);font-size:16px;">Klik salah satu ruang atau bengkel di bawah</strong>
+          <span id="fd-desc" style="font-size:13px;color:var(--text-secondary);">Ringkasan fungsi fasilitas akan tampil di sini tanpa meninggalkan halaman.</span>
+        </div>
+
+        <div id="panel-gedung" role="tabpanel" aria-labelledby="tab-gedung">
+          <div class="index-grid-4 tabular" id="gedung-list"></div>
+        </div>
+        <div id="panel-bengkel" role="tabpanel" aria-labelledby="tab-bengkel" hidden>
+          <div class="index-grid-2" id="bengkel-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: LAYANAN DAN PROGRAM ================= -->
+    <section id="view-layanan" class="page-view" aria-labelledby="layanan-h1">
+      <div class="page-header">
+        <div class="container">
+          <div class="breadcrumb">Beranda / Layanan dan Program</div>
+          <h1 id="layanan-h1" class="page-title">Jurusan, Ekstrakurikuler, dan TeFa</h1>
+          <p class="page-subtitle tabular">4 Program Keahlian Teknik, 7 Ekstrakurikuler aktif, dan 2 Unit Produksi atau Teaching Factory.</p>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="tablist" role="tablist" aria-label="Filter kategori layanan">
+          <button type="button" role="tab" class="tab-btn layanan-filter tabular" data-filter="semua" aria-selected="true">Semua (13)</button>
+          <button type="button" role="tab" class="tab-btn layanan-filter tabular" data-filter="jurusan" aria-selected="false">Jurusan (4)</button>
+          <button type="button" role="tab" class="tab-btn layanan-filter tabular" data-filter="ekstrakurikuler" aria-selected="false">Ekstrakurikuler (7)</button>
+          <button type="button" role="tab" class="tab-btn layanan-filter tabular" data-filter="unit_produksi" aria-selected="false">Unit Produksi dan TeFa (2)</button>
+        </div>
+        <div id="layanan-content"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: BERITA (FILTER + SEARCH + PAGINATION 6/HAL) ================= -->
+    <section id="view-berita" class="page-view" aria-labelledby="berita-h1">
+      <div class="page-header">
+        <div class="container">
+          <div class="breadcrumb">Beranda / Berita</div>
+          <h1 id="berita-h1" class="page-title">Berita dan Informasi Sekolah</h1>
+          <p class="page-subtitle">Filter kategori, pencarian langsung, dan navigasi halaman (6 berita per halaman sesuai kontrak API).</p>
+        </div>
+      </div>
+
+      <div class="container section">
+        <form id="berita-search-form" class="search-bar" role="search">
+          <div class="search-group">
+            <label for="berita-search-input">Cari berita</label>
+            <input type="search" id="berita-search-input" class="input" placeholder="Ketik kata kunci, misal: bengkel atau ekstrakurikuler">
+          </div>
+          <div style="flex:0 1 220px;display:flex;flex-direction:column;gap:6px;">
+            <label for="berita-cat-select" style="font-size:13px;font-weight:600;">Kategori</label>
+            <select id="berita-cat-select" class="select">
+              <option value="semua">Semua Kategori</option>
+              <option value="Program Keunggulan">Program Keunggulan</option>
+              <option value="Teaching Factory">Teaching Factory</option>
+              <option value="Ekstrakurikuler">Ekstrakurikuler</option>
+              <option value="Layanan Sekolah">Layanan Sekolah</option>
+            </select>
+          </div>
+          <button type="button" id="berita-reset-btn" class="btn btn-secondary">Reset</button>
+        </form>
+        <p id="berita-count" style="font-size:13px;color:var(--text-muted);margin-bottom:12px;" class="tabular" aria-live="polite"></p>
+        <div id="berita-public-list" class="hairline-list"></div>
+        <nav id="berita-pagination" class="pagination" aria-label="Navigasi halaman berita"></nav>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 5: AGENDA (TABS) ================= -->
+    <section id="view-agenda" class="page-view" aria-labelledby="agenda-h1">
+      <div class="page-header">
+        <div class="container">
+          <div class="breadcrumb">Beranda / Agenda</div>
+          <h1 id="agenda-h1" class="page-title">Agenda dan Kalender Akademik</h1>
+          <p class="page-subtitle">Dipisahkan menjadi agenda akan datang dan agenda sudah terlaksana.</p>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="tablist" role="tablist" aria-label="Filter waktu agenda">
+          <button type="button" role="tab" id="atab-upcoming" class="tab-btn" aria-selected="true" aria-controls="apanel-upcoming">Akan Datang</button>
+          <button type="button" role="tab" id="atab-past" class="tab-btn" aria-selected="false" aria-controls="apanel-past">Sudah Terlaksana</button>
+        </div>
+
+        <div id="apanel-upcoming" role="tabpanel" aria-labelledby="atab-upcoming">
+          <div class="hairline-list">
+            <article class="berita-row">
+              <span class="berita-meta">SPMB / PPDB</span>
+              <h2 class="berita-title">Layanan Informasi Pendaftaran Peserta Didik Baru</h2>
+              <p class="berita-summary">Tempat: Ruang SPMB, SMK Muhammadiyah 1 Surakarta. Jadwal rinci mengikuti pengumuman resmi sekolah.</p>
+            </article>
+            <article class="berita-row">
+              <span class="berita-meta">Layanan Wali Murid</span>
+              <h2 class="berita-title">Kunjungan dan Konsultasi Calon Wali Murid</h2>
+              <p class="berita-summary">Tempat: Jl. Kahayan 1 No.1, Joyotakan, Serengan. Kontak resmi: 0851-1363-4442.</p>
+            </article>
+            <article class="berita-row">
+              <span class="berita-meta">Kurikulum</span>
+              <h2 class="berita-title">Pembaruan Jadwal Kalender Akademik</h2>
+              <p class="berita-summary">Menunggu konfirmasi resmi kalender akademik dari bidang kurikulum sekolah.</p>
+            </article>
+          </div>
+        </div>
+        <div id="apanel-past" role="tabpanel" aria-labelledby="atab-past" hidden>
+          <div class="empty-notice">
+            <h2 class="empty-notice-title">Belum ada arsip agenda terlaksana</h2>
+            <p class="empty-notice-msg">Data kegiatan yang sudah terlaksana menunggu konfirmasi dari pengurus dan siap ditambahkan melalui Django Admin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 6: KONTAK ================= -->
+    <section id="view-kontak" class="page-view" aria-labelledby="kontak-h1">
+      <div class="page-header">
+        <div class="container">
+          <div class="breadcrumb">Beranda / Kontak</div>
+          <h1 id="kontak-h1" class="page-title">Hubungi Sekolah</h1>
+          <p class="page-subtitle">Pertanyaan mengenai informasi SPMB/PPDB, jurusan, kunjungan wali murid, atau kerja sama industri.</p>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="kontak-grid">
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div>
+              <h2 style="font-size:20px;font-weight:700;margin-bottom:8px;">Alamat dan Kontak Resmi</h2>
+              <p style="font-size:15px;color:var(--text-secondary);margin-bottom:10px;">Jl. Kahayan 1 No.1, Joyotakan, Kec. Serengan, Kota Surakarta, Jawa Tengah 57157</p>
+              <p class="tabular" style="font-size:14px;font-weight:600;">Telepon / WhatsApp: 0851-1363-4442</p>
+              <p style="font-size:14px;color:var(--text-secondary);">Email: smk_muh1ska@yahoo.com</p>
+            </div>
+
+            <div>
+              <iframe
+                class="map-frame"
+                title="Peta lokasi SMK Muhammadiyah 1 Surakarta"
+                src="https://www.google.com/maps?q=SMK+Muhammadiyah+1+Surakarta+Joyotakan&output=embed"
+                width="600" height="240" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <div style="margin-top:12px;">
+                <a class="btn btn-secondary btn-sm" href="https://maps.google.com/?q=Jl.+Kahayan+1+No.1,+Joyotakan,+Serengan,+Surakarta" target="_blank" rel="noopener noreferrer">Buka di Google Maps</a>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--border-hairline);padding-top:16px;">
+              <h3 style="font-size:14px;font-weight:700;margin-bottom:6px;">Media Sosial Resmi</h3>
+              <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;">
+                TikTok, Instagram, Threads: @smk_mutusuka<br>
+                Facebook: Smk Mutusuka | X: @SMKMUTUSUKa
+              </p>
+            </div>
+          </div>
+
+          <form id="contact-form" class="form-panel" novalidate>
+            <div>
+              <h2 style="font-size:20px;font-weight:700;">Kirim Pesan</h2>
+              <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">Simulasi endpoint POST /api/pesan/ dengan validasi per kolom. Pesan yang dikirim akan masuk ke halaman Kelola.</p>
+            </div>
+            <div id="contact-success" class="alert-success" role="status" hidden></div>
+            <div class="field">
+              <label for="c-nama">Nama Lengkap</label>
+              <input id="c-nama" name="nama" type="text" class="input" autocomplete="name" placeholder="Masukkan nama lengkap Anda" required>
+              <span id="err-nama" class="field-error" role="alert" hidden></span>
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" name="email" type="email" inputmode="email" class="input" autocomplete="email" placeholder="nama@contoh.com" required>
+              <span id="err-email" class="field-error" role="alert" hidden></span>
+            </div>
+            <div class="field">
+              <label for="c-subjek">Subjek</label>
+              <input id="c-subjek" name="subjek" type="text" class="input" placeholder="Contoh: Informasi SPMB" required>
+              <span id="err-subjek" class="field-error" role="alert" hidden></span>
+            </div>
+            <div class="field">
+              <label for="c-pesan">Pesan</label>
+              <textarea id="c-pesan" name="pesan" class="textarea" placeholder="Tulis pesan Anda minimal 20 karakter" required></textarea>
+              <span id="err-pesan" class="field-error" role="alert" hidden></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 7: MASUK STAF (/masuk) ================= -->
+    <section id="view-masuk" class="page-view" aria-labelledby="masuk-h1">
+      <div class="page-header">
+        <div class="container">
+          <div class="breadcrumb">Beranda / Masuk Pengurus</div>
+          <h1 id="masuk-h1" class="page-title">Masuk Dashboard Pengurus</h1>
+          <p class="page-subtitle">Simulasi autentikasi JWT (POST /api/auth/token/) untuk mengakses halaman /kelola.</p>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="login-shell">
+          <form id="login-form" class="form-panel" novalidate>
+            <div id="login-guard-notice" class="alert-info" hidden>Anda harus login sebagai staf terlebih dahulu untuk membuka halaman /kelola.</div>
+            <div id="login-error" class="alert-error" role="alert" hidden></div>
+
+            <div class="field">
+              <label for="l-user">Username Staf</label>
+              <input id="l-user" type="text" class="input" autocomplete="username" placeholder="staf_mutusuka" required>
+            </div>
+            <div class="field">
+              <label for="l-pass">Kata Sandi</label>
+              <input id="l-pass" type="password" class="input" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Masuk ke Halaman Kelola</button>
+            <button type="button" id="demo-fill-btn" class="btn btn-secondary btn-full btn-sm">Isi Kredensial Demo Staf (Simulasi Preview)</button>
+            <p style="font-size:12px;color:var(--text-muted);text-align:center;">Kredensial demo ini hanya untuk simulasi preview HTML lokal, bukan akun produksi.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 8: DASHBOARD KELOLA (/kelola) ================= -->
+    <section id="view-kelola" class="page-view" aria-labelledby="kelola-h1">
+      <div class="page-header">
+        <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+          <div>
+            <div class="breadcrumb">Dashboard Pengurus / Kelola (Terautentikasi)</div>
+            <h1 id="kelola-h1" class="page-title">Kelola Berita dan Pesan Masuk</h1>
+            <p class="page-subtitle">Masuk sebagai <strong id="logged-user-label">staf_mutusuka</strong>. Perubahan langsung memperbarui halaman publik.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" id="open-news-modal-btn" class="btn btn-primary">Tambah Berita</button>
+            <button type="button" id="logout-btn" class="btn btn-secondary">Keluar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="stats-strip" style="box-shadow:none;margin-bottom:28px;" role="region" aria-label="Ringkasan data kelola">
+          <div class="stat-cell">
+            <span id="metric-pub" class="stat-value tabular">0</span>
+            <span><span class="stat-label" style="display:block;">Berita Terbit</span><span class="stat-sub" style="display:block;">Tampil di halaman publik</span></span>
+          </div>
+          <div class="stat-cell stat-cell-gold">
+            <span id="metric-draft" class="stat-value tabular">0</span>
+            <span><span class="stat-label" style="display:block;">Draf Berita</span><span class="stat-sub" style="display:block;">Tersembunyi dari publik</span></span>
+          </div>
+          <div class="stat-cell">
+            <span id="metric-unread" class="stat-value tabular">0</span>
+            <span><span class="stat-label" style="display:block;">Pesan Belum Dibaca</span><span class="stat-sub" style="display:block;">Perlu ditinjau pengurus</span></span>
+          </div>
+        </div>
+
+        <div class="tablist" role="tablist" aria-label="Tab dashboard pengurus">
+          <button type="button" role="tab" id="ktab-berita" class="tab-btn" aria-selected="true" aria-controls="kpanel-berita">Kelola Berita</button>
+          <button type="button" role="tab" id="ktab-pesan" class="tab-btn tabular" aria-selected="false" aria-controls="kpanel-pesan">Pesan Masuk (<span id="unread-tab-count">0</span> belum dibaca)</button>
+        </div>
+
+        <div id="kpanel-berita" role="tabpanel" aria-labelledby="ktab-berita">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Judul Berita</th>
+                  <th scope="col">Kategori</th>
+                  <th scope="col">Tanggal</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="kelola-berita-tbody"></tbody>
+            </table>
+          </div>
+          <p class="table-scroll-hint">Geser tabel ke samping pada layar kecil untuk melihat semua kolom.</p>
+        </div>
+
+        <div id="kpanel-pesan" role="tabpanel" aria-labelledby="ktab-pesan" hidden>
+          <div id="kelola-pesan-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Tambah / Edit Berita (z-50) -->
+  <div id="news-modal-wrap" class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="news-modal-title" style="font-size:20px;font-weight:800;">Tambah Berita Baru</h2>
+        <button type="button" id="close-news-modal-btn" class="overlay-close overlay-close-dark" aria-label="Tutup modal berita">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <form id="news-form" style="display:flex;flex-direction:column;gap:14px;" novalidate>
+        <input id="n-edit-id" type="hidden" value="">
+        <div class="field">
+          <label for="n-judul">Judul Berita</label>
+          <input id="n-judul" type="text" class="input" placeholder="Tulis judul berita sekolah" required>
+          <span id="err-n-judul" class="field-error" role="alert" hidden></span>
+        </div>
+        <div class="field">
+          <label for="n-kategori">Kategori</label>
+          <select id="n-kategori" class="select">
+            <option value="Program Keunggulan">Program Keunggulan</option>
+            <option value="Teaching Factory">Teaching Factory</option>
+            <option value="Ekstrakurikuler">Ekstrakurikuler</option>
+            <option value="Layanan Sekolah">Layanan Sekolah</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="n-ringkasan">Ringkasan Singkat</label>
+          <input id="n-ringkasan" type="text" class="input" placeholder="Ringkasan satu sampai dua kalimat" required>
+          <span id="err-n-ringkasan" class="field-error" role="alert" hidden></span>
+        </div>
+        <div class="field">
+          <label for="n-isi">Isi Berita</label>
+          <textarea id="n-isi" class="textarea" placeholder="Tulis isi berita lengkap" required></textarea>
+        </div>
+        <div class="field">
+          <label for="n-status">Status Publikasi</label>
+          <select id="n-status" class="select">
+            <option value="draf">Draf (belum tampil ke publik)</option>
+            <option value="terbit">Terbit (langsung tampil di beranda)</option>
+          </select>
+        </div>
+        <div class="upload-zone">
+          <label for="n-gambar" style="font-family:var(--font-heading);font-weight:700;font-size:13px;color:var(--accent-emerald-800);">Unggah Gambar Sampul (opsional, maksimal 4 MB)</label>
+          <input id="n-gambar" type="file" accept="image/png,image/jpeg,image/webp" style="font-size:13px;max-width:100%;">
+          <span id="err-n-gambar" class="field-error" role="alert" hidden></span>
+          <img id="n-gambar-preview" class="upload-preview" alt="Pratinjau gambar sampul" hidden>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:8px;">
+          <button type="button" id="cancel-news-modal-btn" class="btn btn-secondary">Batal</button>
+          <button type="submit" class="btn btn-primary" id="save-news-btn">Simpan Berita</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Baca Berita (z-50) -->
+  <div id="read-modal-wrap" class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="read-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="read-modal-meta" class="berita-meta tabular"></div>
+          <h2 id="read-modal-title" style="font-size:20px;font-weight:800;margin-top:4px;"></h2>
+        </div>
+        <button type="button" id="close-read-modal-btn" class="overlay-close overlay-close-dark" aria-label="Tutup detail berita">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <img id="read-modal-img" alt="Gambar sampul berita" style="width:100%;max-height:280px;object-fit:cover;border-radius:8px;border:1px solid var(--border-hairline);" hidden>
+      <p id="read-modal-body" style="font-size:15px;color:var(--text-secondary);line-height:1.7;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--border-hairline);padding-top:14px;">
+        <button type="button" id="read-copy-btn" class="btn btn-secondary btn-sm">Salin Tautan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast -->
+  <div id="live-toast" class="live-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Footer Wajib -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">SMK Muhammadiyah 1 Surakarta</div>
+          <p class="footer-text tabular">SMK Program Keunggulan, Akreditasi A, NPSN 20328105</p>
+          <p class="footer-text" style="margin-top:8px;">Jl. Kahayan 1 No.1, Joyotakan, Kec. Serengan, Kota Surakarta, Jawa Tengah 57157</p>
+          <p class="footer-text tabular" style="margin-top:6px;">Telepon/WhatsApp: 0851-1363-4442 | Email: smk_muh1ska@yahoo.com</p>
+        </div>
+        <div>
+          <div class="footer-heading">Tautan Terkait</div>
+          <ul class="footer-links">
+            <li><a href="https://mutusuka.sch.id/" target="_blank" rel="noopener noreferrer">Website Resmi SMK Muhammadiyah 1 Surakarta</a></li>
+            <li><a href="https://muhammadiyahsolo.com/" target="_blank" rel="noopener noreferrer">PDM Kota Surakarta</a></li>
+            <li><a href="https://muhammadiyah.or.id/" target="_blank" rel="noopener noreferrer">PP Muhammadiyah</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Media Sosial Resmi</div>
+          <p class="footer-text">TikTok dan Instagram: @smk_mutusuka</p>
+          <p class="footer-text">Threads: @smk_mutusuka</p>
+          <p class="footer-text">Facebook: Smk Mutusuka | X: @SMKMUTUSUKa</p>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework (TIF1336), bukan website resmi SMK Muhammadiyah 1 Surakarta.</p>
+        <p class="attr">Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0.</p>
+        <p class="attr">Foto hero: Website Resmi SMK Muhammadiyah 1 Surakarta (mutusuka.sch.id).</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const heroHighlights = {
+        visi: {
+          label: "Visi Sekolah",
+          title: "Berakhlak mulia, Profesional, dan berwawasan global",
+          text: "Landasan pendidikan di SMK Muhammadiyah 1 Surakarta yang memadukan pembinaan karakter Islami dengan kompetensi kejuruan teknik.",
+          cta: "Lihat Profil Sekolah",
+          route: "profil"
+        },
+        jurusan: {
+          label: "4 Program Keahlian",
+          title: "Mesin, Pengelasan, Sepeda Motor, dan Kendaraan Ringan",
+          text: "Keempat jurusan didukung langsung oleh bengkel praktik siswa yang tersedia di kampus Joyotakan, Surakarta.",
+          cta: "Jelajahi 4 Jurusan",
+          route: "layanan",
+          filter: "jurusan"
+        },
+        tefa: {
+          label: "Teaching Factory dan Unit Produksi",
+          title: "Bengkel Enduro (TeFa) dan Bengkel M-Top (UP)",
+          text: "Memperkuat pengalaman kerja nyata melalui fasilitas layanan teknis dan pembelajaran berbasis produksi.",
+          cta: "Lihat Fasilitas Bengkel",
+          route: "profil",
+          sarprasTab: "bengkel"
+        },
+        spmb: {
+          label: "SPMB / PPDB",
+          title: "Layanan Informasi Peserta Didik Baru",
+          text: "Hubungi sekretariat sekolah melalui telepon/WhatsApp 0851-1363-4442 atau kirim pesan lewat formulir kontak resmi.",
+          cta: "Hubungi Sekolah",
+          route: "kontak",
+          prefill: "Informasi Pendaftaran SPMB"
+        }
+      };
+
+      const jurusanData = [
+        {
+          id: "teknik-mesin", num: "01", nama: "Teknik Mesin", singkat: "Pemesinan",
+          workshop: "Bengkel Praktik Siswa Pemesinan",
+          desc: "Pembelajaran teknik pemesinan meliputi pekerjaan bubut, frais, serta pembuatan komponen logam presisi.",
+          fokus: ["Pengoperasian mesin perkakas dasar di bengkel praktik", "Pembacaan gambar teknik dan pengukuran presisi", "Penerapan keselamatan dan kesehatan kerja (K3) bengkel"]
+        },
+        {
+          id: "teknik-pengelasan", num: "02", nama: "Teknik Pengelasan", singkat: "Pengelasan",
+          workshop: "Bengkel Pengelasan",
+          desc: "Kompetensi fabrikasi logam dan berbagai teknik penyambungan logam untuk kebutuhan industri manufaktur.",
+          fokus: ["Teknik pengelasan dasar dan lanjutan di Bengkel Pengelasan", "Persiapan material dan pembacaan simbol las", "Standar keselamatan kerja area pengelasan"]
+        },
+        {
+          id: "teknik-sepeda-motor", num: "03", nama: "Teknik Sepeda Motor", singkat: "TSM",
+          workshop: "Bengkel Sepeda Motor dan Bengkel Enduro (TeFa)",
+          desc: "Perawatan berkala mesin, kelistrikan, serta sistem bahan bakar sepeda motor didukung Teaching Factory.",
+          fokus: ["Perawatan mesin dan sasis sepeda motor", "Pemeriksaan kelistrikan dan sistem bahan bakar", "Penguatan praktik di Bengkel Enduro (TeFa)"]
+        },
+        {
+          id: "teknik-kendaraan-ringan", num: "04", nama: "Teknik Kendaraan Ringan", singkat: "TKR",
+          workshop: "Bengkel Kendaraan Ringan",
+          desc: "Diagnostik, perawatan berkala, dan perbaikan sistem kendaraan roda empat pada bengkel praktik sekolah.",
+          fokus: ["Servis mesin dan pemeliharaan kendaraan ringan", "Pemeriksaan sistem kelistrikan dan sasis roda empat", "Kedisiplinan prosedur bengkel otomotif"]
+        }
+      ];
+
+      const ekskulData = [
+        { nama: "Hizbul Wathan", desc: "Gerakan kepanduan resmi Muhammadiyah untuk membentuk kedisiplinan, kemandirian, dan jiwa kepemimpinan siswa." },
+        { nama: "Tapak Suci", desc: "Seni bela diri Putera Muhammadiyah untuk melatih kebugaran jasmani, ketangkasan, dan sportivitas." },
+        { nama: "Bahasa Jepang", desc: "Wadah belajar komunikasi bahasa Jepang guna memperluas wawasan global dan kesiapan karier." },
+        { nama: "Musik/Band", desc: "Pengembangan minat dan kreativitas seni musik yang didukung fasilitas Studio Musik sekolah." },
+        { nama: "Bulu Tangkis", desc: "Kegiatan olahraga rutin untuk pembinaan fisik, koordinasi, dan semangat berkompetisi sehat." },
+        { nama: "Futsal", desc: "Olahraga tim yang melatih kerja sama, strategi permainan, dan ketahanan fisik siswa." },
+        { nama: "Safety Riding", desc: "Edukasi keselamatan, etika lalu lintas, dan kesadaran berkendara aman bagi siswa." }
+      ];
+
+      const gedungData = [
+        { nama: "Ruang Kepala Sekolah", info: "Ruang layanan pimpinan sekolah dan penerimaan tamu resmi." },
+        { nama: "Ruang Guru", info: "Ruang kerja dan koordinasi tenaga pendidik." },
+        { nama: "Ruang Tata Usaha", info: "Pusat administrasi persuratan dan dokumen sekolah." },
+        { nama: "Ruang Administrasi Keuangan", info: "Layanan administrasi dan pelaporan keuangan sekolah." },
+        { nama: "Ruang Kurikulum", info: "Pengelolaan perangkat ajar, jadwal, dan kegiatan akademik." },
+        { nama: "Ruang Kesiswaan", info: "Koordinasi kegiatan siswa, organisasi, dan ekstrakurikuler." },
+        { nama: "Ruang Kelas", info: "Ruang pembelajaran teori bagi seluruh tingkat jurusan." },
+        { nama: "Ruang Komputer", info: "Laboratorium pendukung pembelajaran berbasis komputer." },
+        { nama: "Ruang SPMB", info: "Pusat informasi dan layanan penerimaan peserta didik baru." },
+        { nama: "Ruang UKS", info: "Unit Kesehatan Sekolah untuk pertolongan pertama siswa." },
+        { nama: "Ruang IPM", info: "Sekretariat Ikatan Pelajar Muhammadiyah ranting sekolah." },
+        { nama: "Studio Musik", info: "Fasilitas pendukung kegiatan ekstrakurikuler Musik/Band." },
+        { nama: "Masjid", info: "Sarana ibadah dan pembinaan keagamaan warga sekolah." },
+        { nama: "Koperasi", info: "Layanan penyediaan kebutuhan belajar dan warga sekolah." },
+        { nama: "Lab IPAS", info: "Laboratorium penunjang pembelajaran Ilmu Pengetahuan Alam dan Sosial." },
+        { nama: "Kantin", info: "Area istirahat dan penyediaan makanan bagi warga sekolah." }
+      ];
+
+      const bengkelData = [
+        { nama: "Bengkel Praktik Siswa Pemesinan", kategori: "Praktik", info: "Fasilitas utama praktik jurusan Teknik Mesin." },
+        { nama: "Bengkel Pengelasan", kategori: "Praktik", info: "Fasilitas utama praktik jurusan Teknik Pengelasan." },
+        { nama: "Bengkel Sepeda Motor", kategori: "Praktik", info: "Fasilitas utama praktik jurusan Teknik Sepeda Motor." },
+        { nama: "Bengkel Kendaraan Ringan", kategori: "Praktik", info: "Fasilitas utama praktik jurusan Teknik Kendaraan Ringan." },
+        { nama: "Bengkel Enduro (TeFa)", kategori: "Teaching Factory", info: "Unit Teaching Factory untuk pengalaman praktik berbasis layanan nyata." },
+        { nama: "Bengkel M-Top (UP)", kategori: "Unit Produksi", info: "Unit Produksi sekolah untuk penguatan keterampilan kerja siswa." }
+      ];
+
+      let beritaStore = [
+        {
+          id: 1, tanggal: "20 Des 2026", kategori: "Program Keunggulan", status: "terbit",
+          judul: "Profil 4 Jurusan Teknik SMK Muhammadiyah 1 Surakarta",
+          ringkasan: "Ringkasan Teknik Mesin, Pengelasan, Sepeda Motor, dan Kendaraan Ringan beserta fasilitas bengkel praktik.",
+          isi: "SMK Muhammadiyah 1 Surakarta (NPSN 20328105, Akreditasi A) menyelenggarakan empat program keahlian teknik: Teknik Mesin, Teknik Pengelasan, Teknik Sepeda Motor, dan Teknik Kendaraan Ringan. Seluruh jurusan didukung 6 bengkel praktik termasuk Bengkel Enduro (TeFa) dan Bengkel M-Top (UP).",
+          gambar: ""
+        },
+        {
+          id: 2, tanggal: "18 Des 2026", kategori: "Teaching Factory", status: "terbit",
+          judul: "Bengkel Enduro (TeFa) dan Bengkel M-Top (UP) untuk Praktik Nyata",
+          ringkasan: "Kedua unit ini mendukung pembelajaran berbasis produksi dan layanan teknis siswa.",
+          isi: "Selain empat bengkel praktik utama, siswa mendapatkan ruang penguatan keterampilan kerja melalui Bengkel Enduro (TeFa) dan Bengkel M-Top (UP).",
+          gambar: ""
+        },
+        {
+          id: 3, tanggal: "15 Des 2026", kategori: "Ekstrakurikuler", status: "terbit",
+          judul: "Tujuh Kegiatan Ekstrakurikuler Pembentuk Karakter Siswa",
+          ringkasan: "Hizbul Wathan, Tapak Suci, Bahasa Jepang, Musik/Band, Bulu Tangkis, Futsal, dan Safety Riding.",
+          isi: "Tersedia tujuh ekstrakurikuler aktif untuk mendukung minat, bakat, dan pembentukan karakter siswa sesuai nilai Kemuhammadiyahan.",
+          gambar: ""
+        },
+        {
+          id: 4, tanggal: "12 Des 2026", kategori: "Layanan Sekolah", status: "terbit",
+          judul: "Daftar 16 Ruang Gedung Penunjang Pembelajaran dan Ibadah",
+          ringkasan: "Mulai dari ruang kelas, ruang komputer, lab IPAS, studio musik, hingga masjid sekolah.",
+          isi: "Sarana gedung mencakup 16 ruang layanan dan belajar: Ruang Kepala Sekolah, Guru, Tata Usaha, Administrasi Keuangan, Kurikulum, Kesiswaan, Kelas, Komputer, SPMB, UKS, IPM, Studio Musik, Masjid, Koperasi, Lab IPAS, dan Kantin.",
+          gambar: ""
+        },
+        {
+          id: 5, tanggal: "10 Des 2026", kategori: "Layanan Sekolah", status: "terbit",
+          judul: "Kanal Media Sosial Resmi SMK Muhammadiyah 1 Surakarta",
+          ringkasan: "Ikuti perkembangan sekolah melalui TikTok, Instagram, Threads, Facebook, dan X.",
+          isi: "Kanal resmi sekolah tersedia di TikTok (@smk_mutusuka), Instagram (@smk_mutusuka), Threads (@smk_mutusuka), Facebook (Smk Mutusuka), dan X (@SMKMUTUSUKa).",
+          gambar: ""
+        },
+        {
+          id: 6, tanggal: "08 Des 2026", kategori: "Program Keunggulan", status: "terbit",
+          judul: "Komitmen Akreditasi A dan Status SMK Program Keunggulan",
+          ringkasan: "SMK Muhammadiyah 1 Surakarta melayani pendidikan kejuruan di Joyotakan, Serengan.",
+          isi: "Berlokasi di Jl. Kahayan 1 No.1, Joyotakan, Kec. Serengan, Kota Surakarta, sekolah beroperasi di bawah naungan PDM Kota Surakarta.",
+          gambar: ""
+        },
+        {
+          id: 7, tanggal: "05 Des 2026", kategori: "Layanan Sekolah", status: "terbit",
+          judul: "Informasi Layanan Kontak dan Ruang SPMB Sekolah",
+          ringkasan: "Halaman kedua berita untuk menguji navigasi pagination 6 item per halaman.",
+          isi: "Masyarakat dan calon wali murid dapat menghubungi kontak resmi 0851-1363-4442 atau berkunjung langsung ke Ruang SPMB di kampus Joyotakan.",
+          gambar: ""
+        },
+        {
+          id: 8, tanggal: "26 Des 2026", kategori: "Layanan Sekolah", status: "draf",
+          judul: "Rancangan Pengumuman Kalender Akademik Semester Genap",
+          ringkasan: "Draf internal menunggu konfirmasi jadwal resmi dari bidang kurikulum.",
+          isi: "Status masih draf dan disembunyikan dari halaman publik sampai diubah menjadi Terbit melalui halaman Kelola.",
+          gambar: ""
+        }
+      ];
+
+      let pesanStore = [
+        {
+          id: 1, nama: "Contoh Pesan Uji", email: "pengunjung@contoh.com",
+          subjek: "Tanya Alur SPMB", waktu: "26 Des 2026, 09:15",
+          pesan: "Mohon informasi jadwal dan berkas pendaftaran peserta didik baru tahun ajaran mendatang.",
+          dibaca: false
+        }
+      ];
+
+      const DEMO_USER = "staf_mutusuka";
+      const DEMO_PASS = "demo-tugas2";
+      let isLoggedIn = false;
+      let currentRoute = "beranda";
+      let selectedJurusanIdx = 0;
+      let selectedEkskulIdx = 0;
+      let beritaPage = 1;
+      const PER_PAGE = 6;
+      let nextBeritaId = 9;
+      let nextPesanId = 2;
+      let activeOverlay = null;
+      let lastFocused = null;
+      let uploadedDataUrl = "";
+      let activeSlideoverJurusan = null;
+      let toastTimer = null;
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("live-toast");
+        t.textContent = msg; t.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
+      }
+
+      // Hero image fallback
+      const heroImg = document.getElementById("hero-img");
+      heroImg.addEventListener("error", () => {
+        heroImg.style.display = "none";
+        document.getElementById("hero-fallback-note").classList.add("visible");
+      });
+
+      // Scroll reveal (MOTION 2, honors reduced-motion)
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
+        }, { threshold: 0.08 });
+        reveals.forEach(el => io.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add("visible"));
+      }
+
+      // Focus trap helpers
+      function getFocusable(container) {
+        return Array.from(container.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(el => el.offsetParent !== null);
+      }
+      function trapKeydown(e, container, closeFn) {
+        if (e.key === "Escape") { e.preventDefault(); closeFn(); return; }
+        if (e.key !== "Tab") return;
+        const f = getFocusable(container);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+
+      const scrim = document.getElementById("scrim");
+      const drawer = document.getElementById("left-drawer");
+      const slideover = document.getElementById("jurusan-slideover");
+      const newsModal = document.getElementById("news-modal-wrap");
+      const readModal = document.getElementById("read-modal-wrap");
+      const openDrawerBtn = document.getElementById("open-drawer-btn");
+
+      function closeCurrentOverlay() {
+        if (activeOverlay) activeOverlay.close();
+      }
+      function openDrawer() {
+        renderDrawerAuth();
+        lastFocused = document.activeElement;
+        drawer.hidden = false;
+        requestAnimationFrame(() => {
+          drawer.classList.add("open"); scrim.classList.add("open");
+          openDrawerBtn.setAttribute("aria-expanded", "true");
+          document.getElementById("close-drawer-btn").focus();
+        });
+        activeOverlay = { el: drawer, close: closeDrawer };
+      }
+      function closeDrawer() {
+        drawer.classList.remove("open"); scrim.classList.remove("open");
+        openDrawerBtn.setAttribute("aria-expanded", "false");
+        setTimeout(() => { if (!drawer.classList.contains("open")) drawer.hidden = true; }, 240);
+        activeOverlay = null;
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }
+
+      function openSlideover(jur) {
+        if (activeOverlay && activeOverlay.el === drawer) closeDrawer();
+        activeSlideoverJurusan = jur;
+        lastFocused = document.activeElement;
+        document.getElementById("so-kicker").textContent = `${jur.num} | Program Keahlian`;
+        document.getElementById("so-title").textContent = jur.nama;
+        document.getElementById("so-desc").textContent = jur.desc;
+        document.getElementById("so-workshop").textContent = jur.workshop;
+        document.getElementById("so-focus").innerHTML = jur.fokus.map(x => `<li>${esc(x)}</li>`).join("");
+        slideover.hidden = false;
+        requestAnimationFrame(() => {
+          slideover.classList.add("open"); scrim.classList.add("open");
+          document.getElementById("close-so-btn").focus();
+        });
+        activeOverlay = { el: slideover, close: closeSlideover };
+      }
+      function closeSlideover() {
+        slideover.classList.remove("open"); scrim.classList.remove("open");
+        setTimeout(() => { if (!slideover.classList.contains("open")) slideover.hidden = true; }, 260);
+        activeOverlay = null;
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }
+
+      function openNewsModal(editItem = null) {
+        lastFocused = document.activeElement;
+        const form = document.getElementById("news-form");
+        form.reset();
+        uploadedDataUrl = editItem ? (editItem.gambar || "") : "";
+        document.getElementById("err-n-judul").hidden = true;
+        document.getElementById("err-n-ringkasan").hidden = true;
+        document.getElementById("err-n-gambar").hidden = true;
+        const prev = document.getElementById("n-gambar-preview");
+        if (editItem) {
+          document.getElementById("news-modal-title").textContent = "Edit Berita";
+          document.getElementById("save-news-btn").textContent = "Simpan Perubahan";
+          document.getElementById("n-edit-id").value = String(editItem.id);
+          document.getElementById("n-judul").value = editItem.judul;
+          document.getElementById("n-kategori").value = editItem.kategori;
+          document.getElementById("n-ringkasan").value = editItem.ringkasan;
+          document.getElementById("n-isi").value = editItem.isi;
+          document.getElementById("n-status").value = editItem.status;
+          if (editItem.gambar) { prev.src = editItem.gambar; prev.hidden = false; } else prev.hidden = true;
+        } else {
+          document.getElementById("news-modal-title").textContent = "Tambah Berita Baru";
+          document.getElementById("save-news-btn").textContent = "Simpan Berita";
+          document.getElementById("n-edit-id").value = "";
+          prev.hidden = true;
+        }
+        newsModal.classList.add("open"); scrim.classList.add("open");
+        document.getElementById("n-judul").focus();
+        activeOverlay = { el: newsModal, close: closeNewsModal };
+      }
+      function closeNewsModal() {
+        newsModal.classList.remove("open"); scrim.classList.remove("open");
+        activeOverlay = null;
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }
+
+      let currentReadItem = null;
+      function openReadModal(item) {
+        currentReadItem = item;
+        lastFocused = document.activeElement;
+        document.getElementById("read-modal-meta").textContent = item.tanggal + " | " + item.kategori;
+        document.getElementById("read-modal-title").textContent = item.judul;
+        document.getElementById("read-modal-body").textContent = item.isi;
+        const img = document.getElementById("read-modal-img");
+        if (item.gambar) { img.src = item.gambar; img.hidden = false; } else img.hidden = true;
+        readModal.classList.add("open"); scrim.classList.add("open");
+        document.getElementById("close-read-modal-btn").focus();
+        activeOverlay = { el: readModal, close: closeReadModal };
+      }
+      function closeReadModal() {
+        readModal.classList.remove("open"); scrim.classList.remove("open");
+        activeOverlay = null;
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }
+
+      openDrawerBtn.addEventListener("click", openDrawer);
+      document.getElementById("close-drawer-btn").addEventListener("click", closeDrawer);
+      document.getElementById("close-so-btn").addEventListener("click", closeSlideover);
+      document.getElementById("so-close-footer").addEventListener("click", closeSlideover);
+      document.getElementById("so-ask-btn").addEventListener("click", () => {
+        const nama = activeSlideoverJurusan ? activeSlideoverJurusan.nama : "";
+        closeSlideover();
+        navigate("kontak", { prefill: "Pertanyaan Jurusan " + nama });
+      });
+      document.getElementById("open-news-modal-btn").addEventListener("click", () => openNewsModal(null));
+      document.getElementById("close-news-modal-btn").addEventListener("click", closeNewsModal);
+      document.getElementById("cancel-news-modal-btn").addEventListener("click", closeNewsModal);
+      document.getElementById("close-read-modal-btn").addEventListener("click", closeReadModal);
+      document.getElementById("read-copy-btn").addEventListener("click", () => {
+        if (currentReadItem) copyNewsLink(currentReadItem.id);
+      });
+      scrim.addEventListener("click", closeCurrentOverlay);
+      document.addEventListener("keydown", (e) => {
+        if (activeOverlay) trapKeydown(e, activeOverlay.el, activeOverlay.close);
+      });
+
+      // Routing with /kelola auth guard
+      function navigate(route, opts = {}) {
+        if (route === "kelola" && !isLoggedIn) {
+          document.getElementById("login-guard-notice").hidden = false;
+          route = "masuk";
+        }
+        currentRoute = route;
+        document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+        const target = document.getElementById("view-" + route) || document.getElementById("view-beranda");
+        target.classList.add("active");
+        // Ensure reveals inside newly shown view are visible
+        target.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+
+        document.querySelectorAll(".nav-link, .drawer-nav-btn").forEach(el => {
+          if (el.dataset.route === route) el.setAttribute("aria-current", "page");
+          else el.removeAttribute("aria-current");
+        });
+
+        if (route === "layanan" && opts.filter) setLayananFilter(opts.filter);
+        if (route === "profil" && opts.sarprasTab === "bengkel") {
+          document.getElementById("tab-bengkel").click();
+        }
+        if (route === "kontak" && opts.prefill) {
+          document.getElementById("c-subjek").value = opts.prefill;
+        }
+        if (route === "kelola") renderKelola();
+        if (activeOverlay && activeOverlay.el === drawer) closeDrawer();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      document.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-route]");
+        if (!trigger) return;
+        e.preventDefault();
+        navigate(trigger.dataset.route, {
+          filter: trigger.dataset.filter,
+          sarprasTab: trigger.dataset.sarprasTab,
+          prefill: trigger.dataset.prefill
+        });
+      });
+
+      // Drawer shortcuts & auth state
+      document.getElementById("drawer-jurusan-shortcuts").innerHTML = jurusanData.map(j =>
+        `<button type="button" class="drawer-shortcut-btn open-so-btn" data-jur="${j.id}"><span class="drawer-shortcut-num tabular">${j.num}</span> ${esc(j.nama)}</button>`
+      ).join("");
+
+      function renderDrawerAuth() {
+        const unread = pesanStore.filter(p => !p.dibaca).length;
+        const box = document.getElementById("drawer-auth-panel");
+        if (isLoggedIn) {
+          box.innerHTML = `<p style="font-size:12px;color:var(--text-secondary);">Login aktif: <strong>${esc(DEMO_USER)}</strong> (${unread} pesan belum dibaca).</p>
+            <button type="button" class="btn btn-primary btn-full btn-sm" data-route="kelola">Buka Halaman Kelola</button>
+            <button type="button" class="btn btn-secondary btn-full btn-sm" id="drawer-logout-btn">Keluar</button>`;
+          document.getElementById("drawer-logout-btn").addEventListener("click", doLogout);
+        } else {
+          box.innerHTML = `<p style="font-size:12px;color:var(--text-secondary);">Masuk sebagai pengurus untuk mengelola berita dan pesan masuk.</p>
+            <button type="button" class="btn btn-primary btn-full btn-sm" data-route="kelola">Masuk Staf (/masuk)</button>`;
+        }
+      }
+      renderDrawerAuth();
+
+      // Hero Highlight Switcher
+      function renderSwitcher(key) {
+        document.querySelectorAll(".switcher-tab").forEach(t => {
+          t.setAttribute("aria-selected", t.dataset.sw === key ? "true" : "false");
+        });
+        const d = heroHighlights[key];
+        const attrs = `data-route="${d.route}"` +
+          (d.filter ? ` data-filter="${d.filter}"` : "") +
+          (d.sarprasTab ? ` data-sarpras-tab="${d.sarprasTab}"` : "") +
+          (d.prefill ? ` data-prefill="${esc(d.prefill)}"` : "");
+        document.getElementById("switcher-panel").innerHTML = `
+          <span class="switcher-panel-label">${esc(d.label)}</span>
+          <div class="switcher-panel-title">${esc(d.title)}</div>
+          <p class="switcher-panel-text">${esc(d.text)}</p>
+          <div style="margin-top:4px;"><button type="button" class="btn btn-outline-light btn-sm" ${attrs}>${esc(d.cta)}</button></div>
+        `;
+      }
+      document.querySelectorAll(".switcher-tab").forEach(t => {
+        t.addEventListener("click", () => renderSwitcher(t.dataset.sw));
+      });
+      renderSwitcher("visi");
+
+      // Interactive Master-Detail Jurusan Showcase
+      function renderJurusanShowcase() {
+        document.getElementById("jurusan-picker").innerHTML = jurusanData.map((j, idx) =>
+          `<button type="button" role="tab" class="jurusan-pick-btn" data-jidx="${idx}" aria-selected="${idx === selectedJurusanIdx}">
+            <span class="pick-left"><span class="pick-num tabular">${j.num}</span><span class="pick-name">${esc(j.nama)}</span></span>
+            <span class="pick-meta">${esc(j.singkat)}</span>
+          </button>`
+        ).join("");
+        const j = jurusanData[selectedJurusanIdx];
+        document.getElementById("jurusan-spotlight").innerHTML = `
+          <div>
+            <div class="spot-kicker tabular">${j.num} | Program Keahlian</div>
+            <h3 class="spot-title">${esc(j.nama)}</h3>
+            <p class="spot-desc">${esc(j.desc)}</p>
+            <div class="spot-workshop">
+              <span class="spot-workshop-label">Bengkel Praktik Terkait</span>
+              <span class="spot-workshop-val">${esc(j.workshop)}</span>
+            </div>
+          </div>
+          <div class="spot-actions">
+            <button type="button" class="btn btn-primary open-so-btn" data-jur="${j.id}">Detail Lengkap</button>
+            <button type="button" class="btn btn-secondary" data-route="kontak" data-prefill="Pertanyaan Jurusan ${esc(j.nama)}">Tanya Jurusan Ini</button>
+          </div>
+        `;
+      }
+      document.addEventListener("click", (e) => {
+        const pb = e.target.closest(".jurusan-pick-btn");
+        if (pb) { selectedJurusanIdx = Number(pb.dataset.jidx); renderJurusanShowcase(); return; }
+        const so = e.target.closest(".open-so-btn");
+        if (so) {
+          const j = jurusanData.find(x => x.id === so.dataset.jur);
+          if (j) openSlideover(j);
+        }
+      });
+      renderJurusanShowcase();
+
+      // Interactive 7 Ekstrakurikuler in Emerald Contrast Band
+      function renderEkskulBand() {
+        document.getElementById("ekskul-chips").innerHTML = ekskulData.map((ek, idx) =>
+          `<button type="button" class="ekskul-btn" data-eidx="${idx}" aria-pressed="${idx === selectedEkskulIdx}">${esc(ek.nama)}</button>`
+        ).join("");
+        const active = ekskulData[selectedEkskulIdx];
+        document.getElementById("ekskul-detail").innerHTML = `
+          <span class="ekskul-detail-label tabular">Ekstrakurikuler 0${selectedEkskulIdx + 1} / 07</span>
+          <h3 class="ekskul-detail-name">${esc(active.nama)}</h3>
+          <p class="ekskul-detail-desc">${esc(active.desc)}</p>
+        `;
+      }
+      document.addEventListener("click", (e) => {
+        const eb = e.target.closest(".ekskul-btn");
+        if (eb) { selectedEkskulIdx = Number(eb.dataset.eidx); renderEkskulBand(); }
+      });
+      renderEkskulBand();
+
+      // Sarpras Interactive Search + Click Detail
+      function renderSarpras(query = "") {
+        const q = query.trim().toLowerCase();
+        const gf = q ? gedungData.filter(x => x.nama.toLowerCase().includes(q) || x.info.toLowerCase().includes(q)) : gedungData;
+        const bf = q ? bengkelData.filter(x => x.nama.toLowerCase().includes(q) || x.kategori.toLowerCase().includes(q) || x.info.toLowerCase().includes(q)) : bengkelData;
+        document.getElementById("tab-gedung").textContent = `Gedung dan Ruang (${gf.length})`;
+        document.getElementById("tab-bengkel").textContent = `Bengkel Praktik dan TeFa (${bf.length})`;
+
+        document.getElementById("gedung-list").innerHTML = gf.length
+          ? gf.map((g, i) => `<button type="button" class="facility-btn" data-fname="${esc(g.nama)}" data-fdesc="${esc(g.info)}" aria-pressed="false"><span class="index-num tabular">${String(i + 1).padStart(2, "0")}</span><span>${esc(g.nama)}</span></button>`).join("")
+          : `<p style="padding-block:16px;color:var(--text-secondary);">Tidak ada ruang gedung yang cocok dengan "${esc(query.trim())}".</p>`;
+
+        document.getElementById("bengkel-list").innerHTML = bf.length
+          ? bf.map(b => `<button type="button" class="bengkel-btn" data-fname="${esc(b.nama)}" data-fdesc="${esc(b.kategori + '. ' + b.info)}" aria-pressed="false"><span class="bengkel-name">${esc(b.nama)}</span><span class="bengkel-cat">${esc(b.kategori)}</span></button>`).join("")
+          : `<p style="padding-block:16px;color:var(--text-secondary);">Tidak ada bengkel yang cocok dengan "${esc(query.trim())}".</p>`;
+      }
+      document.getElementById("sarpras-search").addEventListener("input", e => renderSarpras(e.target.value));
+      document.getElementById("sarpras-reset-btn").addEventListener("click", () => {
+        document.getElementById("sarpras-search").value = ""; renderSarpras("");
+      });
+      document.addEventListener("click", e => {
+        const fb = e.target.closest(".facility-btn, .bengkel-btn");
+        if (!fb) return;
+        document.querySelectorAll(".facility-btn, .bengkel-btn").forEach(x => x.setAttribute("aria-pressed", "false"));
+        fb.setAttribute("aria-pressed", "true");
+        document.getElementById("fd-name").textContent = fb.dataset.fname;
+        document.getElementById("fd-desc").textContent = fb.dataset.fdesc;
+      });
+      renderSarpras("");
+
+      // Tabs helper
+      function bindTabPair(a, pa, b, pb) {
+        a.addEventListener("click", () => { a.setAttribute("aria-selected", "true"); b.setAttribute("aria-selected", "false"); pa.hidden = false; pb.hidden = true; });
+        b.addEventListener("click", () => { b.setAttribute("aria-selected", "true"); a.setAttribute("aria-selected", "false"); pb.hidden = false; pa.hidden = true; });
+      }
+      bindTabPair(document.getElementById("tab-gedung"), document.getElementById("panel-gedung"), document.getElementById("tab-bengkel"), document.getElementById("panel-bengkel"));
+      bindTabPair(document.getElementById("atab-upcoming"), document.getElementById("apanel-upcoming"), document.getElementById("atab-past"), document.getElementById("apanel-past"));
+      bindTabPair(document.getElementById("ktab-berita"), document.getElementById("kpanel-berita"), document.getElementById("ktab-pesan"), document.getElementById("kpanel-pesan"));
+
+      // Layanan filter
+      function setLayananFilter(filter) {
+        document.querySelectorAll(".layanan-filter").forEach(btn => btn.setAttribute("aria-selected", btn.dataset.filter === filter ? "true" : "false"));
+        let html = "";
+        if (filter === "semua" || filter === "jurusan") {
+          html += `<h2 class="section-title" style="margin-bottom:16px;">Program Keahlian / Jurusan (4)</h2><div class="layanan-grid-2">` +
+            jurusanData.map(j => `<article class="layanan-flat"><span class="layanan-flat-kicker tabular">${j.num} | Program Keahlian</span><h3 class="layanan-flat-title">${esc(j.nama)}</h3><p class="layanan-flat-desc">${esc(j.desc)}</p><div style="margin-top:6px;"><button type="button" class="text-link open-so-btn" data-jur="${j.id}">Detail lengkap</button></div></article>`).join("") +
+            `</div>`;
+        }
+        if (filter === "semua" || filter === "ekstrakurikuler") {
+          html += `<h2 class="section-title" style="margin-bottom:12px;">Ekstrakurikuler (7)</h2><div class="index-grid-2" style="margin-bottom:36px;">` +
+            ekskulData.map((x, i) => `<div style="padding-block:14px;border-bottom:1px solid var(--border-hairline);"><div class="bengkel-name tabular">0${i + 1}. ${esc(x.nama)}</div><div style="font-size:13px;color:var(--text-secondary);margin-top:2px;">${esc(x.desc)}</div></div>`).join("") +
+            `</div>`;
+        }
+        if (filter === "semua" || filter === "unit_produksi") {
+          html += `<h2 class="section-title" style="margin-bottom:16px;">Unit Produksi dan Teaching Factory (2)</h2><div class="layanan-grid-2">` +
+            bengkelData.filter(b => b.kategori !== "Praktik").map(b => `<article class="unit-panel"><span class="unit-panel-tag">${esc(b.kategori)}</span><h3 class="unit-panel-name">${esc(b.nama)}</h3><p style="font-size:13px;color:var(--accent-emerald-100);margin-top:4px;">${esc(b.info)}</p></article>`).join("") +
+            `</div>`;
+        }
+        document.getElementById("layanan-content").innerHTML = html;
+      }
+      document.querySelectorAll(".layanan-filter").forEach(btn => btn.addEventListener("click", () => setLayananFilter(btn.dataset.filter)));
+      setLayananFilter("semua");
+
+      // Copy link helper
+      function copyNewsLink(id) {
+        const url = window.location.href.split("#")[0] + "#berita-" + id;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => {});
+        }
+        showToast("Tautan berita disalin ke clipboard.");
+      }
+
+      // Public Berita with Search, Category Filter & Pagination (6/page)
+      function renderBerita() {
+        const q = document.getElementById("berita-search-input").value.trim().toLowerCase();
+        const cat = document.getElementById("berita-cat-select").value;
+        const pub = beritaStore.filter(b => b.status === "terbit");
+
+        document.getElementById("home-berita-list").innerHTML = pub.slice(0, 3).map(b =>
+          `<article class="berita-row">
+            <span class="berita-meta tabular">${esc(b.tanggal)} | ${esc(b.kategori)}</span>
+            <h3 class="berita-title">${esc(b.judul)}</h3>
+            <p class="berita-summary">${esc(b.ringkasan)}</p>
+            <div class="berita-actions">
+              <button type="button" class="text-link read-news-btn" data-id="${b.id}">Baca berita</button>
+              <button type="button" class="text-link copy-news-btn" data-id="${b.id}" style="color:var(--text-secondary);">Salin tautan</button>
+            </div>
+          </article>`
+        ).join("");
+
+        const filtered = pub.filter(b => {
+          const matchQ = !q || b.judul.toLowerCase().includes(q) || b.ringkasan.toLowerCase().includes(q) || b.isi.toLowerCase().includes(q);
+          const matchCat = cat === "semua" || b.kategori === cat;
+          return matchQ && matchCat;
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+        if (beritaPage > totalPages) beritaPage = totalPages;
+        const start = (beritaPage - 1) * PER_PAGE;
+        const slice = filtered.slice(start, start + PER_PAGE);
+
+        document.getElementById("berita-count").textContent = `Menampilkan ${slice.length} dari ${filtered.length} berita terbit (Halaman ${beritaPage} dari ${totalPages}).`;
+
+        const listEl = document.getElementById("berita-public-list");
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="empty-notice" style="margin-top:16px;">
+            <h3 class="empty-notice-title">Berita tidak ditemukan</h3>
+            <p class="empty-notice-msg">Tidak ada berita yang cocok dengan pencarian atau kategori saat ini.</p>
+            <div><button type="button" id="empty-berita-reset" class="btn btn-secondary btn-sm">Tampilkan Semua Berita</button></div>
+          </div>`;
+          document.getElementById("empty-berita-reset").addEventListener("click", resetBeritaFilter);
+        } else {
+          listEl.innerHTML = slice.map(b =>
+            `<article class="berita-row">
+              <span class="berita-meta tabular">${esc(b.tanggal)} | ${esc(b.kategori)}</span>
+              <h3 class="berita-title">${esc(b.judul)}</h3>
+              <p class="berita-summary">${esc(b.ringkasan)}</p>
+              <div class="berita-actions">
+                <button type="button" class="text-link read-news-btn" data-id="${b.id}">Baca selengkapnya</button>
+                <button type="button" class="text-link copy-news-btn" data-id="${b.id}" style="color:var(--text-secondary);">Salin tautan</button>
+              </div>
+            </article>`
+          ).join("");
+        }
+
+        const pagEl = document.getElementById("berita-pagination");
+        if (totalPages <= 1) { pagEl.innerHTML = ""; return; }
+        let pHtml = `<button type="button" class="page-btn" data-page="${beritaPage - 1}" ${beritaPage === 1 ? "disabled" : ""}>Sebelumnya</button>`;
+        for (let p = 1; p <= totalPages; p++) {
+          pHtml += `<button type="button" class="page-btn tabular" data-page="${p}" ${p === beritaPage ? 'aria-current="page"' : ""}>${p}</button>`;
+        }
+        pHtml += `<button type="button" class="page-btn" data-page="${beritaPage + 1}" ${beritaPage === totalPages ? "disabled" : ""}>Berikutnya</button>`;
+        pagEl.innerHTML = pHtml;
+      }
+
+      function resetBeritaFilter() {
+        document.getElementById("berita-search-input").value = "";
+        document.getElementById("berita-cat-select").value = "semua";
+        beritaPage = 1;
+        renderBerita();
+      }
+      document.getElementById("berita-search-input").addEventListener("input", () => { beritaPage = 1; renderBerita(); });
+      document.getElementById("berita-cat-select").addEventListener("change", () => { beritaPage = 1; renderBerita(); });
+      document.getElementById("berita-reset-btn").addEventListener("click", resetBeritaFilter);
+      document.addEventListener("click", (e) => {
+        const pb = e.target.closest(".page-btn");
+        if (pb && !pb.disabled) { beritaPage = Number(pb.dataset.page); renderBerita(); return; }
+        const rb = e.target.closest(".read-news-btn");
+        if (rb) { const it = beritaStore.find(x => x.id === Number(rb.dataset.id)); if (it) openReadModal(it); return; }
+        const cb = e.target.closest(".copy-news-btn");
+        if (cb) copyNewsLink(Number(cb.dataset.id));
+      });
+      renderBerita();
+
+      // Form validation helper
+      function setFieldErr(inputId, errId, msg) {
+        const inp = document.getElementById(inputId);
+        const err = document.getElementById(errId);
+        if (msg) { inp.classList.add("invalid"); inp.setAttribute("aria-invalid", "true"); err.textContent = "Kesalahan validasi: " + msg; err.hidden = false; }
+        else { inp.classList.remove("invalid"); inp.removeAttribute("aria-invalid"); err.textContent = ""; err.hidden = true; }
+      }
+
+      // Contact form submit
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nama = document.getElementById("c-nama").value.trim();
+        const email = document.getElementById("c-email").value.trim();
+        const subjek = document.getElementById("c-subjek").value.trim();
+        const pesan = document.getElementById("c-pesan").value.trim();
+        const okBox = document.getElementById("contact-success");
+        okBox.hidden = true;
+        let ok = true;
+        if (nama.length < 2) { setFieldErr("c-nama", "err-nama", "Nama minimal 2 karakter."); ok = false; } else setFieldErr("c-nama", "err-nama", "");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldErr("c-email", "err-email", "Format email tidak valid."); ok = false; } else setFieldErr("c-email", "err-email", "");
+        if (subjek.length < 4) { setFieldErr("c-subjek", "err-subjek", "Subjek minimal 4 karakter."); ok = false; } else setFieldErr("c-subjek", "err-subjek", "");
+        if (pesan.length < 20) { setFieldErr("c-pesan", "err-pesan", "Pesan minimal 20 karakter."); ok = false; } else setFieldErr("c-pesan", "err-pesan", "");
+        if (!ok) return;
+
+        const now = new Date();
+        pesanStore.unshift({
+          id: nextPesanId++, nama, email, subjek, pesan,
+          waktu: now.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) + ", " + now.toTimeString().slice(0, 5),
+          dibaca: false
+        });
+        e.target.reset();
+        okBox.textContent = "Pesan Anda berhasil dikirim dan kini tersedia di tab Pesan Masuk pada halaman Kelola.";
+        okBox.hidden = false;
+        showToast("Pesan berhasil dikirim.");
+        if (isLoggedIn) renderKelola();
+      });
+
+      // Login / Logout simulation (/masuk -> /kelola)
+      document.getElementById("demo-fill-btn").addEventListener("click", () => {
+        document.getElementById("l-user").value = DEMO_USER;
+        document.getElementById("l-pass").value = DEMO_PASS;
+        document.getElementById("login-error").hidden = true;
+      });
+      document.getElementById("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const u = document.getElementById("l-user").value.trim();
+        const p = document.getElementById("l-pass").value;
+        const errBox = document.getElementById("login-error");
+        if (u === DEMO_USER && p === DEMO_PASS) {
+          isLoggedIn = true;
+          errBox.hidden = true;
+          document.getElementById("login-guard-notice").hidden = true;
+          document.getElementById("logged-user-label").textContent = u;
+          showToast("Login berhasil. Selamat datang di halaman Kelola.");
+          navigate("kelola");
+        } else {
+          errBox.textContent = "Username atau kata sandi tidak cocok. Gunakan tombol Isi Kredensial Demo Staf untuk simulasi preview.";
+          errBox.hidden = false;
+        }
+      });
+      function doLogout() {
+        isLoggedIn = false;
+        showToast("Anda telah keluar dari Dashboard Pengurus.");
+        navigate("masuk");
+      }
+      document.getElementById("logout-btn").addEventListener("click", doLogout);
+
+      // Image upload preview (<= 4 MB)
+      document.getElementById("n-gambar").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        const err = document.getElementById("err-n-gambar");
+        const prev = document.getElementById("n-gambar-preview");
+        err.hidden = true;
+        if (!file) return;
+        if (file.size > 4 * 1024 * 1024) {
+          err.textContent = "Kesalahan validasi: Ukuran gambar melebihi batas 4 MB.";
+          err.hidden = false; e.target.value = ""; return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => { uploadedDataUrl = String(reader.result || ""); prev.src = uploadedDataUrl; prev.hidden = false; };
+        reader.readAsDataURL(file);
+      });
+
+      // Add / Edit News submit
+      document.getElementById("news-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editId = document.getElementById("n-edit-id").value;
+        const judul = document.getElementById("n-judul").value.trim();
+        const kategori = document.getElementById("n-kategori").value;
+        const ringkasan = document.getElementById("n-ringkasan").value.trim();
+        const isi = document.getElementById("n-isi").value.trim() || ringkasan;
+        const status = document.getElementById("n-status").value;
+        let ok = true;
+        if (judul.length < 4) { setFieldErr("n-judul", "err-n-judul", "Judul minimal 4 karakter."); ok = false; } else setFieldErr("n-judul", "err-n-judul", "");
+        if (ringkasan.length < 8) { setFieldErr("n-ringkasan", "err-n-ringkasan", "Ringkasan minimal 8 karakter."); ok = false; } else setFieldErr("n-ringkasan", "err-n-ringkasan", "");
+        if (!ok) return;
+
+        if (editId) {
+          const item = beritaStore.find(b => b.id === Number(editId));
+          if (item) Object.assign(item, { judul, kategori, ringkasan, isi, status, gambar: uploadedDataUrl });
+          showToast("Perubahan berita berhasil disimpan.");
+        } else {
+          beritaStore.unshift({
+            id: nextBeritaId++,
+            tanggal: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }),
+            kategori, status, judul, ringkasan, isi, gambar: uploadedDataUrl
+          });
+          showToast("Berita baru berhasil ditambahkan.");
+        }
+        renderBerita();
+        renderKelola();
+        closeNewsModal();
+      });
+
+      // Render Kelola Dashboard
+      function renderKelola() {
+        const pubCount = beritaStore.filter(b => b.status === "terbit").length;
+        const draftCount = beritaStore.filter(b => b.status === "draf").length;
+        const unreadCount = pesanStore.filter(p => !p.dibaca).length;
+        document.getElementById("metric-pub").textContent = String(pubCount);
+        document.getElementById("metric-draft").textContent = String(draftCount);
+        document.getElementById("metric-unread").textContent = String(unreadCount);
+        document.getElementById("unread-tab-count").textContent = String(unreadCount);
+
+        const tbody = document.getElementById("kelola-berita-tbody");
+        tbody.innerHTML = beritaStore.length
+          ? beritaStore.map(b => `<tr>
+              <td><strong>${esc(b.judul)}</strong></td>
+              <td style="color:var(--text-secondary);white-space:nowrap;">${esc(b.kategori)}</td>
+              <td class="tabular" style="white-space:nowrap;color:var(--text-muted);">${esc(b.tanggal)}</td>
+              <td><span class="${b.status === "terbit" ? "status-text-pub" : "status-text-draft"}">${b.status === "terbit" ? "Terbit" : "Draf"}</span></td>
+              <td>
+                <div class="row-actions">
+                  <button type="button" class="btn btn-secondary btn-sm edit-news-btn" data-id="${b.id}">Edit</button>
+                  <button type="button" class="btn btn-secondary btn-sm toggle-status-btn" data-id="${b.id}">${b.status === "terbit" ? "Jadikan Draf" : "Terbitkan"}</button>
+                  <button type="button" class="btn btn-danger btn-sm del-news-btn" data-id="${b.id}">Hapus</button>
+                </div>
+              </td>
+            </tr>`).join("")
+          : `<tr><td colspan="5" style="color:var(--text-secondary);">Belum ada berita. Klik Tambah Berita untuk menambahkan informasi sekolah.</td></tr>`;
+
+        const pList = document.getElementById("kelola-pesan-list");
+        pList.innerHTML = pesanStore.length
+          ? pesanStore.map(p => `<article class="inbox-item ${p.dibaca ? "" : "unread"}">
+              <div class="inbox-head">
+                <strong>${esc(p.subjek)}</strong>
+                <span class="tabular" style="font-size:12px;color:var(--text-muted);">${esc(p.waktu)} | ${p.dibaca ? "Sudah dibaca" : "Belum dibaca"}</span>
+              </div>
+              <div style="font-size:13px;color:var(--text-secondary);">Dari: ${esc(p.nama)} (${esc(p.email)})</div>
+              <p style="font-size:14px;color:var(--text-primary);">${esc(p.pesan)}</p>
+              ${p.dibaca ? "" : `<div><button type="button" class="btn btn-secondary btn-sm mark-read-btn" data-id="${p.id}">Tandai sudah dibaca</button></div>`}
+            </article>`).join("")
+          : `<div class="empty-notice"><h3 class="empty-notice-title">Belum ada pesan masuk</h3><p class="empty-notice-msg">Pesan yang dikirim melalui halaman Kontak akan tampil di sini.</p></div>`;
+      }
+
+      document.addEventListener("click", (e) => {
+        const ed = e.target.closest(".edit-news-btn");
+        if (ed) { const it = beritaStore.find(b => b.id === Number(ed.dataset.id)); if (it) openNewsModal(it); return; }
+        const tg = e.target.closest(".toggle-status-btn");
+        if (tg) {
+          const it = beritaStore.find(b => b.id === Number(tg.dataset.id));
+          if (it) {
+            it.status = it.status === "terbit" ? "draf" : "terbit";
+            renderBerita(); renderKelola();
+            showToast(`Status berita diubah menjadi ${it.status === "terbit" ? "Terbit" : "Draf"}.`);
+          }
+          return;
+        }
+        const del = e.target.closest(".del-news-btn");
+        if (del) {
+          beritaStore = beritaStore.filter(b => b.id !== Number(del.dataset.id));
+          renderBerita(); renderKelola(); showToast("Berita berhasil dihapus.");
+          return;
+        }
+        const mr = e.target.closest(".mark-read-btn");
+        if (mr) {
+          const it = pesanStore.find(p => p.id === Number(mr.dataset.id));
+          if (it) { it.dibaca = true; renderKelola(); showToast("Pesan ditandai sudah dibaca."); }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

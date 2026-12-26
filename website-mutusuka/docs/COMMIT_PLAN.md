@@ -21,7 +21,7 @@ git config user.email "email-terdaftar-github@example.com"
 
 ## Fase 0 — Inisialisasi Monorepo & Perangkat Sinkronisasi Tim
 
-- [ ] **01** · **Pemilik:** Bersama · **Branch:** `main`
+- [x] **01** · **Pemilik:** Bersama · **Branch:** `main`
   - **Commit:** `chore: initialize monorepo structure, gitignore, and team ai guides`
   - **Cakupan:** `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `docs/API_CONTRACT.md`, `docs/COMMIT_PLAN.md`
   - **Verifikasi:** `git status` memastikan file lokal sensitif terabaikan

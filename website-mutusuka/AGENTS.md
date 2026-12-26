@@ -1,7 +1,8 @@
 # AGENTS.md — Panduan Induk Lintas-AI Proyek Website SMK Mutusuka
 
 > File ini adalah **sumber instruksi utama** bagi semua AI coding assistant (Antigravity, Cursor, Codex, Windsurf, Copilot, Claude Code, dll.) yang digunakan oleh anggota kelompok.
-> **Baca file ini sepenuhnya** bersama [docs/API_CONTRACT.md](docs/API_CONTRACT.md) dan [docs/COMMIT_PLAN.md](docs/COMMIT_PLAN.md) sebelum menulis atau mengubah kode apa pun.
+> **Baca file ini sepenuhnya** bersama [docs/API_CONTRACT.md](docs/API_CONTRACT.md), [docs/UI_DESIGN_SPEC.md](docs/UI_DESIGN_SPEC.md), dan [docs/COMMIT_PLAN.md](docs/COMMIT_PLAN.md) sebelum menulis atau mengubah kode apa pun.
+> **Prototipe Figma Interaktif:** https://www.figma.com/design/oTeAYgRbevEMm8YJ7WP6ZL (`fileKey`: `oTeAYgRbevEMm8YJ7WP6ZL`)
 
 ---
 
@@ -48,26 +49,26 @@
 
 ---
 
-## 3. Aturan Wajib Desain UI (Permintaan Khusus SMK Mutusuka)
+## 3. Aturan Wajib Desain UI (Desain v2 + Anti AI-Slop)
 
-Desain antarmuka **wajib** memenuhi seluruh permintaan langsung dari pihak sekolah berikut:
+Desain antarmuka **wajib** mengikuti [docs/UI_DESIGN_SPEC.md](docs/UI_DESIGN_SPEC.md) dan acuan interaktif [preview/index.html](preview/index.html) (Design Read: warm editorial berlapis dengan interaksi kaya, dial `ENERGY 2 / RHYTHM 3 / MOTION 2`):
 
-1. **Tombol Garis 3 (`≡`) di Pojok Kanan Atas:**
-   - TopBar bersifat *sticky* dan *translucent* (`backdrop-blur-md bg-white/85 z-30`).
-   - Kiri: Logo Muhammadiyah + nama singkat **SMK Mutusuka** (*SMK Program Keunggulan*).
-   - **Pojok kanan atas:** tombol hamburger garis 3 (`≡`) yang **selalu tampil di desktop maupun mobile** dengan label aksesibel `"Buka Dashboard Navigasi"`.
-2. **Left Overlay Drawer (Muncul dari Sisi Kiri):**
-   - Saat tombol `≡` kanan atas ditekan, panel navigasi/dashboard meluncur dari **sisi kiri** (`fixed inset-y-0 left-0 z-50 w-80`).
-   - Muncul sebagai **overlay layer yang menimpa halaman** di atas backdrop gelap-blur (`fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm`) **tanpa menggeser layout utama**.
-   - Mendukung penutupan via tombol `✕`, klik backdrop, dan tombol keyboard `Esc`.
-   - Berisi: kartu identitas SMK Mutusuka (NPSN `20328105`, Akreditasi A), navigasi lengkap (`/`, `/profil`, `/layanan`, `/berita`, `/agenda`, `/kontak`), akses **Dashboard Pengurus** (`/kelola` atau `/masuk` + tombol Keluar), dan 5 tautan media sosial resmi.
-3. **Desain UI Layered ("Nimpa"):**
-   - Beranda (`/`): Hero berlapis gradien emerald-slate (`#064E3B` / `#0F766E` / `#0F172A`, aksen emas `#D97706`) → strip **3 Angka Penting** yang **menimpa tepi bawah hero (`-mt-14 relative z-20 shadow-xl`)** → kartu 3 layanan/program dengan badge melayang & panel judul bertumpuk → 3 berita terbaru → 3 agenda mendatang.
-   - Halaman `/kelola`: form tambah/ubah berita juga berupa **overlay modal** di atas tabel manajemen.
-4. **Footer Wajib (Anti-Penalti −5):**
-   - Menampilkan nama sekolah, alamat, kontak resmi (`0851-1363-4442`), dan **Tautan Terkait** dari API.
-   - Keterangan wajib: *"Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework, bukan website resmi SMK Muhammadiyah 1 Surakarta"*.
-   - Atribusi resmi logo wajib: *"Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0"*.
+1. **Palet Ketat & Anti AI-Slop:**
+   - Dominan latar terang/off-white (`#FAF9F6`, `#FFFFFF`, `#F3F4F1`) dan teks gelap kontras tinggi (`#111827`, `#4B5563`, `#6B7280`).
+   - Aksen utama **Emerald Muhammadiyah** (`#065F46` / `#064E3B` / tint `#ECFDF5`), ditambah aksen halus **Emas Tua Muhammadiyah** (`#92400E` / `#FEF3C7` di latar terang, `#FDE68A` di `#064E3B`, porsi `<= 5%`) khusus penanda Akreditasi A & garis aksen tipis.
+   - **DILARANG:** gradasi neon/ungu-biru, gradient text, glowing orb, glassmorphism berlebihan (maks 1 scrim overlay), emoji di badge/error, karakter em dash (`—`) di teks UI, panah dekoratif di setiap tombol, pil eyebrow di atas `<h1>`, blueprint grid dekoratif, dan pola klise kartu 3-kolom identik dengan ikon berkotak.
+   - **Hindari carditis:** gunakan alignment rapi, whitespace terstruktur, dan divider `1px #E5E7EB`. Shadow hanya untuk layer yang menimpa (*nimpa*): strip angka penting terpadu di tepi Hero, Left Overlay Drawer, Right Slide-Over, dan modal `/kelola`.
+   - Gunakan **`tabular-nums`** (`font-variant-numeric: tabular-nums`) pada semua angka, statistik, NPSN (`20328105`), nomor urut, tanggal, dan jadwal.
+   - Gunakan istilah nyata sekolah (**SPMB/PPDB**, **Kurikulum**, **Kalender Akademik**, **Ekstrakurikuler**, **Prestasi**) tanpa buzzword klise.
+2. **Hero Foto Resmi & Interaktivitas v2:**
+   - Hero full-bleed memakai foto `https://mutusuka.sch.id/wp-content/uploads/2026/07/cropped-1.png` (`fetchpriority="high"`, scrim directional `#064E3B`/`#0F172A`, kredit wajib di footer) + **Highlight Switcher** (`Visi`, `4 Jurusan`, `TeFa`, `SPMB`) + strip 3 angka terpadu nimpa.
+   - Beranda wajib memvariasikan komposisi (`RHYTHM 3`): Master-Detail 4 Jurusan + **Right Slide-Over Detail**, band kontras `#064E3B` untuk TeFa & 7 Ekstrakurikuler interaktif, dan split asimetris Berita/Agenda.
+   - `/profil` punya pencarian & detail klik Sarpras; `/berita` punya filter kategori, pencarian, pagination 6/hal, dan salin tautan; `/agenda` memakai tab; `/kelola` terproteksi `/masuk` serta mendukung Tambah, Edit, Toggle Draf/Terbit 1-klik, dan Hapus.
+3. **Tombol Garis 3 (`≡`) Kanan Atas → Left Overlay Drawer (Sisi Kiri):**
+   - TopBar hybrid solid `#FFFFFF` + border bawah `1px #E5E7EB`; tombol **`Menu` + garis 3 (`≡`)** minimal `44×44px` di pojok kanan atas selalu tampil (desktop & mobile).
+   - Drawer (`z-50`) muncul dari kiri menimpa layar di atas scrim tanpa menggeser layout, dengan focus trap, `Escape`, pengembalian fokus, status autentikasi pengurus, dan 5 medsos resmi.
+4. **Aksesibilitas & State:** state hover/focus-visible (`2px solid #065F46`), `cursor: pointer`, input mobile `>= 16px`, responsif mobile-tablet-desktop tanpa overflow, serta state loading/empty/error pada setiap fetch API.
+5. **Footer Wajib (Anti-Penalti −5):** latar `#064E3B`, teks kontras tinggi, Tautan Terkait dari API, disclaimer tugas kuliah, atribusi Logo Muhammadiyah (Wikimedia Commons, CC BY-SA 4.0), dan kredit foto hero (`mutusuka.sch.id`).
 
 ---
 
@@ -119,11 +120,12 @@ Saya sedang mengerjakan bagian [Backend/Frontend/Docker] proyek monorepo Tugas 2
 ATURAN PROYEK WAJIB:
 1. Stack terkunci: Backend = Python 3.12+ / Django 6 / DRF 3.17+ / uv / SimpleJWT (Authorization Bearer header) / drf-spectacular / WhiteNoise; Frontend = Next.js App Router + TypeScript + Tailwind CSS (output: "standalone").
 2. Dual API URL di Next.js: gunakan API_INTERNAL_URL (SSR Docker: http://api:8000) dan NEXT_PUBLIC_API_URL (browser: http://localhost:8000). Jangan hardcode URL API.
-3. Desain UI wajib sesuai permintaan sekolah:
-   - Tombol garis 3 (≡) di pojok kanan atas TopBar sticky translucent.
-   - Saat diklik, muncul Left Overlay Drawer dari SISI KIRI yang menimpa halaman (backdrop gelap-blur, tidak menggeser layout).
-   - Gaya UI layered ("nimpa"): 3 angka penting menimpa tepi bawah hero, kartu bertumpuk, modal form /kelola overlay.
-   - Footer wajib memuat Tautan Terkait dari API, disclaimer "Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework, bukan website resmi SMK Muhammadiyah 1 Surakarta", dan atribusi Logo Muhammadiyah (Wikimedia Commons, CC BY-SA 4.0).
+3. Desain UI wajib v2 (Sekolah + Anti AI-Slop, dial ENERGY 2 / RHYTHM 3 / MOTION 2):
+   - Latar off-white (#FAF9F6) + teks kontras tinggi (#111827/#4B5563) + aksen utama Emerald (#065F46/#064E3B) + aksen halus emas tua (#92400E/#FDE68A <= 5%). Hindari carditis (divider 1px #E5E7EB), pakai tabular-nums.
+   - Hero full-bleed foto resmi cropped-1.png + scrim emerald + Highlight Switcher + strip 3 angka terpadu nimpa; Master-Detail 4 Jurusan + Right Slide-Over; band kontras #064E3B TeFa & 7 Ekskul; proteksi /masuk -> /kelola (Tambah, Edit, Toggle Draf/Terbit, Hapus).
+   - DILARANG: gradasi neon/ungu-biru, gradient text, glowing orb, glassmorphism berlebihan, emoji di badge/error, em dash (—) di teks UI, dan kartu 3-kolom ikon berkotak.
+   - Tombol "Menu" + garis 3 (≡) pojok kanan atas membuka Left Overlay Drawer dari SISI KIRI menimpa layar (focus trap + Escape).
+   - Footer wajib memuat Tautan Terkait, disclaimer tugas kuliah, atribusi Logo Muhammadiyah, dan kredit foto hero (mutusuka.sch.id).
 4. Anti-penalti: JANGAN mengarang data sejarah/misi/prestasi/kepala sekolah yang belum dikonfirmasi (tulis "Belum tersedia"). JANGAN pakai foto siswa/wajah orang tanpa izin. JANGAN commit .env/SECRET_KEY/kunci API. Default DEBUG=False dan CORS dari env (bukan allow all).
 5. Saat ini saya mengerjakan Commit #[NO] dari docs/COMMIT_PLAN.md: "[PESAN COMMIT]".
    Tolong kerjakan HANYA cakupan tahap ini, ikuti skema JSON persis di docs/API_CONTRACT.md, dan sertakan langkah verifikasinya.
