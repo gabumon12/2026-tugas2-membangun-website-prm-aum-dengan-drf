@@ -30,7 +30,7 @@ git config user.email "email-terdaftar-github@example.com"
 
 ## Fase A — Backend Django 6 + DRF (`backend/`)
 
-- [ ] **02** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
+- [x] **02** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
   - **Commit:** `chore(be): setup django 6 and drf project with uv`
   - **Cakupan:** `pyproject.toml`, `uv.lock`, `manage.py`, `config/settings.py` (env-based, default `DEBUG=False`, CORS, WhiteNoise, `PUBLIC_API_BASE_URL`), `config/urls.py`, `backend/.env.example`
   - **Verifikasi:** `uv run python manage.py check` lulus
