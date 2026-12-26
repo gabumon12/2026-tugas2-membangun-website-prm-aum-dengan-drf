@@ -35,7 +35,7 @@ git config user.email "email-terdaftar-github@example.com"
   - **Cakupan:** `pyproject.toml`, `uv.lock`, `manage.py`, `config/settings.py` (env-based, default `DEBUG=False`, CORS, WhiteNoise, `PUBLIC_API_BASE_URL`), `config/urls.py`, `backend/.env.example`
   - **Verifikasi:** `uv run python manage.py check` lulus
 
-- [ ] **03** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
+- [x] **03** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
   - **Commit:** `feat(be): add core models, custom published manager, and unique slug`
   - **Cakupan:** `core/models.py` (7 model wajib + field profil SMK Mutusuka & kategori layanan), `BeritaQuerySet.terbit()`, helper slug unik, migrasi `0001_initial.py`
   - **Verifikasi:** `uv run python manage.py migrate` sukses
