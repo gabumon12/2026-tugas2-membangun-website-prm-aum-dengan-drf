@@ -55,7 +55,7 @@ git config user.email "email-terdaftar-github@example.com"
   - **Cakupan:** `core/management/commands/seed_data.py` + `backend/seed_assets/` (data riil SMK Muhammadiyah 1 Surakarta: 4 jurusan, 7 ekskul, 2 TeFa/UP, 16 gedung, 6 bengkel, 3 tautan resmi; tanpa mengarang sejarah/misi/prestasi/foto orang)
   - **Verifikasi:** `uv run python manage.py seed_data` sukses & cek `GET /api/profil/`, `/api/layanan/`
 
-- [ ] **07** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
+- [x] **07** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
   - **Commit:** `test(be): add api test suite for public, validation, and auth rules`
   - **Cakupan:** `core/tests.py` (min. 8 `APITestCase`: semua publik 200 & profil objek tunggal, draf/masa depan 404, pagination 6/hal & search, filter agenda, pesan 201/400, proteksi 401/403/201 `/api/kelola/*`, tolak POST `/api/kelola/pesan/`)
   - **Verifikasi:** `uv run python manage.py test -v 2` semua **OK**
