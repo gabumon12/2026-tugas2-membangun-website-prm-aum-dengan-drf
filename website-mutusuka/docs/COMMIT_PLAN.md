@@ -35,27 +35,27 @@ git config user.email "email-terdaftar-github@example.com"
   - **Cakupan:** `pyproject.toml`, `uv.lock`, `manage.py`, `config/settings.py` (env-based, default `DEBUG=False`, CORS, WhiteNoise, `PUBLIC_API_BASE_URL`), `config/urls.py`, `backend/.env.example`
   - **Verifikasi:** `uv run python manage.py check` lulus
 
-- [ ] **03** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
+- [x] **03** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
   - **Commit:** `feat(be): add core models, custom published manager, and unique slug`
   - **Cakupan:** `core/models.py` (7 model wajib + field profil SMK Mutusuka & kategori layanan), `BeritaQuerySet.terbit()`, helper slug unik, migrasi `0001_initial.py`
   - **Verifikasi:** `uv run python manage.py migrate` sukses
 
-- [ ] **04** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
+- [x] **04** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
   - **Commit:** `feat(be): customize django admin for smk mutusuka`
   - **Cakupan:** `core/admin.py` (Profil singleton, `prepopulated_fields` slug, `date_hierarchy` Berita, Pesan read-only, `site_header` SMK Muhammadiyah 1 Surakarta)
   - **Verifikasi:** Login `/admin/` dan uji tambah/ubah data
 
-- [ ] **05** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
+- [x] **05** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
   - **Commit:** `feat(be): implement public and staff api endpoints with jwt and swagger`
   - **Cakupan:** `core/permissions.py` (`IsStaffUser`, `IsStaffOrReadOnly`), `core/serializers.py` (validasi pesan ≥ 20 karakter, gambar ≤ 4 MB, URL media absolut), `core/views.py`, `core/urls.py`, SimpleJWT (`/api/auth/token/` & `/refresh/`), throttle `POST /api/pesan/`, `/api/schema/` & `/api/docs/`
   - **Verifikasi:** Buka `/api/docs/` dan uji endpoint publik sesuai `docs/API_CONTRACT.md`
 
-- [ ] **06** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
+- [x] **06** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
   - **Commit:** `feat(be): add seed_data command with real smk mutusuka data`
   - **Cakupan:** `core/management/commands/seed_data.py` + `backend/seed_assets/` (data riil SMK Muhammadiyah 1 Surakarta: 4 jurusan, 7 ekskul, 2 TeFa/UP, 16 gedung, 6 bengkel, 3 tautan resmi; tanpa mengarang sejarah/misi/prestasi/foto orang)
   - **Verifikasi:** `uv run python manage.py seed_data` sukses & cek `GET /api/profil/`, `/api/layanan/`
 
-- [ ] **07** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
+- [x] **07** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
   - **Commit:** `test(be): add api test suite for public, validation, and auth rules`
   - **Cakupan:** `core/tests.py` (min. 8 `APITestCase`: semua publik 200 & profil objek tunggal, draf/masa depan 404, pagination 6/hal & search, filter agenda, pesan 201/400, proteksi 401/403/201 `/api/kelola/*`, tolak POST `/api/kelola/pesan/`)
   - **Verifikasi:** `uv run python manage.py test -v 2` semua **OK**
