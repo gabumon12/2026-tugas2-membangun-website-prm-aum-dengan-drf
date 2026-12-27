@@ -69,7 +69,7 @@ git config user.email "email-terdaftar-github@example.com"
   - **Cakupan:** `package.json`, `package-lock.json`, `next.config.ts` (`output: "standalone"`), `frontend/.env.example`, `src/lib/api.ts` (dual URL `API_INTERNAL_URL` & `NEXT_PUBLIC_API_URL`), `src/lib/auth.ts` (JWT `sessionStorage` + auto-refresh)
   - **Verifikasi:** `npm run lint` lulus
 
-- [ ] **09** · **Pemilik:** Anggota B · **Branch:** `feat/frontend-shell`
+- [x] **09** · **Pemilik:** Anggota B · **Branch:** `feat/frontend-shell`
   - **Commit:** `feat(fe): build layered app shell with top-right menu and left overlay drawer`
   - **Cakupan:** `AppShell.tsx`, `TopBar.tsx` (tombol **garis 3 `≡` pojok kanan atas**), `LeftOverlayDrawer.tsx` (**muncul dari kiri menimpa halaman + backdrop blur**), `Footer.tsx` (Tautan Terkait dari API, disclaimer tugas kuliah, atribusi Logo Muhammadiyah)
   - **Verifikasi:** Uji klik `≡` kanan atas → drawer muncul dari kiri (HP 375px & desktop 1440px), tutup dengan `Esc` dan klik backdrop
