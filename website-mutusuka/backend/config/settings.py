@@ -131,6 +131,7 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+SERVE_MEDIA = _env_bool("SERVE_MEDIA", default=DEBUG)
 
 STORAGES = {
     "default": {

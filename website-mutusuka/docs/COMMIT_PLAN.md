@@ -103,7 +103,7 @@ git config user.email "email-terdaftar-github@example.com"
   - **Cakupan:** `backend/Dockerfile` (Python slim, `uv`, `collectstatic`, Gunicorn, non-root), `backend/entrypoint.sh`, `backend/.dockerignore`, `frontend/Dockerfile` (multi-stage standalone, non-root), `frontend/.dockerignore`
   - **Verifikasi:** Build masing-masing image sukses
 
-- [ ] **15** · **Pemilik:** Anggota A · **Branch:** `feat/docker-compose`
+- [x] **15** · **Pemilik:** Anggota A · **Branch:** `feat/docker-compose`
   - **Commit:** `build(docker): add compose.yaml for postgres, api, and web`
   - **Cakupan:** `compose.yaml` (`postgres:17` + healthcheck, `api` + volume media, `web` port 3000; default env dev aman agar fresh clone langsung jalan)
   - **Verifikasi:** `docker compose up --build`, `seed_data`, `createsuperuser`, admin tetap bergaya (`DEBUG=False`), lalu `down` → `up` data & gambar tetap ada
