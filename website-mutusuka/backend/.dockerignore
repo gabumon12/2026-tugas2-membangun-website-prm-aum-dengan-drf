@@ -1,0 +1,31 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Git & local secrets
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Local SQLite & generated runtime directories
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

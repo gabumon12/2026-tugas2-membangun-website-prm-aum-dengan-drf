@@ -98,7 +98,7 @@ git config user.email "email-terdaftar-github@example.com"
 
 ## Fase C — Dockerisasi (`compose.yaml`)
 
-- [ ] **14** · **Pemilik:** Anggota A · **Branch:** `feat/docker-compose`
+- [x] **14** · **Pemilik:** Anggota A · **Branch:** `feat/docker-compose`
   - **Commit:** `build(docker): add backend and frontend dockerfiles`
   - **Cakupan:** `backend/Dockerfile` (Python slim, `uv`, `collectstatic`, Gunicorn, non-root), `backend/entrypoint.sh`, `backend/.dockerignore`, `frontend/Dockerfile` (multi-stage standalone, non-root), `frontend/.dockerignore`
   - **Verifikasi:** Build masing-masing image sukses
