@@ -40,7 +40,7 @@ git config user.email "email-terdaftar-github@example.com"
   - **Cakupan:** `core/models.py` (7 model wajib + field profil SMK Mutusuka & kategori layanan), `BeritaQuerySet.terbit()`, helper slug unik, migrasi `0001_initial.py`
   - **Verifikasi:** `uv run python manage.py migrate` sukses
 
-- [ ] **04** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
+- [x] **04** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
   - **Commit:** `feat(be): customize django admin for smk mutusuka`
   - **Cakupan:** `core/admin.py` (Profil singleton, `prepopulated_fields` slug, `date_hierarchy` Berita, Pesan read-only, `site_header` SMK Muhammadiyah 1 Surakarta)
   - **Verifikasi:** Login `/admin/` dan uji tambah/ubah data
