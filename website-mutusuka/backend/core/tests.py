@@ -3,6 +3,7 @@ import io
 import tempfile
 from datetime import timedelta
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -12,6 +13,9 @@ from django.utils import timezone
 from PIL import Image
 from rest_framework import status
 from rest_framework.test import APITestCase
+from storages.backends.s3 import S3Storage
+
+from config.settings import build_default_storage_config
 
 from .models import (
     Agenda,
@@ -22,6 +26,7 @@ from .models import (
     Profil,
     TautanTerkait,
 )
+from .serializers import build_media_url
 
 User = get_user_model()
 
@@ -521,3 +526,83 @@ class SeedDataCommandTests(_TempMediaTestCase):
         r_layanan = self.client.get("/api/layanan/")
         self.assertEqual(r_layanan.status_code, status.HTTP_200_OK)
         self.assertEqual(len(r_layanan.data), 13)
+
+
+class ProductionConfigTests(_TempMediaTestCase):
+    def test_default_storage_falls_back_to_filesystem_when_bucket_unset(self):
+        cfg = build_default_storage_config({})
+        self.assertEqual(
+            cfg, {"BACKEND": "django.core.files.storage.FileSystemStorage"}
+        )
+
+    def test_s3_storage_config_activates_and_builds_public_https_url(self):
+        cfg = build_default_storage_config(
+            {
+                "STORAGE_BUCKET_NAME": "mutusuka-media",
+                "STORAGE_ACCESS_KEY_ID": "test-access-key",
+                "STORAGE_SECRET_ACCESS_KEY": "test-secret-key",
+                "STORAGE_ENDPOINT_URL": "https://proj.supabase.co/storage/v1/s3",
+                "STORAGE_REGION_NAME": "ap-southeast-1",
+                "STORAGE_CUSTOM_DOMAIN": "proj.supabase.co/storage/v1/object/public/mutusuka-media",
+                "STORAGE_ADDRESSING_STYLE": "path",
+                "STORAGE_QUERYSTRING_AUTH": "False",
+            }
+        )
+        self.assertEqual(cfg["BACKEND"], "storages.backends.s3.S3Storage")
+        options = cfg["OPTIONS"]
+        self.assertFalse(options["querystring_auth"])
+        self.assertEqual(options["addressing_style"], "path")
+        self.assertIsNone(options["default_acl"])
+
+        storage = S3Storage(**options)
+        public_url = storage.url("berita/sampul.png")
+        self.assertEqual(
+            public_url,
+            "https://proj.supabase.co/storage/v1/object/public/mutusuka-media/berita/sampul.png",
+        )
+
+        class _DummyFile:
+            url = public_url
+
+        with override_settings(PUBLIC_API_BASE_URL="https://api.example.com"):
+            self.assertEqual(build_media_url(_DummyFile()), public_url)
+
+    def test_proxy_throttle_separates_clients_when_num_proxies_is_one(self):
+        payload = {
+            "nama": "Pengirim Proxy",
+            "email": "proxy@example.com",
+            "subjek": "Uji Proxy Throttle",
+            "pesan": "Pesan uji untuk memastikan throttle membaca IP asli di belakang proxy.",
+        }
+        with override_settings(
+            REST_FRAMEWORK={**settings.REST_FRAMEWORK, "NUM_PROXIES": 1}
+        ):
+            for i in range(5):
+                resp = self.client.post(
+                    "/api/pesan/",
+                    payload,
+                    format="json",
+                    REMOTE_ADDR="10.0.0.1",
+                    HTTP_X_FORWARDED_FOR="203.0.113.10",
+                )
+                self.assertEqual(
+                    resp.status_code, status.HTTP_201_CREATED, f"client1 req {i + 1}"
+                )
+
+            blocked = self.client.post(
+                "/api/pesan/",
+                payload,
+                format="json",
+                REMOTE_ADDR="10.0.0.1",
+                HTTP_X_FORWARDED_FOR="203.0.113.10",
+            )
+            self.assertEqual(blocked.status_code, status.HTTP_429_TOO_MANY_REQUESTS)
+
+            other_client = self.client.post(
+                "/api/pesan/",
+                payload,
+                format="json",
+                REMOTE_ADDR="10.0.0.1",
+                HTTP_X_FORWARDED_FOR="203.0.113.20",
+            )
+            self.assertEqual(other_client.status_code, status.HTTP_201_CREATED)

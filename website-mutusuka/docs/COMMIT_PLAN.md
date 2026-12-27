@@ -112,7 +112,7 @@ git config user.email "email-terdaftar-github@example.com"
 
 ## Fase D — Produksi, Object Storage & CI
 
-- [ ] **16** · **Pemilik:** Anggota A · **Branch:** `feat/docker-compose`
+- [x] **16** · **Pemilik:** Anggota A · **Branch:** `feat/docker-compose`
   - **Commit:** `feat(be): enable cloud object storage and proxy throttle config`
   - **Cakupan:** Aktivasi `django-storages` (Supabase Storage/S3) atau Cloudinary via env, `NUM_PROXIES`, `CSRF_TRUSTED_ORIGINS` & `CORS_ALLOWED_ORIGINS` domain produksi
   - **Verifikasi:** `uv run python manage.py test` tetap lulus; uji upload media tetap ada setelah redeploy
