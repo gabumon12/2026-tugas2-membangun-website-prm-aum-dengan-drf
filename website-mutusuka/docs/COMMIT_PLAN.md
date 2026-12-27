@@ -64,7 +64,7 @@ git config user.email "email-terdaftar-github@example.com"
 
 ## Fase B — Frontend Next.js App Router + UI Layered (`frontend/`)
 
-- [ ] **08** · **Pemilik:** Anggota B · **Branch:** `feat/frontend-shell`
+- [x] **08** · **Pemilik:** Anggota B · **Branch:** `feat/frontend-shell`
   - **Commit:** `chore(fe): scaffold next.js app router with tailwind and api client`
   - **Cakupan:** `package.json`, `package-lock.json`, `next.config.ts` (`output: "standalone"`), `frontend/.env.example`, `src/lib/api.ts` (dual URL `API_INTERNAL_URL` & `NEXT_PUBLIC_API_URL`), `src/lib/auth.ts` (JWT `sessionStorage` + auto-refresh)
   - **Verifikasi:** `npm run lint` lulus
