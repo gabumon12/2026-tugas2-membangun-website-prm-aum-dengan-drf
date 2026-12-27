@@ -117,7 +117,7 @@ git config user.email "email-terdaftar-github@example.com"
   - **Cakupan:** Aktivasi `django-storages` (Supabase Storage/S3) atau Cloudinary via env, `NUM_PROXIES`, `CSRF_TRUSTED_ORIGINS` & `CORS_ALLOWED_ORIGINS` domain produksi
   - **Verifikasi:** `uv run python manage.py test` tetap lulus; uji upload media tetap ada setelah redeploy
 
-- [ ] **17** · **Pemilik:** Anggota A · **Branch:** `ci/github-actions`
+- [x] **17** · **Pemilik:** Anggota A · **Branch:** `ci/github-actions`
   - **Commit:** `ci: add github actions for backend tests and frontend build`
   - **Cakupan:** `.github/workflows/ci.yml` menjalankan `uv run python manage.py test` dan `npm ci && npm run build` setiap push *(target bonus +3)*
   - **Verifikasi:** Push ke GitHub & pastikan workflow berstatus hijau

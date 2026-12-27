@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["master", "main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (Django 6 + DRF)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website-mutusuka/backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "website-mutusuka/backend/uv.lock"
+          python-version-file: "website-mutusuka/backend/.python-version"
+
+      - name: Install locked backend dependencies
+        run: uv sync --frozen
+
+      - name: Run Django system check
+        run: uv run python manage.py check
+
+      - name: Validate OpenAPI schema
+        run: |
+          SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(40))')" \
+            uv run python manage.py spectacular --validate --fail-on-warn --file /tmp/schema.yml
+
+      - name: Run backend test suite
+        run: uv run python manage.py test -v 2
+
+      - name: Verify collectstatic (DEBUG=False)
+        run: uv run python manage.py collectstatic --noinput
+
+  frontend:
+    name: Frontend (Next.js)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if frontend app is present
+        id: check_fe
+        run: |
+          if [ -f "website-mutusuka/frontend/package.json" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node.js 22
+        if: steps.check_fe.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: website-mutusuka/frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        if: steps.check_fe.outputs.present == 'true'
+        working-directory: website-mutusuka/frontend
+        run: npm ci
+
+      - name: Run frontend lint
+        if: steps.check_fe.outputs.present == 'true'
+        working-directory: website-mutusuka/frontend
+        run: npm run lint
+
+      - name: Build frontend
+        if: steps.check_fe.outputs.present == 'true'
+        working-directory: website-mutusuka/frontend
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+          API_INTERNAL_URL: http://localhost:8000
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build
+
+      - name: Notice when frontend app is not yet merged
+        if: steps.check_fe.outputs.present != 'true'
+        run: echo "website-mutusuka/frontend/package.json not present on this branch; skipping frontend build."
