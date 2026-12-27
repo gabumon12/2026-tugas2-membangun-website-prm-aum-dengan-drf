@@ -50,7 +50,7 @@ git config user.email "email-terdaftar-github@example.com"
   - **Cakupan:** `core/permissions.py` (`IsStaffUser`, `IsStaffOrReadOnly`), `core/serializers.py` (validasi pesan ≥ 20 karakter, gambar ≤ 4 MB, URL media absolut), `core/views.py`, `core/urls.py`, SimpleJWT (`/api/auth/token/` & `/refresh/`), throttle `POST /api/pesan/`, `/api/schema/` & `/api/docs/`
   - **Verifikasi:** Buka `/api/docs/` dan uji endpoint publik sesuai `docs/API_CONTRACT.md`
 
-- [ ] **06** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
+- [x] **06** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
   - **Commit:** `feat(be): add seed_data command with real smk mutusuka data`
   - **Cakupan:** `core/management/commands/seed_data.py` + `backend/seed_assets/` (data riil SMK Muhammadiyah 1 Surakarta: 4 jurusan, 7 ekskul, 2 TeFa/UP, 16 gedung, 6 bengkel, 3 tautan resmi; tanpa mengarang sejarah/misi/prestasi/foto orang)
   - **Verifikasi:** `uv run python manage.py seed_data` sukses & cek `GET /api/profil/`, `/api/layanan/`
