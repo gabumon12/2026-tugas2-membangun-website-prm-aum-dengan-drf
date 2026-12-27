@@ -45,7 +45,7 @@ git config user.email "email-terdaftar-github@example.com"
   - **Cakupan:** `core/admin.py` (Profil singleton, `prepopulated_fields` slug, `date_hierarchy` Berita, Pesan read-only, `site_header` SMK Muhammadiyah 1 Surakarta)
   - **Verifikasi:** Login `/admin/` dan uji tambah/ubah data
 
-- [ ] **05** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
+- [x] **05** · **Pemilik:** Anggota A · **Branch:** `feat/backend-core`
   - **Commit:** `feat(be): implement public and staff api endpoints with jwt and swagger`
   - **Cakupan:** `core/permissions.py` (`IsStaffUser`, `IsStaffOrReadOnly`), `core/serializers.py` (validasi pesan ≥ 20 karakter, gambar ≤ 4 MB, URL media absolut), `core/views.py`, `core/urls.py`, SimpleJWT (`/api/auth/token/` & `/refresh/`), throttle `POST /api/pesan/`, `/api/schema/` & `/api/docs/`
   - **Verifikasi:** Buka `/api/docs/` dan uji endpoint publik sesuai `docs/API_CONTRACT.md`
