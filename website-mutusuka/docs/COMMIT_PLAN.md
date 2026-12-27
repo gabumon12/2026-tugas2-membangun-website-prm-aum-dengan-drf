@@ -98,12 +98,12 @@ git config user.email "email-terdaftar-github@example.com"
 
 ## Fase C — Dockerisasi (`compose.yaml`)
 
-- [ ] **14** · **Pemilik:** Anggota A · **Branch:** `feat/docker-compose`
+- [x] **14** · **Pemilik:** Anggota A · **Branch:** `feat/docker-compose`
   - **Commit:** `build(docker): add backend and frontend dockerfiles`
   - **Cakupan:** `backend/Dockerfile` (Python slim, `uv`, `collectstatic`, Gunicorn, non-root), `backend/entrypoint.sh`, `backend/.dockerignore`, `frontend/Dockerfile` (multi-stage standalone, non-root), `frontend/.dockerignore`
   - **Verifikasi:** Build masing-masing image sukses
 
-- [ ] **15** · **Pemilik:** Anggota A · **Branch:** `feat/docker-compose`
+- [x] **15** · **Pemilik:** Anggota A · **Branch:** `feat/docker-compose`
   - **Commit:** `build(docker): add compose.yaml for postgres, api, and web`
   - **Cakupan:** `compose.yaml` (`postgres:17` + healthcheck, `api` + volume media, `web` port 3000; default env dev aman agar fresh clone langsung jalan)
   - **Verifikasi:** `docker compose up --build`, `seed_data`, `createsuperuser`, admin tetap bergaya (`DEBUG=False`), lalu `down` → `up` data & gambar tetap ada
@@ -112,7 +112,7 @@ git config user.email "email-terdaftar-github@example.com"
 
 ## Fase D — Produksi, Object Storage & CI
 
-- [ ] **16** · **Pemilik:** Anggota A · **Branch:** `feat/docker-compose`
+- [x] **16** · **Pemilik:** Anggota A · **Branch:** `feat/docker-compose`
   - **Commit:** `feat(be): enable cloud object storage and proxy throttle config`
   - **Cakupan:** Aktivasi `django-storages` (Supabase Storage/S3) atau Cloudinary via env, `NUM_PROXIES`, `CSRF_TRUSTED_ORIGINS` & `CORS_ALLOWED_ORIGINS` domain produksi
   - **Verifikasi:** `uv run python manage.py test` tetap lulus; uji upload media tetap ada setelah redeploy

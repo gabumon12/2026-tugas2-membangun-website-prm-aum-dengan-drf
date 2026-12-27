@@ -42,7 +42,7 @@ CORS_ALLOWED_ORIGINS = _env_list(
 CORS_ALLOW_ALL_ORIGINS = False
 
 PUBLIC_API_BASE_URL = os.environ.get("PUBLIC_API_BASE_URL", "").strip().rstrip("/")
-NUM_PROXIES = int(os.environ.get("NUM_PROXIES", "0"))
+NUM_PROXIES = max(0, int((os.environ.get("NUM_PROXIES") or "0").strip()))
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -131,11 +131,53 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+SERVE_MEDIA = _env_bool("SERVE_MEDIA", default=DEBUG)
+
+def build_default_storage_config(env: dict[str, str] | None = None) -> dict:
+    """Bangun konfigurasi storage default: lokal jika bucket kosong, S3 jika diatur."""
+    source = os.environ if env is None else env
+    bucket_name = (source.get("STORAGE_BUCKET_NAME") or "").strip()
+    if not bucket_name:
+        return {
+            "BACKEND": "django.core.files.storage.FileSystemStorage",
+        }
+
+    querystring_raw = (source.get("STORAGE_QUERYSTRING_AUTH") or "false").strip().lower()
+    options: dict = {
+        "bucket_name": bucket_name,
+        "access_key": (source.get("STORAGE_ACCESS_KEY_ID") or "").strip(),
+        "secret_key": (source.get("STORAGE_SECRET_ACCESS_KEY") or "").strip(),
+        "region_name": (source.get("STORAGE_REGION_NAME") or "ap-southeast-1").strip()
+        or "ap-southeast-1",
+        "signature_version": "s3v4",
+        "addressing_style": (source.get("STORAGE_ADDRESSING_STYLE") or "path").strip()
+        or "path",
+        "querystring_auth": querystring_raw in {"1", "true", "yes", "on"},
+        "file_overwrite": False,
+        "default_acl": None,
+        "url_protocol": "https:",
+    }
+
+    endpoint_url = (source.get("STORAGE_ENDPOINT_URL") or "").strip()
+    if endpoint_url:
+        options["endpoint_url"] = endpoint_url
+
+    custom_domain = (source.get("STORAGE_CUSTOM_DOMAIN") or "").strip()
+    if custom_domain:
+        options["custom_domain"] = custom_domain
+
+    location = (source.get("STORAGE_LOCATION") or "").strip()
+    if location:
+        options["location"] = location
+
+    return {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": options,
+    }
+
 
 STORAGES = {
-    "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
-    },
+    "default": build_default_storage_config(),
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     },
@@ -148,6 +190,7 @@ SESSION_COOKIE_SECURE = _env_bool("SESSION_COOKIE_SECURE", default=False)
 CSRF_COOKIE_SECURE = _env_bool("CSRF_COOKIE_SECURE", default=False)
 if NUM_PROXIES > 0:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    USE_X_FORWARDED_HOST = _env_bool("USE_X_FORWARDED_HOST", default=True)
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
