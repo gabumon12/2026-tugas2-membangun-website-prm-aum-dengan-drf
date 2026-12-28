@@ -26,27 +26,28 @@ Proyek **Tugas 2 Pemrograman Web berbasis Framework (TIF1336)** dengan arsitektu
 - **Jenis:** `AUM pendidikan`
 - **Organisasi Induk:** PDM Kota Surakarta
 - **NPSN:** `20328105`
-- **Status / Akreditasi:** SMK Program Keunggulan · Akreditasi `A`
+- **Status / Akreditasi:** SMK Pusat Keunggulan · Akreditasi `A` (Amat Baik) · NSS `324036102011`
 - **Alamat:** Jl. Kahayan 1 No.1, Joyotakan, Kec. Serengan, Kota Surakarta, Jawa Tengah 57157
-- **Kontak Resmi:** `0851-1363-4442` · Email publik: `smk_muh1ska@yahoo.com`
+- **Kontak Resmi:** `0851-1363-4442` / `(0271) 646 940` · Email publik: `smk_muh1ska@yahoo.com`
 
 ### Tabel Sumber Data
 
 | Data | Ringkasan | Sumber | Tanggal Diambil | Status / Izin |
 |---|---|---|---|---|
-| Profil & identitas sekolah | Nama, NPSN `20328105`, status SMK Program Keunggulan, akreditasi `A`, alamat, telepon `0851-1363-4442`, email `smk_muh1ska@yahoo.com` | Data pihak sekolah & website resmi `https://mutusuka.sch.id/` | Desember 2026 | Terverifikasi |
-| Visi sekolah | `Berakhlak mulia, Profesional, dan berwawasan global` | Data langsung pihak sekolah | Desember 2026 | Terverifikasi |
-| 5 Kanal media sosial | TikTok `smk_mutusuka`, Instagram `smk_mutusuka`, Facebook `Smk Mutusuka`, Threads `smk_mutusuka`, X `SMKMUTUSUKa` | Data pihak sekolah | Desember 2026 | Terverifikasi |
-| 4 Program Keahlian (Jurusan) | Teknik Mesin, Teknik Pengelasan, Teknik Sepeda Motor, Teknik Kendaraan Ringan | Data pihak sekolah | Desember 2026 | Terverifikasi |
+| Profil & identitas sekolah | Nama, NPSN `20328105`, NSS `324036102011`, status SMK Pusat Keunggulan, akreditasi `A` (Amat Baik), Kurikulum Merdeka, alamat, telepon `0851-1363-4442` / `(0271) 646 940`, email `smk_muh1ska@yahoo.com` | Dokumen RKJM 2024-2028, pihak sekolah & `https://mutusuka.sch.id/` | Desember 2026 | Terverifikasi |
+| Visi & 6 Misi sekolah | Visi: `Mewujudkan Lulusan Berakhlak Mulia, Profesional, dan Berdaya Saing Global.` beserta 6 butir misi resmi | Dokumen RKJM 2024-2028 (Bab III A.1, hal. 18) | Desember 2026 | Terverifikasi |
+| Sejarah sekolah | Riwayat pendirian `1 Januari 1963` (`STM Muhammadiyah Surakarta`) hingga menjadi `SMK Muhammadiyah 1 Surakarta` & NPSN `20328105` | Dokumen RKJM 2024-2028 (Bab II A, hal. 7-8) | Desember 2026 | Terverifikasi |
+| Nama Kepala Sekolah | `Joko Harinto, S.Pd.` (periode `2024-2028`) | Dokumen RKJM 2024-2028 (hal. iii & 8) | Desember 2026 | Terverifikasi (foto belum tersedia) |
+| 5 Kanal media sosial | TikTok, Instagram, Facebook, Threads, dan X dengan tautan resmi aktif | Data langsung pihak sekolah | Desember 2026 | Terverifikasi |
+| 4 Program Keahlian (Jurusan) | Teknik Mesin, Teknik Pengelasan, Teknik Sepeda Motor, Teknik Kendaraan Ringan | Data pihak sekolah & RKJM 2024-2028 | Desember 2026 | Terverifikasi |
 | 7 Ekstrakurikuler | Hizbul Wathan, Tapak Suci, Bahasa Jepang, Musik/Band, Bulu Tangkis, Futsal, Safety Riding | Data pihak sekolah | Desember 2026 | Terverifikasi |
 | 16 Sarana Gedung & Ruang | Ruang Kepala Sekolah, Guru, TU, Administrasi Keuangan, Kurikulum, Kesiswaan, Kelas, Komputer, SPMB, UKS, IPM, Studio Musik, Masjid, Koperasi, Lab IPAS, Kantin | Data pihak sekolah | Desember 2026 | Terverifikasi |
 | 6 Sarana Praktik / Bengkel | Bengkel Praktik Siswa Pemesinan, Pengelasan, Sepeda Motor, Kendaraan Ringan, Bengkel Enduro (TeFa), Bengkel M-Top (UP) | Data pihak sekolah | Desember 2026 | Terverifikasi |
+| 5 Prestasi siswa | Cipta Puisi (Juara 2), Pencak Silat POPDA (Juara 3), O2SN Pencak Silat (Juara 1 Cabdin Jateng), Video Dokumenter (Juara 3), E-Sport Piala Polsek Serengan (Juara 1) | Data langsung pihak sekolah | Desember 2026 | Terverifikasi |
 | Foto utama (hero) | `hero-cropped-1.png` / `mutusuka-hero.png` | `https://mutusuka.sch.id/wp-content/uploads/2026/07/cropped-1.png` | Desember 2026 | Kredit dicantumkan di footer |
 | Logo Muhammadiyah | Vektor standar tanpa perubahan | Wikimedia Commons (`File:Muhammadiyah.svg`, CC BY-SA 4.0) | Desember 2026 | Atribusi lengkap di footer |
 | 3 Tautan terkait resmi | `mutusuka.sch.id`, `muhammadiyahsolo.com`, `muhammadiyah.or.id` | Website resmi masing-masing | Desember 2026 | Terverifikasi aktif |
-| Sejarah, misi, jam layanan | Belum terkonfirmasi | — | — | Ditulis jujur *"Belum tersedia"* |
-| Pengurus & foto kepala sekolah | Belum dikonfirmasi & belum ada izin tertulis | — | — | Dikosongkan (`0` baris di `seed_data`) |
-| Prestasi 3 tahun terakhir | Belum ada data terkonfirmasi | — | — | Ditulis jujur *"Belum tersedia"* |
+| Foto kepala sekolah & jam layanan | Belum tersedia / menunggu izin foto | — | — | Dikosongkan |
 
 - **Pengurus pemberi izin tertulis:** `Kepala Sekolah`
 - *Catatan privasi:* Lembar surat tugas & izin bertanda tangan dikirim terpisah melalui Google Classroom dan **tidak** diunggah ke repositori GitHub. Tidak ada foto wajah siswa/staf yang diunggah tanpa izin tertulis.

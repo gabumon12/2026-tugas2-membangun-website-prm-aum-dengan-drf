@@ -37,7 +37,55 @@ export default function KontakPage() {
 
               <div>
                 <p className="font-semibold">Telepon / WhatsApp</p>
-                <p className="mt-2">0851-1363-4442</p>
+                <p className="mt-2">
+                  <a className="underline underline-offset-4 hover:text-emerald-800" href="tel:+6285113634442">
+                    0851-1363-4442
+                  </a>
+                  {" · "}
+                  <a className="underline underline-offset-4 hover:text-emerald-800" href="tel:+62271646940">
+                    (0271) 646 940
+                  </a>
+                </p>
+              </div>
+
+              <div>
+                <p className="font-semibold">Email Resmi</p>
+                <p className="mt-2">
+                  <a className="underline underline-offset-4 hover:text-emerald-800" href="mailto:smk_muh1ska@yahoo.com">
+                    smk_muh1ska@yahoo.com
+                  </a>
+                </p>
+              </div>
+
+              <div>
+                <p className="font-semibold">Media Sosial Resmi</p>
+                <ul className="mt-2 space-y-2">
+                  <li>
+                    <a className="underline underline-offset-4 hover:text-emerald-800" href="https://www.instagram.com/smk_mutusuka" target="_blank" rel="noopener noreferrer">
+                      Instagram · @smk_mutusuka
+                    </a>
+                  </li>
+                  <li>
+                    <a className="underline underline-offset-4 hover:text-emerald-800" href="https://www.tiktok.com/@smk_mutusuka" target="_blank" rel="noopener noreferrer">
+                      TikTok · @smk_mutusuka
+                    </a>
+                  </li>
+                  <li>
+                    <a className="underline underline-offset-4 hover:text-emerald-800" href="https://www.facebook.com/share/1AEmSqscSG/" target="_blank" rel="noopener noreferrer">
+                      Facebook · Smk Mutusuka
+                    </a>
+                  </li>
+                  <li>
+                    <a className="underline underline-offset-4 hover:text-emerald-800" href="https://www.threads.com/@smk_mutusuka" target="_blank" rel="noopener noreferrer">
+                      Threads · @smk_mutusuka
+                    </a>
+                  </li>
+                  <li>
+                    <a className="underline underline-offset-4 hover:text-emerald-800" href="https://x.com/SMKMUTUSUKa" target="_blank" rel="noopener noreferrer">
+                      X · @SMKMUTUSUKa
+                    </a>
+                  </li>
+                </ul>
               </div>
             </div>
           </section>
