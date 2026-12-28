@@ -89,7 +89,7 @@ git config user.email "email-terdaftar-github@example.com"
   - **Cakupan:** `/kontak` (alamat, kontak `0851-1363-4442`, 5 akun media sosial, formulir `POST /api/pesan/` dengan error per field tepat di bawah input + reset & pesan sukses)
   - **Verifikasi:** Uji kirim pesan < 20 karakter (error tampil di bawah field) & pesan valid (sukses)
 
-- [ ] **13** · **Pemilik:** Anggota B · **Branch:** `feat/frontend-kelola`
+- [x] **13** · **Pemilik:** Anggota B · **Branch:** `feat/frontend-kelola`
   - **Commit:** `feat(fe): implement staff login and kelola dashboard with image upload`
   - **Cakupan:** `/masuk` (login JWT), `/kelola` (proteksi redirect ke `/masuk`, tabel berita termasuk draf, **overlay modal** CRUD berita + unggah gambar ≤ 4 MB, daftar pesan masuk + tandai sudah dibaca, tombol keluar)
   - **Verifikasi:** `npm run build` sukses; uji tambah berita bergambar & tandai pesan
