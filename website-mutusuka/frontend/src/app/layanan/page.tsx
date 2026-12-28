@@ -171,7 +171,11 @@ async function LayananContent() {
                         <Link
                           key={item.id}
                           href={`/layanan/${item.slug}`}
-                          className="group flex flex-col justify-between gap-4 rounded-xl border border-gray-200 bg-white p-6 transition hover:border-emerald-700/50 hover:bg-emerald-50/30"
+                          className={`group flex flex-col justify-between gap-4 rounded-xl border border-gray-200 bg-white p-6 transition hover:border-emerald-700/50 hover:bg-emerald-50/30 ${
+                            items.length % 2 === 1 && idx === items.length - 1
+                              ? "md:col-span-2"
+                              : ""
+                          }`}
                         >
                           <div>
                             <div className="flex items-center justify-between gap-3">

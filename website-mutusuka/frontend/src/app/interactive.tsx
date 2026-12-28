@@ -233,9 +233,11 @@ export function Facilities({
   return (
     <section id="sarana" className="section school-width">
       <h2 className="section-title">Sarana dan Prasarana</h2>
-      <label>
+      <label htmlFor="cari-fasilitas">
         Cari fasilitas
         <input
+          id="cari-fasilitas"
+          name="cari_fasilitas"
           type="search"
           placeholder="Misalnya, bengkel"
           value={q}
