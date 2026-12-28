@@ -13,7 +13,8 @@ WORKDIR /app
 
 # Install locked dependencies first to leverage Docker layer cache
 COPY pyproject.toml uv.lock .python-version ./
-RUN uv sync --frozen --no-dev
+RUN uv sync --frozen --no-dev \
+    && rm -rf /tmp/uv-cache
 
 # Keep runtime `uv run` offline using the preinstalled virtual environment
 ENV PATH="/app/.venv/bin:$PATH" \
@@ -27,11 +28,11 @@ RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
 # Collect Django & DRF static files at build time for WhiteNoise (DEBUG=False)
 RUN python manage.py collectstatic --noinput
 
-# Create dedicated non-root user and grant ownership for media/static/app
+# Create dedicated non-root user and grant ownership for media/static/app/cache
 RUN groupadd --system --gid 10001 appuser \
     && useradd --system --uid 10001 --gid appuser --home-dir /app appuser \
-    && mkdir -p /app/media /app/staticfiles \
-    && chown -R appuser:appuser /app
+    && mkdir -p /app/media /app/staticfiles /tmp/uv-cache \
+    && chown -R appuser:appuser /app /tmp/uv-cache
 
 USER appuser
 
