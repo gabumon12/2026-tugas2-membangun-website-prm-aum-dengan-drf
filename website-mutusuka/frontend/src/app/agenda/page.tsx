@@ -1,6 +1,12 @@
 
+import { Suspense } from "react";
 import Link from "next/link";
+import Loading from "../loading";
 import { read, tanggal } from "../data";
+
+export const metadata = {
+  title: "Agenda Sekolah | SMK Mutusuka",
+};
 
 type Agenda = {
   id: number;
@@ -16,7 +22,15 @@ type Props = {
   }>;
 };
 
-export default async function AgendaPage({ searchParams }: Props) {
+export default function AgendaPage({ searchParams }: Props) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <AgendaContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function AgendaContent({ searchParams }: Props) {
   const params = await searchParams;
 
   const waktu =

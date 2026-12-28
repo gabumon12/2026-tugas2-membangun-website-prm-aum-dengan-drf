@@ -1,6 +1,12 @@
 
+import { Suspense } from "react";
 import Link from "next/link";
+import Loading from "../loading";
 import { read } from "../data";
+
+export const metadata = {
+  title: "Layanan dan Program | SMK Mutusuka",
+};
 
 type Layanan = {
   id: number;
@@ -38,7 +44,15 @@ const kategoriLayanan = [
   },
 ] as const;
 
-export default async function LayananPage() {
+export default function LayananPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <LayananContent />
+    </Suspense>
+  );
+}
+
+async function LayananContent() {
   const layanan = await read<Layanan[]>("layanan/");
 
   const data = [...(layanan ?? [])].sort(

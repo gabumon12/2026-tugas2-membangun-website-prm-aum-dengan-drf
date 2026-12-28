@@ -1,6 +1,10 @@
 
 import Link from "next/link";
 
+export const metadata = {
+  title: "Halaman Tidak Ditemukan | SMK Mutusuka",
+};
+
 export default function NotFound() {
   return (
     <main className="flex min-h-[80vh] items-center justify-center bg-[#FAF9F6] px-6 py-20">

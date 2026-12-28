@@ -1,8 +1,15 @@
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import Loading from "../../loading";
 import { ApiError, apiFetch } from "../../../lib/api";
 import { tanggal } from "../../data";
+
+export const metadata = {
+  title: "Detail Berita | SMK Mutusuka",
+};
 
 type Berita = {
   id: number;
@@ -19,7 +26,16 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export default async function DetailBeritaPage({ params }: Props) {
+export default function DetailBeritaPage({ params }: Props) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <DetailBeritaContent params={params} />
+    </Suspense>
+  );
+}
+
+async function DetailBeritaContent({ params }: Props) {
+  await connection();
   const { slug } = await params;
 
   let berita: Berita;
@@ -74,7 +90,7 @@ export default async function DetailBeritaPage({ params }: Props) {
           </h1>
 
           <p className="mt-6 text-sm text-emerald-100">
-            Diterbitkan pada {tanggal(berita.tanggal_terbit)}
+            Diterbitkan pada {tanggal(berita.tanggal_terbit, true)}
           </p>
         </div>
       </section>

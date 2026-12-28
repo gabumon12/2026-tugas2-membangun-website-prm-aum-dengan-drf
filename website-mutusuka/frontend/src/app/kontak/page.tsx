@@ -1,6 +1,10 @@
 
 import ContactForm from "./ContactForm";
 
+export const metadata = {
+  title: "Hubungi Kami | SMK Mutusuka",
+};
+
 export default function KontakPage() {
   return (
     <main className="min-h-screen bg-[#FAF9F6] px-6 py-16">

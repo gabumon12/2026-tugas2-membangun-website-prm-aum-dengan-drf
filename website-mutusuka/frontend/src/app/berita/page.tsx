@@ -1,6 +1,12 @@
 
+import { Suspense } from "react";
 import Link from "next/link";
+import Loading from "../loading";
 import { read, tanggal } from "../data";
+
+export const metadata = {
+  title: "Berita dan Informasi | SMK Mutusuka",
+};
 
 type Berita = {
   id: number;
@@ -27,7 +33,15 @@ type Props = {
   }>;
 };
 
-export default async function BeritaPage({ searchParams }: Props) {
+export default function BeritaPage({ searchParams }: Props) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <BeritaContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function BeritaContent({ searchParams }: Props) {
   const params = await searchParams;
 
   const keyword = (params.q ?? "").trim();

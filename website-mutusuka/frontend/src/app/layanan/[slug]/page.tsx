@@ -1,7 +1,14 @@
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import Loading from "../../loading";
 import { ApiError, apiFetch } from "../../../lib/api";
+
+export const metadata = {
+  title: "Detail Layanan | SMK Mutusuka",
+};
 
 type Layanan = {
   id: number;
@@ -19,7 +26,16 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export default async function DetailLayananPage({ params }: Props) {
+export default function DetailLayananPage({ params }: Props) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <DetailLayananContent params={params} />
+    </Suspense>
+  );
+}
+
+async function DetailLayananContent({ params }: Props) {
+  await connection();
   const { slug } = await params;
 
   let layanan: Layanan;
