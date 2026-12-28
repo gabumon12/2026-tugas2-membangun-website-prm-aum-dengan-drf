@@ -123,11 +123,11 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    "mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100";
+    "mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100";
 
   function fieldError(field: keyof FormData) {
     return errors[field] ? (
-      <p className="mt-2 text-sm text-red-600" role="alert">
+      <p id={`${field}-error`} className="mt-2 text-sm text-red-600" role="alert">
         {errors[field]}
       </p>
     ) : null;
@@ -142,6 +142,7 @@ export default function ContactForm() {
         <input
           id="nama"
           name="nama"
+          autoComplete="name"
           value={form.nama}
           onChange={(e) => updateField("nama", e.target.value)}
           className={inputClass}
@@ -160,11 +161,13 @@ export default function ContactForm() {
           id="email"
           name="email"
           type="email"
+          autoComplete="email"
           value={form.email}
           onChange={(e) => updateField("email", e.target.value)}
           className={inputClass}
           placeholder="nama@email.com"
           aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "email-error" : undefined}
         />
         {fieldError("email")}
       </div>
@@ -181,6 +184,7 @@ export default function ContactForm() {
           className={inputClass}
           placeholder="Perihal pesan"
           aria-invalid={!!errors.subjek}
+          aria-describedby={errors.subjek ? "subjek-error" : undefined}
         />
         {fieldError("subjek")}
       </div>
@@ -198,6 +202,7 @@ export default function ContactForm() {
           className={inputClass}
           placeholder="Tuliskan pesan minimal 20 karakter..."
           aria-invalid={!!errors.pesan}
+          aria-describedby={errors.pesan ? "pesan-error" : undefined}
         />
         <div className="mt-1 flex justify-between text-xs text-gray-500">
           <span>Minimal 20 karakter</span>

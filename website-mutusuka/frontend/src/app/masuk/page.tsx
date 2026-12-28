@@ -47,7 +47,7 @@ export default function MasukPage() {
       <section className="w-full max-w-md rounded-3xl bg-white p-8 shadow-lg">
         <Link
           href="/"
-          className="text-sm font-medium text-emerald-800 hover:underline"
+          className="inline-flex min-h-[44px] items-center text-sm font-medium text-emerald-800 hover:underline"
         >
           ← Kembali ke Beranda
         </Link>
@@ -61,13 +61,13 @@ export default function MasukPage() {
             Login Staf
           </h1>
 
-          <p className="mt-3 text-sm leading-6 text-gray-500">
+          <p className="mt-3 text-sm leading-6 text-[#4B5563]">
             Silakan masuk menggunakan akun staf untuk mengakses
             halaman pengelolaan website.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} noValidate className="space-y-5">
           <div>
             <label htmlFor="username" className="text-sm font-semibold text-gray-800">
               Username
@@ -78,7 +78,8 @@ export default function MasukPage() {
               onChange={(e) => setUsername(e.target.value)}
               autoComplete="username"
               required
-              className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+              aria-invalid={Boolean(error)}
+              className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-base outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
               placeholder="Masukkan username"
             />
           </div>
@@ -94,7 +95,8 @@ export default function MasukPage() {
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
               required
-              className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+              aria-invalid={Boolean(error)}
+              className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-base outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
               placeholder="Masukkan password"
             />
           </div>
@@ -108,13 +110,13 @@ export default function MasukPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-[#065F46] px-5 py-3.5 font-semibold text-white transition hover:bg-[#064E3B] disabled:opacity-60"
+            className="min-h-[44px] w-full rounded-xl bg-[#065F46] px-5 py-3.5 font-semibold text-white transition hover:bg-[#064E3B] disabled:opacity-60"
           >
             {loading ? "Memproses..." : "Masuk"}
           </button>
         </form>
 
-        <p className="mt-7 text-center text-xs text-gray-400">
+        <p className="mt-7 text-center text-xs text-[#4B5563]">
           Halaman khusus pengelola website SMK Mutusuka.
         </p>
       </section>

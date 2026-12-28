@@ -73,6 +73,7 @@ export default function KelolaPage() {
   const [image, setImage] = useState<File | null>(null);
 
   const [activeTab, setActiveTab] = useState<"berita" | "pesan">("berita");
+  const [authChecked, setAuthChecked] = useState(false);
 
   const handleAuthError = useCallback((err: unknown) => {
     if (err instanceof ApiError && err.status === 401) {
@@ -111,12 +112,37 @@ export default function KelolaPage() {
   }, [handleAuthError]);
 
   useEffect(() => {
-  const timer = setTimeout(() => {
-    void loadData();
-  }, 0);
+    let hasToken = false;
+    try {
+      const parsed = JSON.parse(sessionStorage.getItem("mutusuka.tokens") || "null");
+      hasToken = Boolean(parsed?.access);
+    } catch {
+      hasToken = false;
+    }
 
-  return () => clearTimeout(timer);
-}, [loadData]);
+    if (!hasToken) {
+      router.replace("/masuk");
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setAuthChecked(true);
+      void loadData();
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [loadData, router]);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setModalOpen(false);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [modalOpen]);
   function openCreate() {
     setEditingId(null);
     setForm(initialForm);
@@ -250,6 +276,16 @@ export default function KelolaPage() {
 
   const unreadCount = pesan.filter((item) => !item.sudah_dibaca).length;
 
+  if (!authChecked) {
+    return (
+      <main className="flex min-h-[60vh] items-center justify-center bg-[#F5F7F5] px-5 py-16">
+        <p role="status" className="text-sm text-[#4B5563]">
+          Memeriksa sesi pengelola...
+        </p>
+      </main>
+    );
+  }
+
   return (
     <main className="min-h-screen bg-[#F5F7F5] px-5 py-10">
       <div className="mx-auto max-w-7xl">
@@ -267,8 +303,9 @@ export default function KelolaPage() {
           </div>
 
           <button
+            type="button"
             onClick={handleLogout}
-            className="rounded-xl border border-red-200 bg-white px-5 py-3 text-sm font-semibold text-red-700 hover:bg-red-50"
+            className="min-h-[44px] rounded-xl border border-red-200 bg-white px-5 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50"
           >
             Keluar
           </button>
@@ -308,8 +345,9 @@ export default function KelolaPage() {
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex gap-2">
             <button
+              type="button"
               onClick={() => setActiveTab("berita")}
-              className={`rounded-xl px-5 py-3 text-sm font-semibold ${
+              className={`min-h-[44px] rounded-xl px-5 py-2.5 text-sm font-semibold ${
                 activeTab === "berita"
                   ? "bg-emerald-800 text-white"
                   : "bg-white text-gray-600"
@@ -319,8 +357,9 @@ export default function KelolaPage() {
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab("pesan")}
-              className={`rounded-xl px-5 py-3 text-sm font-semibold ${
+              className={`min-h-[44px] rounded-xl px-5 py-2.5 text-sm font-semibold ${
                 activeTab === "pesan"
                   ? "bg-emerald-800 text-white"
                   : "bg-white text-gray-600"
@@ -331,16 +370,18 @@ export default function KelolaPage() {
           </div>
 
           <button
+            type="button"
             onClick={() => void loadData()}
-            className="rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm font-semibold"
+            className="min-h-[44px] rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold"
           >
             Muat Ulang
           </button>
 
           {activeTab === "berita" && (
             <button
+              type="button"
               onClick={openCreate}
-              className="rounded-xl bg-emerald-800 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-900"
+              className="min-h-[44px] rounded-xl bg-emerald-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900"
             >
               + Tambah Berita
             </button>
@@ -378,16 +419,18 @@ export default function KelolaPage() {
                         </span>
                       </td>
                       <td className="px-5 py-4">
-                        <div className="flex gap-3">
+                        <div className="flex gap-2">
                           <button
+                            type="button"
                             onClick={() => openEdit(item)}
-                            className="font-semibold text-emerald-800"
+                            className="inline-flex min-h-[44px] items-center px-2 font-semibold text-emerald-800 hover:underline"
                           >
                             Edit
                           </button>
                           <button
+                            type="button"
                             onClick={() => void deleteBerita(item.id)}
-                            className="font-semibold text-red-600"
+                            className="inline-flex min-h-[44px] items-center px-2 font-semibold text-red-600 hover:underline"
                           >
                             Hapus
                           </button>
@@ -427,15 +470,16 @@ export default function KelolaPage() {
                       <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-gray-600">
                         {item.pesan}
                       </p>
-                      <p className="mt-3 text-xs text-gray-400">
+                      <p className="mt-3 text-xs text-gray-600">
                         {new Date(item.waktu_kirim).toLocaleString("id-ID")}
                       </p>
                     </div>
 
                     {!item.sudah_dibaca && (
                       <button
+                        type="button"
                         onClick={() => void markRead(item.id)}
-                        className="rounded-lg border border-emerald-700 px-4 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-50"
+                        className="min-h-[44px] rounded-lg border border-emerald-700 px-4 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-50"
                       >
                         Tandai Dibaca
                       </button>
@@ -467,9 +511,10 @@ export default function KelolaPage() {
                 {editingId ? "Edit Berita" : "Tambah Berita"}
               </h2>
               <button
+                type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Tutup"
-                className="text-2xl text-gray-500"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-2xl text-gray-600 hover:bg-gray-100"
               >
                 ×
               </button>
@@ -477,54 +522,59 @@ export default function KelolaPage() {
 
             <form onSubmit={saveBerita} className="space-y-4">
               <div>
-                <label className="text-sm font-semibold">Judul</label>
+                <label htmlFor="berita-judul" className="text-sm font-semibold">Judul</label>
                 <input
+                  id="berita-judul"
                   required
                   value={form.judul}
                   onChange={(e) => setForm({ ...form, judul: e.target.value })}
-                  className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3"
+                  className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-base"
                 />
               </div>
 
               <div>
-                <label className="text-sm font-semibold">Ringkasan</label>
+                <label htmlFor="berita-ringkasan" className="text-sm font-semibold">Ringkasan</label>
                 <textarea
+                  id="berita-ringkasan"
                   required
                   rows={2}
                   value={form.ringkasan}
                   onChange={(e) => setForm({ ...form, ringkasan: e.target.value })}
-                  className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3"
+                  className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-base"
                 />
               </div>
 
               <div>
-                <label className="text-sm font-semibold">Isi Berita</label>
+                <label htmlFor="berita-isi" className="text-sm font-semibold">Isi Berita</label>
                 <textarea
+                  id="berita-isi"
                   required
                   rows={6}
                   value={form.isi}
                   onChange={(e) => setForm({ ...form, isi: e.target.value })}
-                  className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3"
+                  className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-base"
                 />
               </div>
 
               <div>
-                <label className="text-sm font-semibold">Tanggal Terbit</label>
+                <label htmlFor="berita-tanggal" className="text-sm font-semibold">Tanggal Terbit</label>
                 <input
+                  id="berita-tanggal"
                   required
                   type="datetime-local"
                   value={form.tanggal_terbit}
                   onChange={(e) => setForm({ ...form, tanggal_terbit: e.target.value })}
-                  className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3"
+                  className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-base"
                 />
               </div>
 
               <div>
-                <label className="text-sm font-semibold">Status</label>
+                <label htmlFor="berita-status" className="text-sm font-semibold">Status</label>
                 <select
+                  id="berita-status"
                   value={form.status_terbit}
                   onChange={(e) => setForm({ ...form, status_terbit: e.target.value })}
-                  className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3"
+                  className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 text-base"
                 >
                   <option value="draf">Draf</option>
                   <option value="terbit">Terbit</option>
@@ -532,16 +582,17 @@ export default function KelolaPage() {
               </div>
 
               <div>
-                <label className="text-sm font-semibold">Gambar Sampul (maksimal 4 MB)</label>
+                <label htmlFor="berita-gambar" className="text-sm font-semibold">Gambar Sampul (maksimal 4 MB)</label>
                 <input
+                  id="berita-gambar"
                   type="file"
                   accept="image/*"
                   onChange={(e) => setImage(e.target.files?.[0] ?? null)}
                   className="mt-2 block w-full text-sm"
                 />
                 {image && (
-                  <p className="mt-2 text-xs text-gray-500">
-                    {image.name} — {(image.size / 1024 / 1024).toFixed(2)} MB
+                  <p className="mt-2 text-xs text-gray-600">
+                    {image.name} ({(image.size / 1024 / 1024).toFixed(2)} MB)
                   </p>
                 )}
               </div>
@@ -550,7 +601,7 @@ export default function KelolaPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-gray-300 px-5 py-3 text-sm font-semibold"
+                  className="min-h-[44px] rounded-xl border border-gray-300 px-5 py-2.5 text-sm font-semibold"
                 >
                   Batal
                 </button>
@@ -558,7 +609,7 @@ export default function KelolaPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-emerald-800 px-5 py-3 text-sm font-semibold text-white disabled:opacity-50"
+                  className="min-h-[44px] rounded-xl bg-emerald-800 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
                 >
                   {saving ? "Menyimpan..." : "Simpan Berita"}
                 </button>

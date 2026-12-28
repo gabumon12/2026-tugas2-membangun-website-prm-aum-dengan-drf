@@ -33,6 +33,7 @@
 .skip-link {
   position: absolute; top: -60px; left: 16px; z-index: 100;
   background: var(--accent-emerald-900); color: #FFFFFF;
+  min-height: 44px; display: inline-flex; align-items: center;
   padding: 10px 16px; border-radius: var(--radius-md);
   font-weight: 600; font-size: 14px; text-decoration: none;
 }
@@ -59,6 +60,7 @@
 
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px;
   background: transparent; border: 0; padding: 4px 0; text-align: left;
   text-decoration: none; color: inherit; min-width: 0;
 }
@@ -168,12 +170,15 @@
 @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; } }
 .footer-heading { font-family: var(--font-heading); font-size: 14px; font-weight: 700; color: #FFFFFF; margin-bottom: 12px; }
 .footer-text { font-size: 13px; color: var(--accent-emerald-100); line-height: 1.65; }
-.footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.footer-links a { font-size: 13px; color: var(--accent-emerald-100); text-decoration: none; display: inline-block; padding-block: 2px; }
+.footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0; }
+.footer-links a { font-size: 13px; color: var(--accent-emerald-100); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding-block: 4px; }
 .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
+.footer-contact { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.footer-contact a { font-size: 13px; color: var(--accent-emerald-100); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding-block: 4px; }
 .footer-legal { padding-top: 20px; display: flex; flex-direction: column; gap: 6px; }
 .footer-legal p { font-size: 12px; color: #FFFFFF; }
 .footer-legal .attr { font-size: 11px; color: var(--accent-emerald-100); }
+.footer-legal a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
 
 body:has(.school-panel[open]) { overflow:hidden; }
 body:has(.topbar) {
@@ -207,5 +212,6 @@ body:has(.topbar) {
 .footer-grid { font-size:13px; color:#d1fae5; line-height:1.65; overflow-wrap:anywhere; }
 .footer-grid p {margin-bottom:8px;}
 .site-footer a:hover {color:white;text-decoration:underline;}
-.social-list {display:grid;gap:6px;}
+.social-list { display: grid; gap: 0; }
+.social-list a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 4px; }
 @media(max-width:360px) { .brand-sub {display:none;} .topbar-inner {gap:5px;padding-inline:12px;} }
