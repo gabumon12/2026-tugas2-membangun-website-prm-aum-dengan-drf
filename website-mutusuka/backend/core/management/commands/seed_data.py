@@ -231,24 +231,32 @@ AGENDA_DATA = [
     {
         "nama_kegiatan": "Layanan Informasi Peserta Didik Baru (SPMB)",
         "days_offset": 7,
+        "hour": 8,
+        "minute": 0,
         "tempat": "Ruang SPMB, SMK Muhammadiyah 1 Surakarta",
         "keterangan": "Layanan informasi pendaftaran dan program keahlian. Hubungi 0851-1363-4442 untuk konfirmasi jadwal.",
     },
     {
         "nama_kegiatan": "Konsultasi Wali Murid dan Pengenalan Bengkel Praktik",
         "days_offset": 14,
+        "hour": 9,
+        "minute": 0,
         "tempat": "Jl. Kahayan 1 No.1, Joyotakan, Kec. Serengan, Surakarta",
         "keterangan": "Pengenalan fasilitas 16 ruang gedung dan 6 bengkel praktik/TeFa/UP bagi calon wali murid.",
     },
     {
         "nama_kegiatan": "Pembaruan Kalender Akademik Sekolah",
         "days_offset": 21,
+        "hour": 10,
+        "minute": 0,
         "tempat": "Ruang Kurikulum, SMK Muhammadiyah 1 Surakarta",
         "keterangan": "Menunggu konfirmasi jadwal resmi dari pengurus sekolah.",
     },
     {
         "nama_kegiatan": "Pendataan Awal Profil, Sarana, dan Program Sekolah",
         "days_offset": -10,
+        "hour": 8,
+        "minute": 30,
         "tempat": "SMK Muhammadiyah 1 Surakarta",
         "keterangan": "Pengumpulan data awal profil, jurusan, ekstrakurikuler, dan sarana prasarana sekolah.",
     },
@@ -423,12 +431,19 @@ class Command(BaseCommand):
             )
             _attach_seed_image(berita, "gambar_sampul", "berita-sampul.png")
 
-        # 4. Agenda (3 akan datang + 1 selesai)
+        # 4. Agenda (3 akan datang + 1 selesai) dengan jam operasional sekolah (WIB)
+        local_now = timezone.localtime(now)
         for item in AGENDA_DATA:
+            scheduled_at = (local_now + timedelta(days=item["days_offset"])).replace(
+                hour=item["hour"],
+                minute=item["minute"],
+                second=0,
+                microsecond=0,
+            )
             Agenda.objects.update_or_create(
                 nama_kegiatan=item["nama_kegiatan"],
                 defaults={
-                    "waktu_mulai": now + timedelta(days=item["days_offset"]),
+                    "waktu_mulai": scheduled_at,
                     "tempat": item["tempat"],
                     "keterangan": item["keterangan"],
                 },
