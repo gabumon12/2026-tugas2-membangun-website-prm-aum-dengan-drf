@@ -511,7 +511,8 @@ class SeedDataCommandTests(_TempMediaTestCase):
         call_command("seed_data", stdout=io.StringIO())
 
         self.assertEqual(Profil.objects.count(), 1)
-        self.assertEqual(Pengurus.objects.count(), 0)
+        self.assertEqual(Pengurus.objects.count(), 1)
+        self.assertEqual(Pengurus.objects.first().nama, "Joko Harinto, S.Pd.")
         self.assertEqual(Layanan.objects.count(), 13)
         self.assertEqual(Berita.objects.count(), 8)
         self.assertEqual(Berita.objects.terbit().count(), 7)
@@ -522,6 +523,13 @@ class SeedDataCommandTests(_TempMediaTestCase):
         self.assertEqual(r_profil.status_code, status.HTTP_200_OK)
         self.assertEqual(len(r_profil.data["sarana_gedung"]), 16)
         self.assertEqual(len(r_profil.data["sarana_praktik"]), 6)
+        self.assertEqual(len(r_profil.data["misi_list"]), 6)
+        self.assertIn("1 Januari 1963", r_profil.data["sejarah"])
+        self.assertIn("Tegar Aziz Azahra", r_profil.data["prestasi_catatan"])
+        self.assertEqual(
+            r_profil.data["media_sosial"]["facebook"],
+            "https://www.facebook.com/share/1AEmSqscSG/",
+        )
 
         r_layanan = self.client.get("/api/layanan/")
         self.assertEqual(r_layanan.status_code, status.HTTP_200_OK)

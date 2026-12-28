@@ -14,11 +14,11 @@ const defaults = [
 export function Socials() {
   return (
     <div className="social-list">
-      <a href="https://www.tiktok.com/@smk_mutusuka">TikTok · @smk_mutusuka</a>
-      <a href="https://www.instagram.com/smk_mutusuka">Instagram · @smk_mutusuka</a>
-      <a href="https://www.threads.net/@smk_mutusuka">Threads · @smk_mutusuka</a>
-      <span>Facebook · Smk Mutusuka</span>
-      <a href="https://x.com/SMKMUTUSUKa">X · @SMKMUTUSUKa</a>
+      <a href="https://www.tiktok.com/@smk_mutusuka" target="_blank" rel="noopener noreferrer">TikTok · @smk_mutusuka</a>
+      <a href="https://www.instagram.com/smk_mutusuka" target="_blank" rel="noopener noreferrer">Instagram · @smk_mutusuka</a>
+      <a href="https://www.threads.com/@smk_mutusuka" target="_blank" rel="noopener noreferrer">Threads · @smk_mutusuka</a>
+      <a href="https://www.facebook.com/share/1AEmSqscSG/" target="_blank" rel="noopener noreferrer">Facebook · Smk Mutusuka</a>
+      <a href="https://x.com/SMKMUTUSUKa" target="_blank" rel="noopener noreferrer">X · @SMKMUTUSUKa</a>
     </div>
   );
 }
@@ -49,9 +49,9 @@ export default function Footer() {
         <div className="footer-grid">
           <section>
             <h2 className="footer-heading">SMK Muhammadiyah 1 Surakarta</h2>
-            <p>SMK Program Keunggulan · Akreditasi A · NPSN 20328105</p>
+            <p>SMK Pusat Keunggulan · Akreditasi A · NPSN 20328105</p>
             <p>Jl. Kahayan 1 No.1, Joyotakan, Kec. Serengan, Kota Surakarta, Jawa Tengah 57157</p>
-            <a href="tel:+6285113634442">0851-1363-4442</a><br />
+            <a href="tel:+6285113634442">0851-1363-4442</a> · <a href="tel:+62271646940">(0271) 646 940</a><br />
             <a href="mailto:smk_muh1ska@yahoo.com">smk_muh1ska@yahoo.com</a>
           </section>
           <section>

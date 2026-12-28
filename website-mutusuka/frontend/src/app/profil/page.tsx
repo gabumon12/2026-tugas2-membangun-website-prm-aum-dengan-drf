@@ -47,18 +47,44 @@ async function ProfileContent() {
           <p className="visi-addr">{p.alamat}</p>
         </div>
         <div className="notice-grid">
-          {[
-            ["Misi", p.misi_list?.length ? p.misi_list.join("\n") : p.misi],
-            ["Sejarah", p.sejarah],
-            ["Prestasi", p.prestasi_catatan],
-          ].map(([name, value]) => (
-            <div className="empty-notice" key={name}>
-              <h2 className="empty-notice-title">{name}</h2>
+          <div className="empty-notice">
+            <h2 className="empty-notice-title">Misi</h2>
+            {p.misi_list?.length ? (
+              <ol style={{ paddingLeft: "1.25rem", listStyleType: "decimal", display: "grid", gap: "0.35rem" }}>
+                {p.misi_list.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ol>
+            ) : (
               <p style={{ whiteSpace: "pre-line" }}>
-                {value || "Belum tersedia"}
+                {p.misi || "Belum tersedia"}
               </p>
-            </div>
-          ))}
+            )}
+          </div>
+          <div className="empty-notice">
+            <h2 className="empty-notice-title">Sejarah</h2>
+            <p style={{ whiteSpace: "pre-line" }}>
+              {p.sejarah || "Belum tersedia"}
+            </p>
+          </div>
+          <div className="empty-notice">
+            <h2 className="empty-notice-title">Prestasi</h2>
+            {(p.prestasi_catatan || "").split("\n").filter((x) => x.trim()).length > 1 ? (
+              <ul style={{ paddingLeft: "1.25rem", listStyleType: "disc", display: "grid", gap: "0.35rem" }}>
+                {(p.prestasi_catatan || "")
+                  .split("\n")
+                  .map((x) => x.trim())
+                  .filter(Boolean)
+                  .map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+              </ul>
+            ) : (
+              <p style={{ whiteSpace: "pre-line" }}>
+                {p.prestasi_catatan || "Belum tersedia"}
+              </p>
+            )}
+          </div>
         </div>
       </section>
       <Facilities rooms={p.sarana_gedung} shops={p.sarana_praktik} />

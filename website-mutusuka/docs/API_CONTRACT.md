@@ -38,16 +38,18 @@ Mengembalikan **satu objek JSON (bukan array)**.
   "jenis": "AUM pendidikan",
   "organisasi_induk": "PDM Kota Surakarta",
   "npsn": "20328105",
-  "status_sekolah": "SMK Program Keunggulan",
+  "status_sekolah": "SMK Pusat Keunggulan",
   "akreditasi": "A",
-  "tagline": "Berakhlak mulia, Profesional, dan berwawasan global",
+  "tagline": "Mewujudkan Lulusan Berakhlak Mulia, Profesional, dan Berdaya Saing Global.",
   "tentang": "...",
-  "sejarah": "Belum tersedia (menunggu konfirmasi pihak sekolah)",
-  "visi": "Berakhlak mulia, Profesional, dan berwawasan global",
-  "misi": "Belum tersedia (menunggu konfirmasi pihak sekolah)",
-  "misi_list": [],
+  "sejarah": "SMK Muhammadiyah 1 Surakarta didirikan pada tanggal 1 Januari 1963...",
+  "visi": "Mewujudkan Lulusan Berakhlak Mulia, Profesional, dan Berdaya Saing Global.",
+  "misi": "Menanamkan nilai-nilai keislaman...",
+  "misi_list": [
+    "Menanamkan nilai-nilai keislaman dalam setiap aspek pembelajaran untuk membentuk lulusan yang berakhlak mulia."
+  ],
   "alamat": "Jl. Kahayan 1 No.1, Joyotakan, Kec. Serengan, Kota Surakarta, Jawa Tengah 57157",
-  "telepon": "0851-1363-4442",
+  "telepon": "0851-1363-4442 / (0271) 646 940",
   "email": "smk_muh1ska@yahoo.com",
   "jam_layanan": "",
   "gambar_hero": "http://localhost:8000/media/profil/hero.png",
@@ -64,13 +66,13 @@ Mengembalikan **satu objek JSON (bukan array)**.
     "Bengkel Praktik Siswa Pemesinan",
     "Bengkel Pengelasan"
   ],
-  "prestasi_catatan": "Prestasi 3 tahun terakhir belum tersedia.",
+  "prestasi_catatan": "Fharel Tofa Asyari: Juara 2 Cipta Puisi tingkat Kab/Kota\n...",
   "media_sosial": {
-    "tiktok": "smk_mutusuka",
-    "instagram": "smk_mutusuka",
-    "facebook": "Smk Mutusuka",
-    "threads": "smk_mutusuka",
-    "x": "SMKMUTUSUKa"
+    "tiktok": "https://www.tiktok.com/@smk_mutusuka",
+    "instagram": "https://www.instagram.com/smk_mutusuka",
+    "facebook": "https://www.facebook.com/share/1AEmSqscSG/",
+    "threads": "https://www.threads.com/@smk_mutusuka",
+    "x": "https://x.com/SMKMUTUSUKa"
   }
 }
 ```
@@ -225,22 +227,34 @@ Header wajib: `Authorization: Bearer <access>`
 - **Jenis:** `AUM pendidikan`
 - **Organisasi induk:** PDM Kota Surakarta
 - **NPSN:** `20328105`
-- **Status:** SMK Program Keunggulan
-- **Akreditasi:** `A`
+- **Status:** SMK Pusat Keunggulan
+- **Akreditasi:** `A` (Amat Baik)
+- **NSS:** `324036102011`
 - **Alamat:** Jl. Kahayan 1 No.1, Joyotakan, Kec. Serengan, Kota Surakarta, Jawa Tengah 57157
-- **Kontak:** `0851-1363-4442`
+- **Kontak:** `0851-1363-4442` / `(0271) 646 940`
 - **Email publik (verifikasi ke pengurus):** `smk_muh1ska@yahoo.com`
-- **Visi:** `Berakhlak mulia, Profesional, dan berwawasan global`
-- **Misi:** *Belum tersedia (menunggu konfirmasi pihak sekolah)*
-- **Sejarah:** *Belum tersedia (kurang paham / menunggu konfirmasi pihak sekolah)*
-- **Foto & data Kepala Sekolah:** *Belum tersedia (belum konfirmasi & belum ada izin tertulis)*
-- **Prestasi 3 tahun terakhir:** *Belum tersedia*
+- **Visi (RKJM 2024-2028):** `Mewujudkan Lulusan Berakhlak Mulia, Profesional, dan Berdaya Saing Global.`
+- **Misi (RKJM 2024-2028, 6 butir):**
+  1. Menanamkan nilai-nilai keislaman dalam setiap aspek pembelajaran untuk membentuk lulusan yang berakhlak mulia.
+  2. Mengembangkan pendidikan vokasi yang profesional berbasis teknologi mutakhir dan kebutuhan industri.
+  3. Membekali peserta didik dengan keterampilan kewirausahaan dan kemandirian untuk bersaing di era global.
+  4. Meningkatkan kompetensi tenaga pendidik dan kependidikan secara berkelanjutan.
+  5. Memperkuat kemitraan strategis dengan dunia usaha dan industri dalam dan luar negeri.
+  6. Menciptakan lingkungan belajar yang kondusif, berbasis teknologi, dan berwawasan global.
+- **Sejarah (RKJM 2024-2028 Bab II A, hal. 7-8):** Didirikan `1 Januari 1963` sebagai `STM Muhammadiyah Surakarta`; SK Terdaftar PDM Surakarta `E-1/I-13/1978` (23 Februari 1978) & `3456/II/001/J.T/65679` (19 Agustus 1979); Piagam Kanwil Depdikbud Jateng `3031/78/TM` (23 Desember 1978); Piagam Pendirian PP Muhammadiyah `3456/III.102/Jtg.1963/'79` (19 Agustus 1979); `TERDAFTAR` TP 1992/1993 (`C 03.487 (U)`); berubah menjadi `SMK Muhammadiyah 1 Surakarta` berstatus `DIAKUI` TP 1998/1999 (`B 03.1557 (U)`); NDS `4203350003` (17 Mei 1999); NIS `400270` (2 Desember 2002); NPSN `20328105` (SK Kepala Badan Litbang Kemendikbud RI No. `3574/G4/KL/2009`).
+- **Kepala Sekolah (RKJM 2024-2028):** `Joko Harinto, S.Pd.` (periode `2024-2028`; *foto belum tersedia menunggu izin*)
+- **Prestasi (5 item resmi dari pihak sekolah):**
+  1. Fharel Tofa Asyari: Juara 2 Cipta Puisi tingkat Kab/Kota
+  2. Nur Ahmad Fahrudin Akbar: Juara 3 Pencak Silat (Putra A), POPDA Kota Surakarta tingkat Kab/Kota
+  3. Tegar Aziz Azahra: Juara 1 O2SN Pencak Silat jenjang SMK tingkat Cabang Dinas Provinsi Jawa Tengah
+  4. Tim SMK Muhammadiyah 1 Surakarta: Juara 3 Lomba Video Dokumenter tingkat Kota/Kab
+  5. Tim SMK Muhammadiyah 1 Surakarta: Juara 1 E-Sport Piala Polsek Serengan tingkat Kota/Kab
 - **Media Sosial:**
-  - TikTok: `smk_mutusuka`
-  - Instagram: `smk_mutusuka`
-  - Facebook: `Smk Mutusuka`
-  - Threads: `smk_mutusuka`
-  - X: `SMKMUTUSUKa`
+  - TikTok: `https://www.tiktok.com/@smk_mutusuka`
+  - Instagram: `https://www.instagram.com/smk_mutusuka`
+  - Facebook: `https://www.facebook.com/share/1AEmSqscSG/`
+  - Threads: `https://www.threads.com/@smk_mutusuka`
+  - X: `https://x.com/SMKMUTUSUKa`
 - **3 Angka Penting (100% faktual):**
   1. `Akreditasi` → `A`
   2. `Program Keahlian` → `4`

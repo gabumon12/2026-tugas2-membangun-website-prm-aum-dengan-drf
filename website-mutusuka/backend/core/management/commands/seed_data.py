@@ -197,13 +197,13 @@ BERITA_DATA = [
         "slug": "kanal-media-sosial-resmi-smk-muhammadiyah-1-surakarta",
         "judul": "Kanal Media Sosial Resmi SMK Muhammadiyah 1 Surakarta",
         "ringkasan": "Ikuti perkembangan sekolah melalui TikTok, Instagram, Threads, Facebook, dan X.",
-        "isi": "Kanal resmi sekolah tersedia di TikTok (@smk_mutusuka), Instagram (@smk_mutusuka), Threads (@smk_mutusuka), Facebook (Smk Mutusuka), dan X (@SMKMUTUSUKa).",
+        "isi": "Kanal resmi sekolah tersedia di TikTok (https://www.tiktok.com/@smk_mutusuka), Instagram (https://www.instagram.com/smk_mutusuka), Threads (https://www.threads.com/@smk_mutusuka), Facebook (https://www.facebook.com/share/1AEmSqscSG/), dan X (https://x.com/SMKMUTUSUKa).",
         "status_terbit": Berita.StatusTerbit.TERBIT,
         "days_offset": -10,
     },
     {
         "slug": "komitmen-akreditasi-a-dan-status-smk-program-keunggulan",
-        "judul": "Komitmen Akreditasi A dan Status SMK Program Keunggulan",
+        "judul": "Komitmen Akreditasi A (Amat Baik) dan Status SMK Pusat Keunggulan",
         "ringkasan": "SMK Muhammadiyah 1 Surakarta melayani pendidikan kejuruan di Joyotakan, Serengan.",
         "isi": "Berlokasi di Jl. Kahayan 1 No.1, Joyotakan, Kec. Serengan, Kota Surakarta, Jawa Tengah 57157, sekolah beroperasi sebagai AUM pendidikan di bawah naungan PDM Kota Surakarta.",
         "status_terbit": Berita.StatusTerbit.TERBIT,
@@ -301,30 +301,55 @@ class Command(BaseCommand):
             Agenda.objects.all().delete()
             Berita.objects.all().delete()
             Layanan.objects.all().delete()
+            Pengurus.objects.all().delete()
             Profil.objects.all().delete()
 
-        # 1. Profil (singleton, data terverifikasi tanpa mengarang sejarah/misi/prestasi)
+        # 1. Profil (singleton, data terverifikasi dari pihak sekolah & RKJM 2024-2028)
         profil_defaults = {
             "nama": "SMK Muhammadiyah 1 Surakarta",
             "nama_singkat": "SMK Mutusuka",
             "jenis": Profil.JenisOrganisasi.AUM_PENDIDIKAN,
             "organisasi_induk": "PDM Kota Surakarta",
             "npsn": "20328105",
-            "status_sekolah": "SMK Program Keunggulan",
+            "status_sekolah": "SMK Pusat Keunggulan",
             "akreditasi": "A",
-            "tagline": "Berakhlak mulia, Profesional, dan berwawasan global",
+            "tagline": "Mewujudkan Lulusan Berakhlak Mulia, Profesional, dan Berdaya Saing Global.",
             "tentang": (
                 "SMK Muhammadiyah 1 Surakarta (SMK Mutusuka) merupakan Amal Usaha Muhammadiyah "
-                "bidang pendidikan di bawah naungan PDM Kota Surakarta dengan status SMK Program Keunggulan "
-                "dan akreditasi A. Sekolah menyelenggarakan 4 program keahlian teknik, 7 kegiatan "
-                "ekstrakurikuler, 16 ruang gedung, serta 6 bengkel praktik termasuk Bengkel Enduro (TeFa) "
-                "dan Bengkel M-Top (UP)."
+                "bidang pendidikan di bawah naungan PDM Kota Surakarta dengan status SMK Pusat Keunggulan, "
+                "akreditasi A (Amat Baik), NSS 324036102011, dan Kurikulum Merdeka. Berdasarkan dokumen "
+                "RKJM 2024-2028 (TP 2024/2025), sekolah membina 288 siswa dengan dukungan 29 pendidik "
+                "dan 12 tenaga kependidikan, 4 program keahlian teknik, 7 ekstrakurikuler, 16 ruang gedung, "
+                "serta 6 bengkel praktik termasuk Bengkel Enduro (TeFa) dan Bengkel M-Top (UP)."
             ),
-            "sejarah": "Belum tersedia (menunggu konfirmasi pihak sekolah)",
-            "visi": "Berakhlak mulia, Profesional, dan berwawasan global",
-            "misi": "Belum tersedia (menunggu konfirmasi pihak sekolah)",
+            "sejarah": (
+                "SMK Muhammadiyah 1 Surakarta didirikan pada tanggal 1 Januari 1963 dengan nama awal "
+                "STM Muhammadiyah Surakarta. Sekolah menerima Surat Tanda Terdaftar dari Majlis Pendidikan "
+                "dan Pengajaran PDM Kotamadya Surakarta Nomor E-1/I-13/1978 (23 Februari 1978) dan Nomor "
+                "3456/II/001/J.T/65679 (19 Agustus 1979), serta Piagam pendaftaran ulang Nomor 3031/78/TM "
+                "(23 Desember 1978) dari Kanwil Depdikbud Provinsi Jawa Tengah. Pada tahun 1979, sekolah "
+                "menerima Piagam Pendirian Perguruan Muhammadiyah dari PP Muhammadiyah Nomor "
+                "3456/III.102/Jtg.1963/'79 (19 Agustus 1979).\n"
+                "Pada tahun pelajaran 1992/1993, STM Muhammadiyah Surakarta memperoleh status akreditasi "
+                "TERDAFTAR (No. C 03.487 (U)). Awal tahun pelajaran 1998/1999, sekolah berubah nama menjadi "
+                "SMK Muhammadiyah 1 Surakarta dengan status DIAKUI (No. B 03.1557 (U)) serta memperoleh "
+                "Nomor Data Sekolah (NDS) 4203350003 pada 17 Mei 1999. Selanjutnya pada 2 Desember 2002 "
+                "diterbitkan NIS 400270, dan sesuai SK Kepala Badan Litbang Kemendikbud RI No. "
+                "3574/G4/KL/2009 sekolah tercatat dengan NPSN 20328105 (NSS 324036102011)."
+            ),
+            "visi": "Mewujudkan Lulusan Berakhlak Mulia, Profesional, dan Berdaya Saing Global.",
+            "misi": "\n".join(
+                [
+                    "Menanamkan nilai-nilai keislaman dalam setiap aspek pembelajaran untuk membentuk lulusan yang berakhlak mulia.",
+                    "Mengembangkan pendidikan vokasi yang profesional berbasis teknologi mutakhir dan kebutuhan industri.",
+                    "Membekali peserta didik dengan keterampilan kewirausahaan dan kemandirian untuk bersaing di era global.",
+                    "Meningkatkan kompetensi tenaga pendidik dan kependidikan secara berkelanjutan.",
+                    "Memperkuat kemitraan strategis dengan dunia usaha dan industri dalam dan luar negeri.",
+                    "Menciptakan lingkungan belajar yang kondusif, berbasis teknologi, dan berwawasan global.",
+                ]
+            ),
             "alamat": "Jl. Kahayan 1 No.1, Joyotakan, Kec. Serengan, Kota Surakarta, Jawa Tengah 57157",
-            "telepon": "0851-1363-4442",
+            "telepon": "0851-1363-4442 / (0271) 646 940",
             "email": "smk_muh1ska@yahoo.com",
             "jam_layanan": "",
             "angka_1_label": "Akreditasi",
@@ -335,12 +360,20 @@ class Command(BaseCommand):
             "angka_3_nilai": "7",
             "sarana_gedung": "\n".join(SARANA_GEDUNG),
             "sarana_praktik": "\n".join(SARANA_PRAKTIK),
-            "prestasi_catatan": "Prestasi 3 tahun terakhir belum tersedia.",
-            "tiktok": "smk_mutusuka",
-            "instagram": "smk_mutusuka",
-            "facebook": "Smk Mutusuka",
-            "threads": "smk_mutusuka",
-            "x_twitter": "SMKMUTUSUKa",
+            "prestasi_catatan": "\n".join(
+                [
+                    "Fharel Tofa Asyari: Juara 2 Cipta Puisi tingkat Kab/Kota",
+                    "Nur Ahmad Fahrudin Akbar: Juara 3 Pencak Silat (Putra A), POPDA Kota Surakarta tingkat Kab/Kota",
+                    "Tegar Aziz Azahra: Juara 1 O2SN Pencak Silat jenjang SMK tingkat Cabang Dinas Provinsi Jawa Tengah",
+                    "Tim SMK Muhammadiyah 1 Surakarta: Juara 3 Lomba Video Dokumenter tingkat Kota/Kab",
+                    "Tim SMK Muhammadiyah 1 Surakarta: Juara 1 E-Sport Piala Polsek Serengan tingkat Kota/Kab",
+                ]
+            ),
+            "tiktok": "https://www.tiktok.com/@smk_mutusuka",
+            "instagram": "https://www.instagram.com/smk_mutusuka",
+            "facebook": "https://www.facebook.com/share/1AEmSqscSG/",
+            "threads": "https://www.threads.com/@smk_mutusuka",
+            "x_twitter": "https://x.com/SMKMUTUSUKa",
         }
         profil = Profil.objects.first()
         if profil is None:
@@ -350,6 +383,16 @@ class Command(BaseCommand):
                 setattr(profil, key, value)
             profil.save()
         _attach_seed_image(profil, "gambar_hero", "hero-cropped-1.png")
+
+        # 1b. Pengurus (nama kepala sekolah resmi dari RKJM 2024-2028; foto dikosongkan menunggu izin)
+        Pengurus.objects.update_or_create(
+            jabatan="Kepala Sekolah",
+            defaults={
+                "nama": "Joko Harinto, S.Pd.",
+                "periode": "2024-2028",
+                "urutan": 1,
+            },
+        )
 
         # 2. Layanan / Program (13 item: 4 jurusan, 7 ekskul, 2 TeFa/UP)
         for item in LAYANAN_DATA:
@@ -405,8 +448,7 @@ class Command(BaseCommand):
             self.style.SUCCESS(
                 "Seed data SMK Muhammadiyah 1 Surakarta selesai: "
                 f"Profil={Profil.objects.count()}, "
-                f"Pengurus={Pengurus.objects.count()} "
-                "(belum konfirmasi & menunggu izin tertulis pihak sekolah), "
+                f"Pengurus={Pengurus.objects.count()} (foto menunggu izin tertulis), "
                 f"Layanan={Layanan.objects.count()}, "
                 f"Berita={Berita.objects.count()} (terbit={Berita.objects.terbit().count()}), "
                 f"Agenda={Agenda.objects.count()}, "
