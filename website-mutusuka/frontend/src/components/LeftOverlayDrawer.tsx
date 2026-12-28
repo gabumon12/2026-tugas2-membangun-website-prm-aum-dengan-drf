@@ -63,13 +63,13 @@ export default function LeftOverlayDrawer({ close }: { close: () => void }) {
             <h2 id="panel-title" className="drawer-title">{program?.nama ?? "SMK Mutusuka"}</h2>
             <p className="drawer-sub">{program ? "Program Keahlian" : "Dashboard Navigasi"}</p>
           </div>
-          <button className="overlay-close" aria-label="Tutup menu" onClick={dismiss}>×</button>
+          <button type="button" className="overlay-close" aria-label="Tutup menu" onClick={dismiss}>×</button>
         </div>
-        <p className="drawer-meta">NPSN 20328105 | Akreditasi A | Program Keunggulan</p>
+        <p className="drawer-meta">NPSN 20328105 | Akreditasi A | SMK Pusat Keunggulan</p>
       </div>
       {program ? (
         <section className="program-detail">
-          <button className="menu-trigger" onClick={() => select(null)}>Kembali ke menu</button>
+          <button type="button" className="menu-trigger" onClick={() => select(null)}>Kembali ke menu</button>
           <p>{program.desc}</p>
           <h3>Fokus pembelajaran</h3>
           <ul>{program.fokus.map(line => <li key={line}>{line}</li>)}</ul>
@@ -87,7 +87,7 @@ export default function LeftOverlayDrawer({ close }: { close: () => void }) {
           <section className="drawer-section">
             <h3 className="drawer-label">Pintasan 4 Jurusan</h3>
             {programs.map((item, index) => (
-              <button className="drawer-shortcut-btn" key={item.id} onClick={() => select(index)}>
+              <button type="button" className="drawer-shortcut-btn" key={item.id} onClick={() => select(index)}>
                 <span className="drawer-shortcut-num">{item.num}</span>{item.nama}
               </button>
             ))}
@@ -97,7 +97,7 @@ export default function LeftOverlayDrawer({ close }: { close: () => void }) {
             <Link className="drawer-nav-btn" href={signedIn ? "/kelola" : "/masuk"} prefetch={false} onClick={dismiss}>
               {signedIn ? "Buka dashboard" : "Masuk sebagai pengurus"}
             </Link>
-            {signedIn && <button className="drawer-nav-btn" onClick={() => { logout(); dismiss(); }}>Keluar</button>}
+            {signedIn && <button type="button" className="drawer-nav-btn" onClick={() => { logout(); dismiss(); }}>Keluar</button>}
           </section>
           <section className="drawer-section">
             <h3 className="drawer-label">Media Sosial Resmi</h3>

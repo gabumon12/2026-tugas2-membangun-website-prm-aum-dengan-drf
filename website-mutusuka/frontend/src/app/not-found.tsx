@@ -22,21 +22,21 @@ export default function NotFound() {
         </h2>
 
         <p className="mx-auto mt-4 max-w-md text-base leading-8 text-[#4B5563]">
-          Maaf, halaman yang kamu cari tidak tersedia atau
+          Maaf, halaman yang Anda cari tidak tersedia atau
           alamat yang dimasukkan mungkin sudah berubah.
         </p>
 
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="rounded-full bg-[#065F46] px-7 py-3 font-semibold text-white transition hover:bg-[#064E3B]"
+            className="inline-flex min-h-[44px] items-center rounded-full bg-[#065F46] px-7 py-2.5 font-semibold text-white transition hover:bg-[#064E3B]"
           >
             Kembali ke Beranda
           </Link>
 
           <Link
             href="/profil"
-            className="rounded-full border border-emerald-800 px-7 py-3 font-semibold text-emerald-900 transition hover:bg-emerald-50"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-emerald-800 px-7 py-2.5 font-semibold text-emerald-900 transition hover:bg-emerald-50"
           >
             Lihat Profil Sekolah
           </Link>

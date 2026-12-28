@@ -43,7 +43,7 @@ export default function TopBar({ trigger, open, show }: Props) {
         <Navigation />
         <div className="topbar-right">
           <span className="topbar-status-link">Akreditasi A</span>
-          <button ref={trigger} className="menu-trigger" onClick={show}
+          <button type="button" ref={trigger} className="menu-trigger" onClick={show}
             aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? "school-menu" : undefined}>
             Menu
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">

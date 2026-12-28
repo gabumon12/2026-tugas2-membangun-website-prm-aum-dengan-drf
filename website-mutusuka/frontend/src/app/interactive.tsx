@@ -64,6 +64,7 @@ export function Hero({ p }: { p: typeof dasar }) {
           <p className="hero-desc">{p.tentang}</p>
           <div className="hero-actions">
             <button
+              type="button"
               className="btn btn-light"
               onClick={() => {
                 set(3);
@@ -83,6 +84,7 @@ export function Hero({ p }: { p: typeof dasar }) {
           <div className="switcher-tabs">
             {items.map(([name], i) => (
               <button
+                type="button"
                 key={name}
                 className="switcher-tab"
                 aria-pressed={index === i}
@@ -121,6 +123,7 @@ export function Programs({ services }: { services: Service[] | null }) {
           <div className="jurusan-picker">
             {programs.map((item, n) => (
               <button
+                type="button"
                 key={item.id}
                 className="jurusan-pick-btn"
                 aria-pressed={n === i}
@@ -139,6 +142,7 @@ export function Programs({ services }: { services: Service[] | null }) {
             <p className="spot-desc">{live?.ringkasan || p.desc}</p>
             <p className="spot-workshop">{p.workshop}</p>
             <button
+              type="button"
               className="btn btn-primary"
               onClick={() => dialog.current?.showModal()}
             >
@@ -156,20 +160,21 @@ export function Programs({ services }: { services: Service[] | null }) {
           }}
         >
           <button
+            type="button"
             className="btn btn-secondary"
             onClick={() => dialog.current?.close()}
           >
             Tutup
           </button>
-          <h2 className="section-title">{p.nama}</h2>
+          <h3 className="section-title">{p.nama}</h3>
           <p>{live?.deskripsi || p.desc}</p>
-          <h3>Fokus pembelajaran</h3>
+          <h4>Fokus pembelajaran</h4>
           <ul>
             {p.fokus.map((x) => (
               <li key={x}>{x}</li>
             ))}
           </ul>
-          <h3>Tempat praktik</h3>
+          <h4>Tempat praktik</h4>
           <p>{p.workshop}</p>
         </dialog>
       </section>
@@ -194,6 +199,7 @@ export function Programs({ services }: { services: Service[] | null }) {
               <div className="ekskul-chips">
                 {ekskulData.map((x, n) => (
                   <button
+                    type="button"
                     key={x.nama}
                     className="ekskul-btn"
                     aria-pressed={j === n}
@@ -268,5 +274,5 @@ export function Facilities({
 }
 
 export function Retry() {
-  return <button className="text-link" onClick={() => window.location.reload()}>Muat ulang</button>;
+  return <button type="button" className="text-link" onClick={() => window.location.reload()}>Muat ulang</button>;
 }
