@@ -1,6 +1,6 @@
 
 import ContactForm from "./ContactForm";
-import { Socials } from "../../components/Footer";
+import { Socials, WhatsAppIcon } from "../../components/Footer";
 
 export const metadata = {
   title: "Hubungi Kami | SMK Mutusuka",
@@ -42,8 +42,15 @@ export default function KontakPage() {
               <div>
                 <p className="font-semibold">Telepon / WhatsApp</p>
                 <div className="mt-1 flex flex-wrap gap-x-4">
-                  <a className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-emerald-800" href="tel:+6285113634442">
-                    0851-1363-4442
+                  <a
+                    className="inline-flex min-h-[44px] items-center gap-2 underline underline-offset-4 hover:text-emerald-800"
+                    href="https://wa.me/6285113634442"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat WhatsApp SMK Muhammadiyah 1 Surakarta 0851-1363-4442"
+                  >
+                    <WhatsAppIcon className="h-[18px] w-[18px] shrink-0 text-emerald-800" />
+                    <span>0851-1363-4442 (WhatsApp)</span>
                   </a>
                   <a className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-emerald-800" href="tel:+62271646940">
                     (0271) 646 940

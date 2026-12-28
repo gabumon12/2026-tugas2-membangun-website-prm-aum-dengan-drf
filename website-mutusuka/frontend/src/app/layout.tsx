@@ -6,7 +6,12 @@ export const metadata = {
   title: "SMK Mutusuka | SMK Muhammadiyah 1 Surakarta",
   description: "Profil, program keahlian, berita, dan agenda SMK Muhammadiyah 1 Surakarta.",
   icons: {
-    icon: "/images/logo-smk-mutusuka.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/images/logo-smk-mutusuka.png", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/images/logo-smk-mutusuka.png",
   },
 };
 

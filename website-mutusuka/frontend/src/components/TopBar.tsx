@@ -17,7 +17,7 @@ export function Navigation({ close }: { close?: () => void }) {
     <nav className={close ? "drawer-nav" : "desktop-nav"}
       aria-label={close ? "Menu dalam panel" : "Navigasi utama"}>
       {routes.map(([url, title, detail]) => (
-        <Link key={url} href={url} prefetch={false} onClick={close}
+        <Link key={url} href={url} onClick={close}
           className={close ? "drawer-nav-btn" : "nav-link"}
           aria-current={path === url || path.startsWith(url + "/") ? "page" : undefined}>
           {close ? detail : title}
