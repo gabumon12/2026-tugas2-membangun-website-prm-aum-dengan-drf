@@ -1,5 +1,6 @@
 
 import ContactForm from "./ContactForm";
+import { Socials } from "../../components/Footer";
 
 export const metadata = {
   title: "Hubungi Kami | SMK Mutusuka",
@@ -61,33 +62,11 @@ export default function KontakPage() {
 
               <div>
                 <p className="font-semibold">Media Sosial Resmi</p>
-                <ul className="mt-1">
-                  <li>
-                    <a className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-emerald-800" href="https://www.instagram.com/smk_mutusuka" target="_blank" rel="noopener noreferrer">
-                      Instagram · @smk_mutusuka
-                    </a>
-                  </li>
-                  <li>
-                    <a className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-emerald-800" href="https://www.tiktok.com/@smk_mutusuka" target="_blank" rel="noopener noreferrer">
-                      TikTok · @smk_mutusuka
-                    </a>
-                  </li>
-                  <li>
-                    <a className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-emerald-800" href="https://www.facebook.com/share/1AEmSqscSG/" target="_blank" rel="noopener noreferrer">
-                      Facebook · Smk Mutusuka
-                    </a>
-                  </li>
-                  <li>
-                    <a className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-emerald-800" href="https://www.threads.com/@smk_mutusuka" target="_blank" rel="noopener noreferrer">
-                      Threads · @smk_mutusuka
-                    </a>
-                  </li>
-                  <li>
-                    <a className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-emerald-800" href="https://x.com/SMKMUTUSUKa" target="_blank" rel="noopener noreferrer">
-                      X · @SMKMUTUSUKa
-                    </a>
-                  </li>
-                </ul>
+                <Socials
+                  className="mt-1 grid"
+                  linkClassName="inline-flex min-h-[44px] items-center gap-2.5 underline underline-offset-4 hover:text-emerald-800"
+                  iconClassName="h-[18px] w-[18px] shrink-0 text-emerald-800"
+                />
               </div>
             </div>
           </section>

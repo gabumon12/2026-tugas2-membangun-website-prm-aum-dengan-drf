@@ -64,8 +64,8 @@
   background: transparent; border: 0; padding: 4px 0; text-align: left;
   text-decoration: none; color: inherit; min-width: 0;
 }
-.brand-logo { width: 32px; height: 32px; flex-shrink: 0; }
-@media (min-width: 1024px) { .brand-logo { width: 36px; height: 36px; } }
+.brand-logo { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
+@media (min-width: 1024px) { .brand-logo { width: 40px; height: 40px; } }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
 .brand-name {
   font-family: var(--font-heading); font-weight: 700; font-size: 16px;
@@ -213,5 +213,6 @@ body:has(.topbar) {
 .footer-grid p {margin-bottom:8px;}
 .site-footer a:hover {color:white;text-decoration:underline;}
 .social-list { display: grid; gap: 0; }
-.social-list a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 4px; }
+.social-list a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-block: 4px; }
+.social-icon { width: 18px; height: 18px; flex-shrink: 0; }
 @media(max-width:360px) { .brand-sub {display:none;} .topbar-inner {gap:5px;padding-inline:12px;} }
