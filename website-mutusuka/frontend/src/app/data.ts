@@ -9,6 +9,8 @@ export const dasar = {
   organisasi_induk: "PDM Kota Surakarta",
   alamat:
     "Jl. Kahayan 1 No.1, Joyotakan, Kec. Serengan, Kota Surakarta, Jawa Tengah 57157",
+  tagline:
+    "Mewujudkan Lulusan Berakhlak Mulia, Profesional, dan Berdaya Saing Global.",
   tentang:
     "SMK Muhammadiyah 1 Surakarta merupakan Amal Usaha Muhammadiyah bidang pendidikan di bawah naungan PDM Kota Surakarta dengan status SMK Pusat Keunggulan, akreditasi A (Amat Baik), NSS 324036102011, dan Kurikulum Merdeka. Berdasarkan dokumen RKJM 2024-2028 (TP 2024/2025), sekolah membina 288 siswa dengan 29 pendidik dan 12 tenaga kependidikan.",
   visi: "Mewujudkan Lulusan Berakhlak Mulia, Profesional, dan Berdaya Saing Global.",

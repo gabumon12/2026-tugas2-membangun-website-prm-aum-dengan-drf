@@ -12,33 +12,7 @@ export type Service = {
   deskripsi: string;
 };
 export function Hero({ p }: { p: typeof dasar }) {
-  const [index, set] = useState(0),
-    [missing, hide] = useState(false);
-  const items = [
-    ["Visi", "Visi sekolah", p.visi, "/profil", "Baca profil"],
-    [
-      "4 Jurusan",
-      "Program keahlian",
-      programs.map((x) => x.nama).join(", "),
-      "#jurusan",
-      "Bandingkan jurusan",
-    ],
-    [
-      "TeFa",
-      "Teaching Factory",
-      "Siswa belajar melayani pelanggan dan menangani pekerjaan bengkel di Bengkel Enduro.",
-      "#tefa",
-      "Lihat bengkel",
-    ],
-    [
-      "SPMB",
-      "Penerimaan murid baru",
-      "Hubungi sekolah untuk jadwal, persyaratan dan alur pendaftaran.",
-      "tel:+6285113634442",
-      "Hubungi sekolah",
-    ],
-  ];
-  const [, title, desc, url, label] = items[index];
+  const [missing, hide] = useState(false);
   return (
     <section className="hero-fullbleed">
       {!missing && (
@@ -58,49 +32,21 @@ export function Hero({ p }: { p: typeof dasar }) {
       <div className="school-width hero-inner">
         <div className="hero-copy">
           <p className="hero-meta">
-            {p.status_sekolah} | NPSN {p.npsn} | Akreditasi {p.akreditasi}
+            {p.status_sekolah} · NPSN {p.npsn} · Akreditasi {p.akreditasi}
           </p>
           <h1 className="hero-title">{p.nama}</h1>
-          <p className="hero-desc">{p.tentang}</p>
+          <p className="hero-desc">{p.tagline || p.visi}</p>
           <div className="hero-actions">
-            <button
-              type="button"
-              className="btn btn-light"
-              onClick={() => {
-                set(3);
-                document
-                  .getElementById("sorotan")
-                  ?.scrollIntoView({ block: "center" });
-              }}
-            >
+            <a className="btn btn-light" href="/kontak">
               Informasi SPMB
-            </button>
+            </a>
             <a className="btn btn-outline-light" href="/profil">
               Profil Sekolah
             </a>
           </div>
-        </div>
-        <div id="sorotan" className="hero-switcher">
-          <div className="switcher-tabs">
-            {items.map(([name], i) => (
-              <button
-                type="button"
-                key={name}
-                className="switcher-tab"
-                aria-pressed={index === i}
-                onClick={() => set(i)}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-          <div className="switcher-panel" aria-live="polite">
-            <h2 className="switcher-panel-title">{title}</h2>
-            <p className="switcher-panel-text">{desc}</p>
-            <a className="btn btn-outline-light" href={url}>
-              {label}
-            </a>
-          </div>
+          <p className="hero-location">
+            Joyotakan, Serengan, Surakarta · 4 Program Keahlian Teknik
+          </p>
         </div>
       </div>
     </section>
