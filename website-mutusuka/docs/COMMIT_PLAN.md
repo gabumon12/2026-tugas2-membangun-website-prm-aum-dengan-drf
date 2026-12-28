@@ -74,17 +74,17 @@ git config user.email "email-terdaftar-github@example.com"
   - **Cakupan:** `AppShell.tsx`, `TopBar.tsx` (tombol **garis 3 `≡` pojok kanan atas**), `LeftOverlayDrawer.tsx` (**muncul dari kiri menimpa halaman + backdrop blur**), `Footer.tsx` (Tautan Terkait dari API, disclaimer tugas kuliah, atribusi Logo Muhammadiyah)
   - **Verifikasi:** Uji klik `≡` kanan atas → drawer muncul dari kiri (HP 375px & desktop 1440px), tutup dengan `Esc` dan klik backdrop
 
-- [ ] **10** · **Pemilik:** Anggota B · **Branch:** `feat/frontend-public`
+- [x] **10** · **Pemilik:** Anggota B · **Branch:** `feat/frontend-public`
   - **Commit:** `feat(fe): implement beranda and profil pages with layered cards`
   - **Cakupan:** `src/app/page.tsx` (hero + **3 angka penting menimpa tepi bawah hero**, 3 layanan/program, 3 berita, 3 agenda), `src/app/profil/page.tsx` (identitas, visi/misi/sejarah, **16 gedung & 6 bengkel praktik/TeFa/UP**, catatan prestasi, pengurus), `loading.tsx`, `error.tsx`
   - **Verifikasi:** Cek tampilan `/` dan `/profil` dengan backend menyala
 
-- [ ] **11** · **Pemilik:** Anggota B · **Branch:** `feat/frontend-public`
+- [x] **11** · **Pemilik:** Anggota B · **Branch:** `feat/frontend-public`
   - **Commit:** `feat(fe): implement layanan, berita search-pagination, agenda, and 404`
   - **Cakupan:** `/layanan`, `/layanan/[slug]` (filter Jurusan/Ekskul/TeFa), `/berita` (sinkron `?page=&q=` ke `?search=` BE), `/berita/[slug]`, `/agenda` (akan datang & selesai terpisah), `not-found.tsx`
   - **Verifikasi:** Uji pagination, pencarian URL, dan slug tidak valid → 404
 
-- [ ] **12** · **Pemilik:** Anggota B · **Branch:** `feat/frontend-public`
+- [x] **12** · **Pemilik:** Anggota B · **Branch:** `feat/frontend-public`
   - **Commit:** `feat(fe): implement kontak page with per-field api validation`
   - **Cakupan:** `/kontak` (alamat, kontak `0851-1363-4442`, 5 akun media sosial, formulir `POST /api/pesan/` dengan error per field tepat di bawah input + reset & pesan sukses)
   - **Verifikasi:** Uji kirim pesan < 20 karakter (error tampil di bawah field) & pesan valid (sukses)
@@ -126,7 +126,7 @@ git config user.email "email-terdaftar-github@example.com"
 
 ## Fase E — Data Konfirmasi Sekolah & Dokumentasi Akhir
 
-- [ ] **18** · **Pemilik:** Bersama · **Branch:** `docs/final-readme`
+- [x] **18** · **Pemilik:** Bersama · **Branch:** `docs/final-readme`
   - **Commit:** `docs: update readme with data sources, architecture, dns, and deployment info`
   - **Cakupan:** Pembaruan data tambahan sekolah (bila sejarah/misi/kepala sekolah/berita terbaru sudah terkonfirmasi + izin tertulis), tabel sumber data, diagram arsitektur, tabel DNS & domain pribadi, penjelasan penyimpanan token JWT & risikonya, serta tabel kontribusi anggota
   - **Verifikasi:** Cocokkan seluruh poin bagian **Yang dikumpulkan** pada soal Tugas 2
