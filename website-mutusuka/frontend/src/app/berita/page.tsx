@@ -1,5 +1,6 @@
 
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import Loading from "../loading";
 import { read, tanggal } from "../data";
@@ -113,23 +114,31 @@ async function BeritaContent({ searchParams }: Props) {
           <form
             action="/berita"
             method="GET"
-            className="flex w-full max-w-lg gap-2"
+            className="w-full max-w-lg"
           >
-            <input
-              type="search"
-              name="q"
-              defaultValue={keyword}
-              placeholder="Cari berita sekolah..."
-              aria-label="Cari berita"
-              className="min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
-            />
-
-            <button
-              type="submit"
-              className="rounded-xl bg-[#065F46] px-6 py-3 font-semibold text-white transition hover:bg-[#064E3B]"
+            <label
+              htmlFor="cari-berita"
+              className="mb-1.5 block text-sm font-semibold text-[#111827]"
             >
-              Cari
-            </button>
+              Cari berita
+            </label>
+            <div className="flex gap-2">
+              <input
+                id="cari-berita"
+                type="search"
+                name="q"
+                defaultValue={keyword}
+                placeholder="Cari berita sekolah..."
+                className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-base outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+              />
+
+              <button
+                type="submit"
+                className="min-h-[44px] rounded-xl bg-[#065F46] px-6 py-2.5 font-semibold text-white transition hover:bg-[#064E3B]"
+              >
+                Cari
+              </button>
+            </div>
           </form>
         </div>
 
@@ -185,16 +194,17 @@ async function BeritaContent({ searchParams }: Props) {
                   className="overflow-hidden rounded-2xl border border-gray-200 bg-white transition hover:-translate-y-1 hover:shadow-xl"
                 >
                   {item.gambar_sampul ? (
-                    <div
-                      role="img"
-                      aria-label={`Sampul ${item.judul}`}
-                      className="h-52 bg-cover bg-center"
-                      style={{
-                        backgroundImage: `url("${item.gambar_sampul}")`,
-                      }}
+                    <Image
+                      unoptimized
+                      src={item.gambar_sampul}
+                      alt={`Sampul berita: ${item.judul}`}
+                      width={1200}
+                      height={630}
+                      loading="lazy"
+                      className="aspect-[1200/630] w-full bg-[#064E3B] object-cover"
                     />
                   ) : (
-                    <div className="flex h-52 items-center justify-center bg-[#E8F0EA]">
+                    <div className="flex aspect-[1200/630] items-center justify-center bg-[#E8F0EA]">
                       <span className="text-5xl font-bold text-emerald-800/30">
                         SMK
                       </span>
@@ -216,7 +226,7 @@ async function BeritaContent({ searchParams }: Props) {
 
                     <Link
                       href={`/berita/${item.slug}`}
-                      className="mt-6 inline-flex items-center gap-2 border-t border-gray-100 pt-4 text-sm font-semibold text-emerald-800 hover:text-emerald-600"
+                      className="mt-6 inline-flex min-h-[44px] items-center gap-2 border-t border-gray-100 py-2 text-sm font-semibold text-emerald-800 hover:text-emerald-600"
                     >
                       Baca selengkapnya
                       <span aria-hidden="true">→</span>
@@ -234,20 +244,20 @@ async function BeritaContent({ searchParams }: Props) {
                 {page > 1 && (
                   <Link
                     href={pageUrl(page - 1)}
-                    className="rounded-xl border border-gray-300 bg-white px-5 py-3 text-sm font-semibold hover:border-emerald-700"
+                    className="inline-flex min-h-[44px] items-center rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold hover:border-emerald-700"
                   >
                     ← Sebelumnya
                   </Link>
                 )}
 
-                <span className="rounded-xl bg-[#064E3B] px-5 py-3 text-sm font-semibold text-white">
+                <span className="inline-flex min-h-[44px] items-center rounded-xl bg-[#064E3B] px-5 py-2.5 text-sm font-semibold text-white">
                   Halaman {page} dari {totalPages}
                 </span>
 
                 {page < totalPages && (
                   <Link
                     href={pageUrl(page + 1)}
-                    className="rounded-xl border border-gray-300 bg-white px-5 py-3 text-sm font-semibold hover:border-emerald-700"
+                    className="inline-flex min-h-[44px] items-center rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold hover:border-emerald-700"
                   >
                     Selanjutnya →
                   </Link>

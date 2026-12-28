@@ -1,5 +1,6 @@
 
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -76,7 +77,7 @@ async function DetailBeritaContent({ params }: Props) {
         <div className="mx-auto max-w-4xl">
           <Link
             href="/berita"
-            className="mb-9 inline-flex items-center gap-2 text-sm text-emerald-100 hover:text-white"
+            className="mb-9 inline-flex min-h-[44px] items-center gap-2 text-sm text-emerald-100 hover:text-white"
           >
             ← Semua Berita
           </Link>
@@ -97,13 +98,15 @@ async function DetailBeritaContent({ params }: Props) {
 
       <article className="mx-auto max-w-4xl px-6 py-14 md:px-12">
         {berita.gambar_sampul && (
-          <div
-            role="img"
-            aria-label={`Sampul ${berita.judul}`}
-            className="mb-10 h-64 rounded-2xl bg-cover bg-center md:h-[420px]"
-            style={{
-              backgroundImage: `url("${berita.gambar_sampul}")`,
-            }}
+          <Image
+            unoptimized
+            src={berita.gambar_sampul}
+            alt={`Sampul berita: ${berita.judul}`}
+            width={1200}
+            height={630}
+            loading="eager"
+            fetchPriority="high"
+            className="mb-10 aspect-[1200/630] w-full rounded-2xl border border-gray-200 bg-[#064E3B] object-cover"
           />
         )}
 
@@ -118,7 +121,7 @@ async function DetailBeritaContent({ params }: Props) {
         <div className="mt-12 border-t border-gray-200 pt-8">
           <Link
             href="/berita"
-            className="inline-flex items-center gap-2 rounded-full bg-[#065F46] px-7 py-3 font-semibold text-white hover:bg-[#064E3B]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#065F46] px-7 py-3 font-semibold text-white hover:bg-[#064E3B]"
           >
             ← Kembali ke Daftar Berita
           </Link>

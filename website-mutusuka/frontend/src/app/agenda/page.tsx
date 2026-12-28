@@ -101,7 +101,7 @@ async function AgendaContent({ searchParams }: Props) {
                 key={tab.value}
                 href={`/agenda?waktu=${tab.value}`}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-6 py-3 text-sm font-semibold transition ${
+                className={`inline-flex min-h-[44px] items-center rounded-full px-6 py-2.5 text-sm font-semibold transition ${
                   active
                     ? "bg-[#065F46] text-white"
                     : "border border-gray-300 bg-white text-gray-600 hover:border-emerald-700 hover:text-emerald-800"
@@ -127,23 +127,27 @@ async function AgendaContent({ searchParams }: Props) {
           </div>
         ) : agenda.length === 0 ? (
           <div className="rounded-2xl border border-gray-200 bg-white px-6 py-16 text-center">
-            <div className="mb-5 text-4xl" aria-hidden="true">
-              {waktu === "akan-datang" ? "📅" : "✓"}
-            </div>
-
             <h3 className="text-xl font-bold">
               {waktu === "akan-datang"
                 ? "Belum ada agenda mendatang"
                 : "Belum ada agenda yang selesai"}
             </h3>
 
-            <p className="mt-3 text-sm text-gray-500">
+            <p className="mt-3 text-sm text-[#4B5563]">
               Informasi kegiatan sekolah akan ditampilkan
               di halaman ini.
             </p>
           </div>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2">
+          <div
+            className={
+              agenda.length >= 3
+                ? "grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+                : agenda.length === 2
+                  ? "grid gap-6 md:grid-cols-2"
+                  : "grid max-w-2xl gap-6"
+            }
+          >
             {agenda.map((item) => {
               const date = new Date(item.waktu_mulai);
 
@@ -159,7 +163,7 @@ async function AgendaContent({ searchParams }: Props) {
                         : "Telah terlaksana"}
                     </span>
 
-                    <span className="text-sm text-gray-400">
+                    <span className="text-sm text-[#4B5563]">
                       {date.toLocaleDateString("id-ID", {
                         month: "long",
                         year: "numeric",
@@ -174,7 +178,7 @@ async function AgendaContent({ searchParams }: Props) {
 
                   <div className="mt-6 space-y-4 border-t border-gray-100 pt-5">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
                         Waktu pelaksanaan
                       </p>
 
@@ -184,7 +188,7 @@ async function AgendaContent({ searchParams }: Props) {
                     </div>
 
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
                         Lokasi
                       </p>
 
@@ -195,7 +199,7 @@ async function AgendaContent({ searchParams }: Props) {
 
                     {item.keterangan && (
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
                           Keterangan
                         </p>
 

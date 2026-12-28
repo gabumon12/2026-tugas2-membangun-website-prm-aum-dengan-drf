@@ -1,5 +1,6 @@
 
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import Loading from "../loading";
 import { read } from "../data";
@@ -83,7 +84,7 @@ async function LayananContent() {
               <a
                 key={kategori.id}
                 href={`#${kategori.id}`}
-                className="rounded-full border border-white/30 px-5 py-3 text-sm font-medium transition hover:bg-white hover:text-[#064E3B]"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-white/30 px-5 py-2.5 text-sm font-medium transition hover:bg-white hover:text-[#064E3B]"
               >
                 {kategori.judul}
               </a>
@@ -100,7 +101,7 @@ async function LayananContent() {
           </p>
 
           <h2 className="text-3xl font-bold leading-tight md:text-4xl">
-            Temukan program yang sesuai dengan minatmu.
+            Temukan program yang sesuai dengan minat dan bakat Anda.
           </h2>
 
           <p className="mt-4 leading-8 text-[#4B5563]">
@@ -164,59 +165,103 @@ async function LayananContent() {
                     </span>
                   </div>
 
-                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {items.map((item) => (
-                      <Link
-                        key={item.id}
-                        href={`/layanan/${item.slug}`}
-                        className="group overflow-hidden rounded-2xl border border-gray-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-emerald-700/40 hover:shadow-xl"
-                      >
-                        {item.gambar ? (
-                          <div
-                            role="img"
-                            aria-label={`Gambar ${item.nama}`}
-                            className="h-52 bg-cover bg-center"
-                            style={{
-                              backgroundImage: `url("${item.gambar}")`,
-                            }}
-                          />
-                        ) : (
-                          <div className="flex h-52 items-center justify-center bg-[#E8F0EA]">
-                            <span className="text-5xl font-bold text-emerald-800/30">
-                              {item.nama.charAt(0)}
-                            </span>
+                  {kategori.id === "ekstrakurikuler" ? (
+                    <div className="grid gap-4 md:grid-cols-2">
+                      {items.map((item, idx) => (
+                        <Link
+                          key={item.id}
+                          href={`/layanan/${item.slug}`}
+                          className="group flex flex-col justify-between gap-4 rounded-xl border border-gray-200 bg-white p-6 transition hover:border-emerald-700/50 hover:bg-emerald-50/30"
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="font-mono text-sm font-bold text-emerald-800">
+                                {String(idx + 1).padStart(2, "0")}
+                              </span>
+                              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+                                {item.kategori_label}
+                              </span>
+                            </div>
+
+                            <h4 className="mt-3 text-xl font-bold transition group-hover:text-emerald-800">
+                              {item.nama}
+                            </h4>
+
+                            <p className="mt-2 text-sm leading-7 text-[#4B5563]">
+                              {item.ringkasan}
+                            </p>
                           </div>
-                        )}
 
-                        <div className="p-6">
-                          <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
-                            {item.kategori_label}
-                          </span>
-
-                          <h4 className="mt-4 text-xl font-bold transition group-hover:text-emerald-800">
-                            {item.nama}
-                          </h4>
-
-                          <p className="mt-3 line-clamp-3 text-sm leading-7 text-[#4B5563]">
-                            {item.ringkasan}
-                          </p>
-
-                          <div className="mt-6 flex items-center justify-between border-t border-gray-100 pt-4">
+                          <div className="flex min-h-[44px] items-center justify-between border-t border-gray-100 pt-2">
                             <span className="text-sm font-semibold text-emerald-800">
                               Lihat detail
                             </span>
-
                             <span
                               aria-hidden="true"
-                              className="text-xl transition group-hover:translate-x-1"
+                              className="text-lg transition group-hover:translate-x-1"
                             >
                               →
                             </span>
                           </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="grid gap-6 md:grid-cols-2">
+                      {items.map((item) => (
+                        <Link
+                          key={item.id}
+                          href={`/layanan/${item.slug}`}
+                          className="group overflow-hidden rounded-2xl border border-gray-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-emerald-700/40 hover:shadow-xl"
+                        >
+                          {item.gambar ? (
+                            <Image
+                              unoptimized
+                              src={item.gambar}
+                              alt={`Ilustrasi ${item.nama}`}
+                              width={1200}
+                              height={630}
+                              loading="lazy"
+                              className="aspect-[1200/630] w-full bg-[#064E3B] object-cover"
+                            />
+                          ) : (
+                            <div className="flex aspect-[1200/630] items-center justify-center bg-[#E8F0EA]">
+                              <span className="text-5xl font-bold text-emerald-800/30">
+                                {item.nama.charAt(0)}
+                              </span>
+                            </div>
+                          )}
+
+                          <div className="p-6">
+                            <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+                              {item.kategori_label}
+                            </span>
+
+                            <h4 className="mt-4 text-xl font-bold transition group-hover:text-emerald-800">
+                              {item.nama}
+                            </h4>
+
+                            <p className="mt-3 line-clamp-3 text-sm leading-7 text-[#4B5563]">
+                              {item.ringkasan}
+                            </p>
+
+                            <div className="mt-6 flex min-h-[44px] items-center justify-between border-t border-gray-100 pt-2">
+                              <span className="text-sm font-semibold text-emerald-800">
+                                Lihat detail
+                              </span>
+
+                              <span
+                                aria-hidden="true"
+                                className="text-xl transition group-hover:translate-x-1"
+                              >
+                                →
+                              </span>
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </section>
               );
             })}

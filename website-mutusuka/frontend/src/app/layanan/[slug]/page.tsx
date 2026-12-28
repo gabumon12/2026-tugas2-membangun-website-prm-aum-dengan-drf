@@ -1,5 +1,6 @@
 
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -76,7 +77,7 @@ async function DetailLayananContent({ params }: Props) {
         <div className="mx-auto max-w-5xl">
           <Link
             href="/layanan"
-            className="mb-8 inline-flex items-center gap-2 text-sm text-emerald-100 hover:text-white"
+            className="mb-8 inline-flex min-h-[44px] items-center gap-2 text-sm text-emerald-100 hover:text-white"
           >
             <span aria-hidden="true">←</span>
             Semua Layanan
@@ -98,13 +99,15 @@ async function DetailLayananContent({ params }: Props) {
 
       <section className="mx-auto max-w-5xl px-6 py-16 md:px-12">
         {layanan.gambar && (
-          <div
-            role="img"
-            aria-label={`Gambar ${layanan.nama}`}
-            className="mb-12 h-64 rounded-2xl bg-cover bg-center md:h-96"
-            style={{
-              backgroundImage: `url("${layanan.gambar}")`,
-            }}
+          <Image
+            unoptimized
+            src={layanan.gambar}
+            alt={`Ilustrasi ${layanan.nama}`}
+            width={1200}
+            height={630}
+            loading="eager"
+            fetchPriority="high"
+            className="mb-12 aspect-[1200/630] w-full rounded-2xl border border-gray-200 bg-[#064E3B] object-cover"
           />
         )}
 
@@ -124,7 +127,7 @@ async function DetailLayananContent({ params }: Props) {
           <div className="mt-12 border-t border-gray-200 pt-8">
             <Link
               href="/layanan"
-              className="inline-flex items-center gap-2 rounded-full bg-[#065F46] px-7 py-3 font-semibold text-white transition hover:bg-[#064E3B]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#065F46] px-7 py-3 font-semibold text-white transition hover:bg-[#064E3B]"
             >
               <span aria-hidden="true">←</span>
               Kembali ke Daftar Layanan
