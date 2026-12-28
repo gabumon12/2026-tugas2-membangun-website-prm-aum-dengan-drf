@@ -176,47 +176,137 @@ export function Facilities({
   shops: string[];
 }) {
   const [q, search] = useState("");
+  const [tab, setTab] = useState<"semua" | "gedung" | "bengkel">("semua");
+  const detailsMap = [...gedungData, ...bengkelData];
+
+  const allItems = [
+    ...rooms.map((nama) => ({
+      nama,
+      tipe: "Gedung" as const,
+      group: "gedung" as const,
+      info:
+        detailsMap.find((y) => y.nama === nama)?.info ||
+        "Rincian belum tersedia.",
+    })),
+    ...shops.map((nama) => ({
+      nama,
+      tipe: "Bengkel & TeFa" as const,
+      group: "bengkel" as const,
+      info:
+        detailsMap.find((y) => y.nama === nama)?.info ||
+        "Rincian belum tersedia.",
+    })),
+  ].map((item, idx) => ({
+    ...item,
+    nomor: String(idx + 1).padStart(2, "0"),
+  }));
+
+  const keyword = q.trim().toLowerCase();
+  const filtered = allItems.filter((item) => {
+    const matchTab = tab === "semua" || item.group === tab;
+    const matchQuery =
+      !keyword ||
+      item.nama.toLowerCase().includes(keyword) ||
+      item.info.toLowerCase().includes(keyword) ||
+      item.tipe.toLowerCase().includes(keyword);
+    return matchTab && matchQuery;
+  });
+
+  const tabs: { key: "semua" | "gedung" | "bengkel"; label: string }[] = [
+    { key: "semua", label: `Semua (${allItems.length})` },
+    { key: "gedung", label: `Gedung & Ruang (${rooms.length})` },
+    { key: "bengkel", label: `Bengkel & TeFa (${shops.length})` },
+  ];
+
   return (
     <section id="sarana" className="section school-width">
-      <h2 className="section-title">Sarana dan Prasarana</h2>
-      <label htmlFor="cari-fasilitas">
-        Cari fasilitas
-        <input
-          id="cari-fasilitas"
-          name="cari_fasilitas"
-          type="search"
-          placeholder="Misalnya, bengkel"
-          value={q}
-          onChange={(e) => search(e.target.value)}
-        />
-      </label>
-      <div className="facility-grid">
-        {[rooms, shops].map((group, i) => {
-          const filtered = group.filter((x) =>
-            x.toLowerCase().includes(q.trim().toLowerCase()),
-          );
-          return (
-            <div key={i}>
-              <h3>
-                {i ? "Bengkel, TeFa dan Unit Produksi" : "Gedung dan ruang"} (
-                {filtered.length})
-              </h3>
-              {!filtered.length && (
-                <p>{group.length ? "Tidak ada hasil." : "Belum tersedia."}</p>
-              )}
-              {filtered.map((x) => (
-                <details key={x}>
-                  <summary>{x}</summary>
-                  <p>
-                    {[...gedungData, ...bengkelData].find((y) => y.nama === x)
-                      ?.info || "Rincian belum tersedia."}
-                  </p>
-                </details>
-              ))}
-            </div>
-          );
-        })}
+      <div className="section-head">
+        <div>
+          <p className="profil-section-kicker">Fasilitas Belajar & Praktik</p>
+          <h2 className="section-title">Sarana dan Prasarana</h2>
+          <p className="section-sub">
+            Klik setiap ruang atau bengkel untuk membaca fungsi utamanya.
+          </p>
+        </div>
       </div>
+
+      <div className="sarpras-toolbar">
+        <div
+          className="sarpras-tabs"
+          role="group"
+          aria-label="Filter kategori fasilitas"
+        >
+          {tabs.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              className="sarpras-tab"
+              aria-pressed={tab === item.key}
+              onClick={() => setTab(item.key)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        <label className="sarpras-search-label" htmlFor="cari-fasilitas">
+          Cari fasilitas
+          <input
+            id="cari-fasilitas"
+            name="cari_fasilitas"
+            type="search"
+            placeholder="Misalnya, bengkel atau masjid"
+            value={q}
+            onChange={(e) => search(e.target.value)}
+          />
+        </label>
+      </div>
+
+      {!allItems.length ? (
+        <div className="sarpras-empty">
+          <p>Data sarana dan prasarana belum tersedia.</p>
+        </div>
+      ) : !filtered.length ? (
+        <div className="sarpras-empty" role="status">
+          <p>
+            Tidak ada fasilitas yang cocok dengan &ldquo;{q.trim()}&rdquo;
+            {tab !== "semua" ? " pada kategori yang dipilih" : ""}.
+          </p>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => {
+              search("");
+              setTab("semua");
+            }}
+          >
+            Reset pencarian
+          </button>
+        </div>
+      ) : (
+        <div className="sarpras-list">
+          {filtered.map((item) => (
+            <details key={item.nama} className="sarpras-item">
+              <summary className="sarpras-summary">
+                <span className="sarpras-summary-left">
+                  <span className="sarpras-num">{item.nomor}</span>
+                  <span className="sarpras-name">{item.nama}</span>
+                </span>
+                <span
+                  className={
+                    item.group === "bengkel"
+                      ? "sarpras-tag sarpras-tag-tefa"
+                      : "sarpras-tag"
+                  }
+                >
+                  {item.tipe}
+                </span>
+              </summary>
+              <p className="sarpras-info">{item.info}</p>
+            </details>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
